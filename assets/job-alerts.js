@@ -82,7 +82,12 @@
     } catch (error) {
       console.error('Job alerts initialization:', error);
       button.disabled = true;
-      status('Job alerts are temporarily unavailable. Please try again later.');
+      const cause = String(error && (error.message || error) || '');
+      if (/origin|domain|site url|siteurl|site name|web platform|not configured|configuration|app id|invalid app/i.test(cause)) {
+        status('OneSignal web setup is not ready. In OneSignal, open Push & in-app setup → Web and confirm Web is active and the Site URL is https://www.tundekozma.com.');
+      } else {
+        status('Job alerts could not start. Please check that the Web platform is active in OneSignal (Push & in-app setup → Web), then reload this page.');
+      }
     }
   });
 })();
