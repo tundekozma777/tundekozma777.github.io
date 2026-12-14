@@ -34,7 +34,10 @@
     const a = document.createElement('a'); a.href=REFERRAL_URL; a.target='_blank'; a.rel='noopener noreferrer sponsored';
     a.className='button small-button'; a.textContent='Browse opportunities ↗';
     a.setAttribute('aria-label', 'Browse all opportunities on external platform; search for ' + job.title);
-    footer.append(a); article.append(footer); return article;
+    const action = document.createElement('div'); action.className='job-action';
+    action.append(a);
+    action.append(text('span', 'Search for this job title on the next page.', 'job-search-tip'));
+    footer.append(action); article.append(footer); return article;
   }
   function render() {
     const term = search.value.toLowerCase().trim(), chosen = field.value;
