@@ -31,34 +31,36 @@
     if (!sdk || busy) return;
     busy = true;
     button.disabled = true;
+    let notice = '';
     try {
       if (sdk.User.PushSubscription.optedIn) {
         await sdk.User.PushSubscription.optOut();
-        status('Job alerts have been turned off for this browser.');
+        notice = 'Job alerts have been turned off for this browser.';
+      } else if ('Notification' in window && Notification.permission === 'denied') {
+        notice = 'Notifications are blocked. Allow them for tundekozma.com in your browser site settings.';
       } else {
-        if ('Notification' in window && Notification.permission === 'denied') {
-          status('Notifications are blocked. Allow them for tundekozma.com in your browser site settings.');
-          return;
-        }
-        // Request native browser permission ONLY following this explicit user click.
+        // Ask for browser permission only after a visitor clicks the button.
         if (!sdk.Notifications.permission) {
           await sdk.Notifications.requestPermission();
         }
         if (!sdk.Notifications.permission) {
-          status('Notifications were not enabled. You can try again using the button.');
-          return;
+          notice = 'Notifications were not enabled. You can try again using the button.';
+        } else {
+          if (!sdk.User.PushSubscription.optedIn) {
+            await sdk.User.PushSubscription.optIn();
+          }
+          notice = sdk.User.PushSubscription.optedIn
+            ? 'Job alerts are enabled for this browser.'
+            : 'Permission granted. Your browser is finishing the subscription; please check again shortly.';
         }
-        if (!sdk.User.PushSubscription.optedIn) {
-          await sdk.User.PushSubscription.optIn();
-        }
-        status('Notification permission granted. Finishing your subscription...');
       }
     } catch (error) {
       console.error('Job alerts:', error);
-      status('Could not update notifications. Please check your browser settings and try again.');
+      notice = 'Could not update notifications. Please check your browser settings and try again.';
     } finally {
       busy = false;
       refreshButton();
+      if (notice) status(notice);
     }
   });
 
