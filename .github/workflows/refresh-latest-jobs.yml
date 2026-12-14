@@ -28,6 +28,11 @@ jobs:
           python-version: '3.12'
       - name: Refresh titles from published RSS feeds
         run: python scripts/update_jobs.py
+      - name: Notify opted-in readers if new roles were discovered
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: python scripts/send_job_alerts.py
+        continue-on-error: true
       - name: Publish new list if changed
         run: |
           if git diff --quiet -- data/jobs.json; then
