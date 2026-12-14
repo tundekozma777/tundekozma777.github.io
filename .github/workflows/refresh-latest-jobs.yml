@@ -1,0 +1,36 @@
+name: Refresh recently listed opportunities
+on:
+  schedule:
+    - cron: '17 6 * * *'  # Daily, 06:17 UTC; GitHub may delay scheduled jobs.
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-latest-jobs
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh titles from published RSS feeds
+        run: python scripts/update_jobs.py
+      - name: Publish new list if changed
+        run: |
+          if git diff --quiet -- data/jobs.json; then
+            echo 'No changes to publish.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/jobs.json
+          git commit -m 'Refresh recently listed job titles'
+          git push
