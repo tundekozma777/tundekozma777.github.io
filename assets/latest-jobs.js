@@ -62,13 +62,21 @@
     el('last-checked').textContent = when ? ((age>3 ? 'Last available check: ' : 'Source checked: ') + displayDate(data.checked_at)) : 'Date not available';
     if(age>3) el('last-checked').style.background = '#fff3df';
     const sc=el('source-credit');
-    if(data.source && /^https:\/\/trainergigs\.com\//.test(data.source.url || '')){
-      sc.replaceChildren(); sc.append('source: ');
-      const a=document.createElement('a'); a.href=data.source.url; a.textContent='TrainerGigs public RSS'; a.className='source-link'; a.target='_blank'; a.rel='noopener noreferrer'; sc.append(a);
-      sc.append('. Checked ' + displayDate(data.checked_at));
-    } else if(data.source && /^https:\/\/datalicensingnews\.com\//.test(data.source.url || '')){
-      sc.replaceChildren();sc.append('source: ');const a=document.createElement('a');a.href=data.source.url;a.textContent='Data Licensing News';a.className='source-link';a.target='_blank';a.rel='noopener noreferrer';sc.append(a);sc.append('. Checked '+displayDate(data.checked_at));
+    const sourceUrl=(data.source && data.source.url) || '';
+    let sourceLabel='Public listings';
+    let sourceHref='';
+    if(/^https:\/\/trainergigs\.com\//.test(sourceUrl)){
+      sourceLabel='TrainerGigs'; sourceHref=sourceUrl;
+    } else if(/^https:\/\/datalicensingnews\.com\//.test(sourceUrl)){
+      sourceLabel='Data Licensing News'; sourceHref=sourceUrl;
     }
+    sc.replaceChildren(); sc.append('Job data: ');
+    if(sourceHref){
+      const a=document.createElement('a'); a.href=sourceHref; a.textContent=sourceLabel; a.target='_blank'; a.rel='noopener noreferrer'; sc.append(a);
+    } else {
+      sc.append(sourceLabel);
+    }
+    sc.append(' · Last updated: ' + (when ? displayDate(data.checked_at) : 'date unavailable'));
     render();
   }).catch(()=>{
     el('last-checked').textContent='Live listings temporarily unavailable';
