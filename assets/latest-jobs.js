@@ -1,0 +1,80 @@
+'use strict';
+(() => {
+  const REFERRAL_URL = 'https://refer.micro1.ai/referral/jobs?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral';
+  const el = (id) => document.getElementById(id);
+  const list = el('jobs'), count = el('result-count'), search = el('search'), field = el('field'), more = el('more');
+  el('year').textContent = String(new Date().getFullYear());
+  let all = [], selected = [], shown = 18;
+
+  function asDate(value) {
+    if (!value) return null;
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+  function displayDate(value) {
+    const date = asDate(value);
+    return date ? date.toLocaleDateString('en-GB', { year:'numeric', month:'short', day:'numeric', timeZone:'UTC' }) : '';
+  }
+  function text(tag, value, className) {
+    const node = document.createElement(tag); node.textContent = value;
+    if (className) node.className = className;
+    return node;
+  }
+  function card(job) {
+    const article = document.createElement('article'); article.className = 'job';
+    const top = document.createElement('div');
+    top.append(text('span', job.field || 'Specialist opportunity', 'job-type'));
+    top.append(text('h3', job.title || 'Untitled role'));
+    article.append(top);
+    const footer = document.createElement('div'); footer.className='job-footer';
+    const info = document.createElement('div');
+    info.append(text('div', job.pay || 'Check pay on platform', job.pay ? 'job-pay' : 'job-pay none'));
+    if (job.posted_at) info.append(text('div', 'Listed ' + displayDate(job.posted_at), 'job-date'));
+    footer.append(info);
+    const a = document.createElement('a'); a.href=REFERRAL_URL; a.target='_blank'; a.rel='noopener noreferrer sponsored';
+    a.className='button small-button'; a.textContent='Browse opportunities ↗';
+    a.setAttribute('aria-label', 'Browse all opportunities on external platform; search for ' + job.title);
+    footer.append(a); article.append(footer); return article;
+  }
+  function render() {
+    const term = search.value.toLowerCase().trim(), chosen = field.value;
+    selected = all.filter(job => (!chosen || (job.field || '') === chosen) && (!term || [job.title,job.field,job.pay].join(' ').toLowerCase().includes(term)));
+    list.replaceChildren();
+    const subset=selected.slice(0,shown);
+    if (!subset.length) {
+      const message = document.createElement('div'); message.className='message';
+      message.append(text('h3', 'No matching opportunities at the moment'));
+      message.append(text('p', 'Try a different search, or browse all current roles directly using the referral link above.'));
+      list.append(message);
+    } else subset.forEach(job => list.append(card(job)));
+    count.textContent = selected.length + (selected.length === 1 ? ' opportunity' : ' opportunities') + ' in this view';
+    more.hidden = shown >= selected.length;
+  }
+  more.addEventListener('click', () => { shown += 18; render(); });
+  [search,field].forEach(input=>input.addEventListener('input',()=>{shown=18;render();}));
+  fetch('data/jobs.json?v=' + Date.now(), { cache:'no-store' }).then(response=>{if(!response.ok) throw new Error('HTTP '+response.status);return response.json();}).then(data=>{
+    if (!Array.isArray(data.jobs)) throw new Error('Unexpected job list');
+    all = data.jobs.filter(j=>j && typeof j.title==='string' && j.title.trim() && j.title.length<220);
+    all.sort((a,b)=>(b.posted_at || '').localeCompare(a.posted_at || '') || a.title.localeCompare(b.title));
+    const fields=[...new Set(all.map(j=>j.field).filter(Boolean))].sort();
+    fields.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;field.append(option);});
+    const when=asDate(data.checked_at), age=when ? (Date.now()-when.getTime())/86400000 : Infinity;
+    el('last-checked').textContent = when ? ((age>3 ? 'Last available check: ' : 'Source checked: ') + displayDate(data.checked_at)) : 'Date not available';
+    if(age>3) el('last-checked').style.background = '#fff3df';
+    const sc=el('source-credit');
+    if(data.source && /^https:\/\/trainergigs\.com\//.test(data.source.url || '')){
+      sc.replaceChildren(); sc.append('source: ');
+      const a=document.createElement('a'); a.href=data.source.url; a.textContent='TrainerGigs public RSS'; a.className='source-link'; a.target='_blank'; a.rel='noopener noreferrer'; sc.append(a);
+      sc.append('. Checked ' + displayDate(data.checked_at));
+    } else if(data.source && /^https:\/\/datalicensingnews\.com\//.test(data.source.url || '')){
+      sc.replaceChildren();sc.append('source: ');const a=document.createElement('a');a.href=data.source.url;a.textContent='Data Licensing News';a.className='source-link';a.target='_blank';a.rel='noopener noreferrer';sc.append(a);sc.append('. Checked '+displayDate(data.checked_at));
+    }
+    render();
+  }).catch(()=>{
+    el('last-checked').textContent='Live listings temporarily unavailable';
+    list.replaceChildren();const message = document.createElement('div');message.className='message';
+    message.append(text('h3', 'The latest listings are temporarily unavailable'));
+    message.append(text('p', 'Please use the Browse all opportunities button above to see available roles on the external platform.'));
+    list.append(message); count.textContent='';
+  });
+})();
