@@ -1,0 +1,44 @@
+name: Verify OneSignal API connection
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-onesignal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check that the secret is available and the key authenticates without sending notifications
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          import urllib.error
+          import urllib.request
+          key = os.environ.get("ONESIGNAL_REST_API_KEY", "").strip()
+          if not key:
+              raise SystemExit("FAIL: GitHub secret ONESIGNAL_REST_API_KEY is missing or empty.")
+          print("PASS: GitHub Actions can access the OneSignal secret.")
+          app_id = "3480f87b-b423-483b-a045-3214bf981f2d"
+          url = f"https://api.onesignal.com/apps/{app_id}/users/by/external_id/__onesignal_connection_check_no_such_user_6a701e9f__"
+          request = urllib.request.Request(
+              url,
+              headers={"Authorization": f"Key {key}", "Accept": "application/json"},
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  print(f"PASS: OneSignal authenticated the request (HTTP {response.status}).")
+          except urllib.error.HTTPError as error:
+              if error.code == 404:
+                  print("PASS: OneSignal accepted the API key. The nonexistent check user returned 404 as expected.")
+              elif error.code in (401, 403):
+                  raise SystemExit(f"FAIL: OneSignal rejected the API key (HTTP {error.code}). Confirm the App API Key, not its ID.")
+              else:
+                  raise SystemExit(f"UNKNOWN: OneSignal returned HTTP {error.code}; please inspect app configuration.")
+          except urllib.error.URLError as error:
+              raise SystemExit(f"ERROR: Cannot reach OneSignal API ({type(error).__name__}).")
+          PY
