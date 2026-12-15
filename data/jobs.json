@@ -1,15 +1,64 @@
 {
-  "checked_at": "2026-12-14",
+  "checked_at": "2026-12-15",
   "source": {
     "name": "TrainerGigs public RSS",
     "url": "https://trainergigs.com/jobs-widget"
   },
   "jobs": [
     {
+      "id": "c8d7cd3e-29fd-4f75-882f-92274b9012f2",
+      "title": "General Physician",
+      "field": "Healthcare",
+      "pay": "$80–$100/hr",
+      "posted_at": "2026-12-15"
+    },
+    {
+      "id": "b5c8db0a-2baa-44f0-b00b-19d768c5496f",
+      "title": "Automotive Design Lead, Machined Parts and GD&T",
+      "field": "Engineering",
+      "pay": "$100–$200/hr",
+      "posted_at": "2026-12-15"
+    },
+    {
+      "id": "1aba2345-cb93-4dc8-be45-c461a9c9c15b",
+      "title": "CDI Specialist",
+      "field": "Healthcare",
+      "pay": "$50–$70/hr",
+      "posted_at": "2026-12-15"
+    },
+    {
       "id": "d3772eed-33ab-404e-b149-772de1d21bf3",
       "title": "US Taxpayer - Paid Data Sourcing Opportunity",
       "field": "Finance",
       "pay": "",
+      "posted_at": "2026-12-14"
+    },
+    {
+      "id": "d1dac21b-632e-4403-9383-bee5830ecdac",
+      "title": "Foreign Language Education Specialist",
+      "field": "Education",
+      "pay": "$80–$130/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
+      "id": "c4f3a7d0-2f70-489a-b7d8-e4a4bb7afc14",
+      "title": "Natural Sciences Education Specialist",
+      "field": "Education",
+      "pay": "$80–$130/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
+      "id": "9f808efd-d40b-40ba-a93c-dc84316fdfe4",
+      "title": "Arts & Humanities Education Specialist",
+      "field": "Education",
+      "pay": "$80–$130/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
+      "id": "0694bce2-f061-46f5-926c-71cd98618224",
+      "title": "English & Literature Education Specialist",
+      "field": "Education",
+      "pay": "$80–$130/hr",
       "posted_at": "2026-12-14"
     },
     {
@@ -58,7 +107,7 @@
       "id": "e482f83a-5df2-4982-aefa-d8c6afec173e",
       "title": "Senior Mechanical Design Engineer, Robotics Machined Components",
       "field": "Engineering",
-      "pay": "$90–$155/hr",
+      "pay": "$100–$200/hr",
       "posted_at": "2026-12-11"
     },
     {
@@ -100,7 +149,7 @@
       "id": "b197f7bc-5840-405b-955e-84a96d681e4c",
       "title": "Aerospace Design Lead - Machined Parts and GD&T",
       "field": "Engineering",
-      "pay": "$90–$155/hr",
+      "pay": "$100–$200/hr",
       "posted_at": "2026-12-11"
     },
     {
@@ -156,7 +205,7 @@
       "id": "6636ac1f-eae3-472d-827a-aaf8ac136413",
       "title": "Senior Mechanical Design Engineer - Consumer Hardware",
       "field": "Engineering",
-      "pay": "$90–$155/hr",
+      "pay": "$100–$200/hr",
       "posted_at": "2026-12-11"
     },
     {
@@ -287,7 +336,7 @@
     },
     {
       "id": "f8a26c82-1526-4939-aaa2-bc94a321c16f",
-      "title": "Software Engineering Headhunter",
+      "title": "Software Engineering Recruiter",
       "field": "Finance",
       "pay": "",
       "posted_at": "2026-12-10"
@@ -366,13 +415,6 @@
       "id": "894b570e-8408-4e50-a8ee-af302ee09f8c",
       "title": "Legal Recruiter",
       "field": "Legal",
-      "pay": "",
-      "posted_at": "2026-12-10"
-    },
-    {
-      "id": "71fe9caa-5dd9-4deb-ad81-a21fa22d8997",
-      "title": "Gift & Membership Card Photo Collection Contributor",
-      "field": "Robotics",
       "pay": "",
       "posted_at": "2026-12-10"
     },
@@ -1082,48 +1124,6 @@
       "field": "Software Engineering",
       "pay": "$60–$120/hr",
       "posted_at": "2026-11-23"
-    },
-    {
-      "id": "433a031d-e683-4547-8695-738f1a43871d",
-      "title": "Tax Expert (EA/CPA)",
-      "field": "Legal",
-      "pay": "$30–$60/hr",
-      "posted_at": "2026-11-23"
-    },
-    {
-      "id": "259a1131-004b-4537-871a-86dfbf4670a0",
-      "title": "Accounting Expert",
-      "field": "Finance",
-      "pay": "$20–$50/hr",
-      "posted_at": "2026-11-23"
-    },
-    {
-      "id": "210d9d7c-bf43-466a-a401-56a4675bb2b2",
-      "title": "Lean 4 Developer: , paid per task",
-      "field": "Software Engineering",
-      "pay": "$60–$120/hr",
-      "posted_at": "2026-11-23"
-    },
-    {
-      "id": "16a30c0f-7cb0-4587-82e1-0de5c2762cd7",
-      "title": "Mathlib Contributor: , paid per task",
-      "field": "Software Engineering",
-      "pay": "$60–$120/hr",
-      "posted_at": "2026-11-23"
-    },
-    {
-      "id": "b9160cd0-6896-4788-9935-596c225594b7",
-      "title": "Robotics Data Collection Specialist (U.S Based)",
-      "field": "Robotics",
-      "pay": "$20–$40/hr",
-      "posted_at": "2026-11-21"
-    },
-    {
-      "id": "a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba",
-      "title": "Medical Doctor / Physician (Mexico Only)",
-      "field": "Healthcare",
-      "pay": "$140/hr",
-      "posted_at": "2026-11-21"
     }
   ]
 }
