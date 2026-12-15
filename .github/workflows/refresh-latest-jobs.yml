@@ -1,7 +1,9 @@
 name: Refresh recently listed opportunities
 on:
   schedule:
-    - cron: '0 15 * * *'  # Every day at 15:00 Greece local time; GitHub may delay.
+    - cron: '0 15 * * *'  # Daily afternoon refresh, Athens time.
+      timezone: 'Europe/Athens'
+    - cron: '0 22 * * *'  # Daily evening refresh and ONE push digest, Athens time.
       timezone: 'Europe/Athens'
   workflow_dispatch:
 permissions:
@@ -25,19 +27,20 @@ jobs:
       - name: Refresh titles from published RSS feeds
         run: python scripts/update_jobs.py
       - name: Notify opted-in readers if new roles were discovered
+        if: github.event_name == 'schedule' && github.event.schedule == '0 22 * * *'
         env:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: python scripts/send_job_alerts.py
         continue-on-error: true
       - name: Publish new list if changed
         run: |
-          if git diff --quiet -- data/jobs.json; then
+          if git diff --quiet -- data/jobs.json data/notification-state.json; then
             echo 'No changes to publish.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/jobs.json
+          git add data/jobs.json data/notification-state.json
           git commit -m 'Refresh recently listed job titles'
           if ! git push; then
             echo 'Main branch changed during refresh; retrying safely.'
