@@ -1,77 +1,85 @@
 #!/usr/bin/env python3
-"""Send one optional daily web-push digest if the RSS refresh found new roles.
+"""Send one optional evening digest for new roles found across both daily checks.
 
-Runs only inside the website's GitHub Actions job. Requires repository secret
-ONESIGNAL_REST_API_KEY. Never sends without the secret, never sends based only
-on the daily 'checked_at' change, and never puts credentials in site files.
+Tracks previously considered role IDs in data/notification-state.json, so jobs
+discovered at 15:00 can still be included in the 22:00 digest. An idempotency
+key and last-digest date prevent duplicate sends. GitHub Secret required.
 """
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 import json
 import os
-from pathlib import Path
-import subprocess
 import sys
 import uuid
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 JOBS = ROOT / "data" / "jobs.json"
+STATE = ROOT / "data" / "notification-state.json"
 APP_ID = "3480f87b-b423-483b-a045-3214bf981f2d"
 PUSH_URL = "https://api.onesignal.com/notifications?c=push"
 SITE_URL = "https://www.tundekozma.com/#latest"
 
 
-def new_recent_roles(previous: dict, current: dict, today: date) -> list[dict]:
-    seen_ids = {row.get("id") for row in previous.get("jobs", []) if isinstance(row, dict)}
-    earliest = today - timedelta(days=2)
-    result = []
-    for row in current.get("jobs", []):
-        if not isinstance(row, dict) or not row.get("id") or row["id"] in seen_ids:
-            continue
-        try:
-            posted = date.fromisoformat(row.get("posted_at", ""))
-        except (ValueError, TypeError):
-            continue
-        if earliest <= posted <= today:
-            result.append(row)
-    return result
+def write_state(state: dict) -> None:
+    temp = STATE.with_suffix(".json.tmp")
+    temp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(STATE)
 
 
 def main() -> int:
-    key = os.getenv("ONESIGNAL_REST_API_KEY", "").strip()
+    key = os.environ.get("ONESIGNAL_REST_API_KEY", "").strip()
     if not key:
-        print("OneSignal push disabled: ONESIGNAL_REST_API_KEY GitHub secret not set.")
+        print("OneSignal push disabled: ONESIGNAL_REST_API_KEY secret missing.")
         return 0
+    now = datetime.now(timezone.utc)
+    today = now.date()
     current = json.loads(JOBS.read_text(encoding="utf-8"))
-    try:
-        # HEAD is the last published listing, before today's working-tree update.
-        old_text = subprocess.check_output(
-            ["git", "show", "HEAD:data/jobs.json"], cwd=ROOT, text=True
-        )
-        previous = json.loads(old_text)
-    except (subprocess.CalledProcessError, ValueError):
-        print("Cannot compare against previous list, so no alert will be sent.")
-        return 0
-    today = datetime.now(timezone.utc).date()
     if current.get("checked_at") != today.isoformat():
-        print("List not checked today: no alert.")
+        print("Job feed has not been successfully checked today; no digest.")
         return 0
-    added = new_recent_roles(previous, current, today)
+    if not STATE.exists():
+        print("Missing notification baseline; no digest to prevent an unexpected broadcast.")
+        return 0
+    state = json.loads(STATE.read_text(encoding="utf-8"))
+    if state.get("last_digest_date") == today.isoformat():
+        print("Daily digest already processed: skipping.")
+        return 0
+    seen = set(state.get("seen_ids", []))
+    all_current = [r for r in current.get("jobs", []) if isinstance(r, dict) and r.get("id")]
+    latest_ids = {r["id"] for r in all_current}
+    earliest = today - timedelta(days=2)
+    added = []
+    for row in all_current:
+        if row["id"] in seen:
+            continue
+        try:
+            posted = datetime.fromisoformat(row.get("posted_at", "")).date()
+        except (ValueError, TypeError):
+            continue
+        if earliest <= posted <= today:
+            added.append(row)
+
+    # Keep a rolling baseline so that the afternoon refresh is included,
+    # and posts that disappear from the 160-entry list aren't re-announced.
+    future_state = {
+        "last_digest_date": today.isoformat(),
+        "seen_ids": sorted(seen | latest_ids),
+    }
     if not added:
-        print("No newly discovered recent jobs: no notification.")
+        print("No newly discovered recent positions; no notification.")
+        write_state(future_state)
         return 0
 
-    # A stable daily id prevents duplicate sends from retries or manual re-runs.
-    request_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{APP_ID}:jobs:{today.isoformat()}"))
     count = len(added)
-    plural = "s" if count != 1 else ""
+    request_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{APP_ID}:jobs:{today.isoformat()}"))
     payload = {
         "app_id": APP_ID,
         "target_channel": "push",
         "included_segments": ["Subscribed Users"],
-        "headings": {"en": f"{count} new job{plural} on Tunde Kozma"},
+        "headings": {"en": f"{count} new job{'s' if count != 1 else ''} on Tunde Kozma"},
         "contents": {"en": "Explore recently listed remote and specialist opportunities."},
         "url": SITE_URL,
         "idempotency_key": request_id,
@@ -79,22 +87,20 @@ def main() -> int:
     request = Request(
         PUSH_URL,
         data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Key {key}",
-        },
+        headers={"Authorization": f"Key {key}", "Content-Type": "application/json"},
         method="POST",
     )
     try:
         with urlopen(request, timeout=30) as response:
             result = json.loads(response.read(100_000))
-        if result.get("id"):
-            print(f"OneSignal accepted daily digest: {count} new jobs.")
+        if not result.get("id"):
+            print("OneSignal did not create an alert (possibly no subscribers).")
         else:
-            print("OneSignal request accepted, but no push was created (possibly no subscribers).")
+            print(f"OneSignal accepted evening digest for {count} new positions.")
+        write_state(future_state)
         return 0
     except Exception as error:
-        print(f"OneSignal digest not sent: {type(error).__name__}.", file=sys.stderr)
+        print(f"OneSignal digest failed: {type(error).__name__}.", file=sys.stderr)
         return 1
 
 
