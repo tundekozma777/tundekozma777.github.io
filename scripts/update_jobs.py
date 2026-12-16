@@ -41,6 +41,7 @@ FEEDS = {
     "Education": "feed-education.xml",
     "Data Analysis": "feed-data-analysis.xml",
 }
+MAIN_FEED = "feed.xml"
 MAX_AGE_DAYS = 30
 MAX_POSTS = 160
 # The source posts micro1 positions as job-micro1-{uuid} on its own site.
@@ -116,7 +117,11 @@ def parse_feed(xml_data: bytes, field: str, today: datetime) -> list[dict]:
             title = clean_title(title.replace(pay_match.group(0), ""))
         if pay and pay.lower().endswith('/hour'):
             pay = pay[:-5] + '/hr'
-        result.append({"id": match.group(1).lower(), "title": title, "field": field, "pay": pay, "posted_at": date})
+        category = field
+        if field == "Other":
+            raw_category = get(item, "category")
+            category = next((name for name in FEEDS if name.casefold() == raw_category.casefold()), "Other")
+        result.append({"id": match.group(1).lower(), "title": title, "field": category, "pay": pay, "posted_at": date})
     return result
 
 
@@ -133,7 +138,7 @@ def collect(now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     unique: dict[str, dict] = {}
     succeeded = 0
-    for field, filename in FEEDS.items():
+    for field, filename in [*FEEDS.items(), ("Other", MAIN_FEED)]:
         url = f"{BASE}/{filename}"
         try:
             body = read_url(url)
@@ -142,13 +147,15 @@ def collect(now: datetime | None = None) -> dict:
             LOGGER.info("%s: %d micro1 roles", field, len(roles))
             for role in roles:
                 older = unique.get(role["id"])
-                if older is None or (not older.get("pay") and role["pay"]):
+                if older is None:
                     unique[role["id"]] = role
+                elif not older.get("pay") and role["pay"]:
+                    older["pay"] = role["pay"]
         except Exception as error:  # One feed outage must not remove last good listing.
             LOGGER.warning("Feed unavailable %s: %s", url, error)
         time.sleep(0.25)
     if succeeded < 5 or len(unique) < 3:
-        raise RuntimeError(f"Insufficient feed data: {succeeded}/{len(FEEDS)} feeds, {len(unique)} roles; previous file left untouched")
+        raise RuntimeError(f"Insufficient feed data: {succeeded}/{len(FEEDS) + 1} feeds, {len(unique)} roles; previous file left untouched")
     roles = sorted(unique.values(), key=lambda x: (x["posted_at"], x["id"]), reverse=True)[:MAX_POSTS]
     return {"checked_at": now.date().isoformat(), "source": {"name": "TrainerGigs public RSS", "url": SOURCE}, "jobs": roles}
 
