@@ -1,9 +1,9 @@
 name: Refresh recently listed opportunities
 on:
   schedule:
-    - cron: '0 15 * * *'  # Daily afternoon refresh, Athens time.
+    - cron: '17 15 * * *'  # Daily afternoon refresh, Athens time.
       timezone: 'Europe/Athens'
-    - cron: '0 22 * * *'  # Daily evening refresh and ONE push digest, Athens time.
+    - cron: '17 22 * * *'  # Daily evening refresh and ONE push digest, Athens time.
       timezone: 'Europe/Athens'
   workflow_dispatch:
 permissions:
@@ -27,7 +27,7 @@ jobs:
       - name: Refresh titles from published RSS feeds
         run: python scripts/update_jobs.py
       - name: Notify opted-in readers if new roles were discovered
-        if: github.event_name == 'schedule' && github.event.schedule == '0 22 * * *'
+        if: github.event_name == 'schedule' && github.event.schedule == '17 22 * * *'
         env:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: python scripts/send_job_alerts.py
