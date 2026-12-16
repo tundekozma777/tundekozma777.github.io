@@ -20,10 +20,24 @@
       "posted_at": "2026-12-16"
     },
     {
+      "id": "1dcb7192-83d0-4926-9ce1-60f0a5f7c966",
+      "title": "Customer Support Email Analyst",
+      "field": "Other",
+      "pay": "$10–$20/hr",
+      "posted_at": "2026-12-16"
+    },
+    {
       "id": "1bb4feaf-73ac-488a-b0ce-df0886a3eb8a",
       "title": "AFSIM Engineer",
       "field": "Software Engineering",
       "pay": "$120–$250/hr",
+      "posted_at": "2026-12-16"
+    },
+    {
+      "id": "1acf4c88-0465-478a-9f26-5a1c6be1a6af",
+      "title": "Remote Business Analyst, Excel and Forecasting (US)",
+      "field": "Other",
+      "pay": "$25–$45/hr",
       "posted_at": "2026-12-16"
     },
     {
@@ -45,6 +59,13 @@
       "title": "Singer (United States)",
       "field": "Language & Audio",
       "pay": "$30–$40/hr",
+      "posted_at": "2026-12-15"
+    },
+    {
+      "id": "ecb24cac-ebb3-43e1-ac83-dbe8679725de",
+      "title": "Astronomy/Astrophysics Expert: , paid per task",
+      "field": "Other",
+      "pay": "$60–$120/hr",
       "posted_at": "2026-12-15"
     },
     {
@@ -174,6 +195,13 @@
       "posted_at": "2026-12-15"
     },
     {
+      "id": "f2b1eb2c-5007-4ab1-9241-59690b883f8f",
+      "title": "Imagery Analyst - AI/ML Training Data",
+      "field": "Other",
+      "pay": "$35–$80/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
       "id": "d3772eed-33ab-404e-b149-772de1d21bf3",
       "title": "US Taxpayer - Paid Data Sourcing Opportunity",
       "field": "Finance",
@@ -202,6 +230,20 @@
       "posted_at": "2026-12-14"
     },
     {
+      "id": "9c08e66a-800a-45e1-9a82-20744fc33a6a",
+      "title": "Legal Expert (Patent Litigation)",
+      "field": "Other",
+      "pay": "$80–$180/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
+      "id": "0e31c42e-5173-40d6-8953-5d53ca13bf82",
+      "title": "Cryptanalysis Expert",
+      "field": "Other",
+      "pay": "$60–$120/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
       "id": "0694bce2-f061-46f5-926c-71cd98618224",
       "title": "English & Literature Education Specialist",
       "field": "Education",
@@ -212,6 +254,20 @@
       "id": "899dfb10-ad77-4cf1-beac-fd696cd94bb0",
       "title": "Legal Expert (Tax Law)",
       "field": "Finance",
+      "pay": "$80–$180/hr",
+      "posted_at": "2026-12-13"
+    },
+    {
+      "id": "1f9bee1a-cdd2-48f6-998b-9cb431d5d009",
+      "title": "Legal Expert (Sports Law)",
+      "field": "Other",
+      "pay": "$80–$180/hr",
+      "posted_at": "2026-12-13"
+    },
+    {
+      "id": "1af21ae6-d6e2-48b0-ba6a-733bf084d7c5",
+      "title": "Legal Expert (Food and Drug Law)",
+      "field": "Other",
       "pay": "$80–$180/hr",
       "posted_at": "2026-12-13"
     },
@@ -1068,62 +1124,6 @@
       "field": "Healthcare",
       "pay": "$100–$150/hr",
       "posted_at": "2026-11-29"
-    },
-    {
-      "id": "226c173d-5c47-48ae-9fe2-5c5d65261f95",
-      "title": "Dermatologist",
-      "field": "Healthcare",
-      "pay": "$100–$150/hr",
-      "posted_at": "2026-11-29"
-    },
-    {
-      "id": "a8a0b814-85d6-413e-9da9-1efc8a4f9576",
-      "title": "Transactional Attorney",
-      "field": "Legal",
-      "pay": "$75–$90/hr",
-      "posted_at": "2026-11-28"
-    },
-    {
-      "id": "5d3f6960-f04d-4907-a12e-c34782778925",
-      "title": "Lawyer",
-      "field": "Legal",
-      "pay": "$75–$90/hr",
-      "posted_at": "2026-11-28"
-    },
-    {
-      "id": "396c070a-ef59-40a1-a540-267475b605f3",
-      "title": "General Counsel",
-      "field": "Legal",
-      "pay": "$75–$90/hr",
-      "posted_at": "2026-11-28"
-    },
-    {
-      "id": "b98b37ac-2973-4d90-97cb-673fc91d8eb9",
-      "title": "Senior Tax Reviewer",
-      "field": "Finance",
-      "pay": "$30–$70/hr",
-      "posted_at": "2026-11-26"
-    },
-    {
-      "id": "83bbbcf2-f61d-474f-afdc-f9b7168d0ba2",
-      "title": "Formulation Scientist (Consumer & Household Products)",
-      "field": "Science & Research",
-      "pay": "$50–$90/hr",
-      "posted_at": "2026-11-26"
-    },
-    {
-      "id": "209cffd5-91a1-456a-8996-b706f3bb727e",
-      "title": "Polymer Scientist (Plastics & Additives Formulation)",
-      "field": "Science & Research",
-      "pay": "$60–$100/hr",
-      "posted_at": "2026-11-26"
-    },
-    {
-      "id": "17edfc7b-72f4-4a51-9e8d-7b2d2e58ce21",
-      "title": "Hospitality Worker (Toast POS User)",
-      "field": "Business & Operations",
-      "pay": "$28–$92/hr",
-      "posted_at": "2026-11-26"
     }
   ]
 }
