@@ -78,7 +78,7 @@ def main() -> int:
     payload = {
         "app_id": APP_ID,
         "target_channel": "push",
-        "included_segments": ["Subscribed Users"],
+        "included_segments": ["Total Users"],
         "headings": {"en": f"{count} new job{'s' if count != 1 else ''} on Tunde Kozma"},
         "contents": {"en": "Explore recently listed remote and specialist opportunities."},
         "url": SITE_URL,
@@ -94,7 +94,8 @@ def main() -> int:
         with urlopen(request, timeout=30) as response:
             result = json.loads(response.read(100_000))
         if not result.get("id"):
-            print("OneSignal did not create an alert (possibly no subscribers).")
+            print("OneSignal did not create an alert; retaining pending roles for retry.", file=sys.stderr)
+            return 1
         else:
             print(f"OneSignal accepted evening digest for {count} new positions.")
         write_state(future_state)
