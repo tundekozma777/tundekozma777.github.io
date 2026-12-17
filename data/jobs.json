@@ -156,6 +156,13 @@
       "posted_at": "2026-12-15"
     },
     {
+      "id": "3879b4ed-ac91-4328-8065-3f1cf47c0ab7",
+      "title": "Munitions and Ordnance SME",
+      "field": "Other",
+      "pay": "$80–$250/hr",
+      "posted_at": "2026-12-15"
+    },
+    {
       "id": "3340093b-e2eb-4c07-9c48-19acf65c0f12",
       "title": "Band Members (Asia)",
       "field": "Language & Audio",
@@ -244,6 +251,13 @@
       "title": "Singer (Mexico)",
       "field": "Language & Audio",
       "pay": "$21–$25/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
+      "id": "2b318f58-1f19-413f-b0b4-a2c340644c5e",
+      "title": "Sensors, Electronics, and Communications SME",
+      "field": "Other",
+      "pay": "$80–$250/hr",
       "posted_at": "2026-12-14"
     },
     {
@@ -633,9 +647,9 @@
     },
     {
       "id": "3925bd92-ff78-4462-bc65-0d473f62b5a8",
-      "title": "Video Data Collector (Insta360 X-series) (India, Singapore, South Africa-based)",
+      "title": "Video Data Collector (Insta360 X-series) (India, Thailand, Indonesia, Malaysia, Brazil, Korea-based)",
       "field": "Robotics",
-      "pay": "$10–$12/hr",
+      "pay": "$12/hr",
       "posted_at": "2026-12-10"
     },
     {
@@ -1113,20 +1127,6 @@
       "field": "Other",
       "pay": "$40–$60/hr",
       "posted_at": "2026-12-03"
-    },
-    {
-      "id": "f1270ccc-62d3-44eb-ad12-9a346a7fb83b",
-      "title": "Marketing Director",
-      "field": "Business & Operations",
-      "pay": "$30–$60/hr",
-      "posted_at": "2026-12-02"
-    },
-    {
-      "id": "f07843d1-7aee-48a7-be5b-b0300a1a4fb6",
-      "title": "Military Operations Expert - EU Related Matters",
-      "field": "Other",
-      "pay": "$90–$170/hr",
-      "posted_at": "2026-12-02"
     }
   ]
 }
