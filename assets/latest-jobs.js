@@ -68,7 +68,7 @@
     const sourceUrl=(data.source && data.source.url) || '';
     let sourceLabel='Public listings';
     let sourceHref='';
-    if(/^https:\/\/trainergigs\.com\//.test(sourceUrl)){
+    if(/^https:\/\/trainergigs\.com(?:\/|$)/.test(sourceUrl)){
       sourceLabel='TrainerGigs'; sourceHref=sourceUrl;
     } else if(/^https:\/\/datalicensingnews\.com\//.test(sourceUrl)){
       sourceLabel='Data Licensing News'; sourceHref=sourceUrl;
@@ -78,6 +78,13 @@
       const a=document.createElement('a'); a.href=sourceHref; a.textContent=sourceLabel; a.target='_blank'; a.rel='noopener noreferrer'; sc.append(a);
     } else {
       sc.append(sourceLabel);
+    }
+    if(data.source && data.source.license === 'CC BY 4.0'){
+      const license = document.createElement('a');
+      license.href='https://creativecommons.org/licenses/by/4.0/';
+      license.textContent='CC BY 4.0'; license.target='_blank'; license.rel='noopener noreferrer';
+      sc.append(' · ',license,' · Selected and formatted from public data');
+      if(data.source.counted_at) sc.append(' · Source date: '+displayDate(data.source.counted_at));
     }
     sc.append(' · Last updated: ' + (when ? displayDate(data.checked_at) : 'date unavailable'));
     render();
