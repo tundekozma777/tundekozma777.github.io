@@ -1,0 +1,7 @@
+'use strict';
+(()=>{const id='G-F63KWM45P6',key='tk-analytics-choice-v1',ttl=180*86400000,b=document.getElementById('privacy-banner');if(!b)return;let loaded=false;
+function clear(){window['ga-disable-'+id]=true;for(const c of document.cookie.split(';')){const n=c.split('=')[0].trim();if(n==='_ga'||n.startsWith('_ga_'))for(const domain of ['', ';domain='+location.hostname,';domain=.tundekozma.com'])document.cookie=n+'=;Max-Age=0;path=/'+domain;}}
+function start(){window['ga-disable-'+id]=false;if(loaded)return;loaded=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id,{cookie_expires:15552000,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false});const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(s);}
+function choose(yes){try{localStorage.setItem(key,JSON.stringify({yes,at:Date.now()}))}catch(e){}b.hidden=true;if(yes)start();else{clear();if(loaded)location.reload();}}
+document.getElementById('analytics-reject').onclick=()=>choose(false);document.getElementById('analytics-accept').onclick=()=>choose(true);document.getElementById('cookie-settings').onclick=()=>{b.hidden=false;document.getElementById('analytics-reject').focus()};let p;try{p=JSON.parse(localStorage.getItem(key))}catch(e){}if(p&&Date.now()-p.at<ttl&&typeof p.yes==='boolean'){if(p.yes)start();else clear();}else{clear();b.hidden=false;}
+})();
