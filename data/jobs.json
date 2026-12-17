@@ -1,37 +1,54 @@
 {
   "checked_at": "2026-12-17",
   "source": {
-    "name": "TrainerGigs public RSS",
-    "url": "https://trainergigs.com/jobs-widget"
+    "name": "TrainerGigs",
+    "url": "https://trainergigs.com",
+    "license": "CC BY 4.0",
+    "counted_at": "2026-12-17",
+    "modified": true
   },
   "jobs": [
     {
-      "id": "b40de294-3c26-4b29-bb85-29d98e9c0e85",
-      "title": "Registered Nurse (Mexico)",
-      "field": "Healthcare",
-      "pay": "$70–$83/hr",
-      "posted_at": "2026-12-16"
+      "id": "ef6c91e6-7481-43ea-b7bf-aecf4c6a7b83",
+      "title": "Generalist AI trainer",
+      "field": "Generalist",
+      "pay": "$21–$45/hr",
+      "posted_at": "2026-12-17"
     },
     {
-      "id": "49260d03-8588-4864-b045-2b24b49487e9",
-      "title": "Registered Nurse (US)",
-      "field": "Healthcare",
-      "pay": "$100–$128/hr",
-      "posted_at": "2026-12-16"
+      "id": "e732be83-5c3a-4f11-8be9-25fd808b6181",
+      "title": "Technical Project Manager - Engineering",
+      "field": "Applied Engineering",
+      "pay": "$50–$123/hr",
+      "posted_at": "2026-12-17"
     },
     {
-      "id": "1dcb7192-83d0-4926-9ce1-60f0a5f7c966",
-      "title": "Customer Support Email Analyst",
-      "field": "Other",
-      "pay": "$10–$20/hr",
-      "posted_at": "2026-12-16"
+      "id": "cb1c4e2b-f380-4f85-a6c6-e868cf50310b",
+      "title": "Electronics, Embedded Systems & Robotics Specialist",
+      "field": "Applied Engineering",
+      "pay": "$50–$123/hr",
+      "posted_at": "2026-12-17"
     },
     {
-      "id": "1bb4feaf-73ac-488a-b0ce-df0886a3eb8a",
-      "title": "AFSIM Engineer",
-      "field": "Software Engineering",
-      "pay": "$120–$250/hr",
-      "posted_at": "2026-12-16"
+      "id": "95837464-73ef-410e-a0d5-1f1ac64b89cf",
+      "title": "CAD/BIM & Mechanical Engineering Specialist",
+      "field": "Applied Engineering",
+      "pay": "$50–$123/hr",
+      "posted_at": "2026-12-17"
+    },
+    {
+      "id": "5d15ac27-eac0-4c8b-8d46-846074a90e99",
+      "title": "Primary Care Physician",
+      "field": "Medicine",
+      "pay": "$40–$80/hr",
+      "posted_at": "2026-12-17"
+    },
+    {
+      "id": "142c8294-9bf1-44a9-ae83-f95293e65188",
+      "title": "GIS & Geospatial Specialist",
+      "field": "Applied Engineering",
+      "pay": "$50–$123/hr",
+      "posted_at": "2026-12-17"
     },
     {
       "id": "1acf4c88-0465-478a-9f26-5a1c6be1a6af",
@@ -41,13 +58,6 @@
       "posted_at": "2026-12-16"
     },
     {
-      "id": "fd0f8643-6d5e-4747-9696-ae0e925edf5c",
-      "title": "Singer (Europe)",
-      "field": "Language & Audio",
-      "pay": "$30–$40/hr",
-      "posted_at": "2026-12-15"
-    },
-    {
       "id": "f6cc6edf-749c-4a6a-be67-2f8f19fb5cce",
       "title": "Musician (Asia)",
       "field": "Language & Audio",
@@ -55,17 +65,10 @@
       "posted_at": "2026-12-15"
     },
     {
-      "id": "f65068cd-4310-406e-9943-3f847faa01a6",
-      "title": "Singer (United States)",
-      "field": "Language & Audio",
-      "pay": "$30–$40/hr",
-      "posted_at": "2026-12-15"
-    },
-    {
       "id": "ecb24cac-ebb3-43e1-ac83-dbe8679725de",
-      "title": "Astronomy/Astrophysics Expert: , paid per task",
+      "title": "Astronomy/Astrophysics Expert",
       "field": "Other",
-      "pay": "$60–$120/hr",
+      "pay": "$60–$120/hr (paid per task)",
       "posted_at": "2026-12-15"
     },
     {
@@ -92,29 +95,29 @@
     {
       "id": "c8d7cd3e-29fd-4f75-882f-92274b9012f2",
       "title": "General Physician",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$80–$100/hr",
       "posted_at": "2026-12-15"
     },
     {
       "id": "b5c8db0a-2baa-44f0-b00b-19d768c5496f",
       "title": "Automotive Design Lead, Machined Parts and GD&T",
-      "field": "Engineering",
+      "field": "Applied Engineering",
       "pay": "$100–$200/hr",
       "posted_at": "2026-12-15"
     },
     {
-      "id": "a6b1784f-1f9b-452c-b30a-0a298afed656",
-      "title": "Singer (South Africa)",
-      "field": "Language & Audio",
-      "pay": "$21–$25/hr",
+      "id": "b40de294-3c26-4b29-bb85-29d98e9c0e85",
+      "title": "Registered Nurse (Mexico)",
+      "field": "Medicine",
+      "pay": "$70–$83/hr",
       "posted_at": "2026-12-15"
     },
     {
       "id": "82a6e637-08cb-400e-ae95-f1b9f17c5d4b",
-      "title": "Sr. GPU Programmer: , paid per task",
+      "title": "Sr. GPU Programmer",
       "field": "Software Engineering",
-      "pay": "$60–$120/hr",
+      "pay": "$60–$120/hr (paid per task)",
       "posted_at": "2026-12-15"
     },
     {
@@ -139,31 +142,17 @@
       "posted_at": "2026-12-15"
     },
     {
+      "id": "49260d03-8588-4864-b045-2b24b49487e9",
+      "title": "Registered Nurse (US)",
+      "field": "Medicine",
+      "pay": "$100–$128/hr",
+      "posted_at": "2026-12-15"
+    },
+    {
       "id": "4708b1ce-df8f-40cc-829e-e0f516faa429",
       "title": "Band Members (Europe)",
       "field": "Language & Audio",
       "pay": "$30–$40/hr",
-      "posted_at": "2026-12-15"
-    },
-    {
-      "id": "462ba1b8-b788-417c-89f4-c6acdce123fe",
-      "title": "Backend Engineer",
-      "field": "Software Engineering",
-      "pay": "$60–$110/hr",
-      "posted_at": "2026-12-15"
-    },
-    {
-      "id": "42888a31-a1e1-4d11-a7e4-f01caf6fd185",
-      "title": "Singer (Asia)",
-      "field": "Language & Audio",
-      "pay": "$21–$25/hr",
-      "posted_at": "2026-12-15"
-    },
-    {
-      "id": "3a5aff92-afc2-4165-b337-70e7476c3cfa",
-      "title": "Singer (Mexico)",
-      "field": "Language & Audio",
-      "pay": "$21–$25/hr",
       "posted_at": "2026-12-15"
     },
     {
@@ -188,17 +177,31 @@
       "posted_at": "2026-12-15"
     },
     {
+      "id": "1bb4feaf-73ac-488a-b0ce-df0886a3eb8a",
+      "title": "AFSIM Engineer",
+      "field": "Software Engineering",
+      "pay": "$120–$250/hr",
+      "posted_at": "2026-12-15"
+    },
+    {
       "id": "1aba2345-cb93-4dc8-be45-c461a9c9c15b",
       "title": "CDI Specialist",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$50–$70/hr",
       "posted_at": "2026-12-15"
     },
     {
-      "id": "d3772eed-33ab-404e-b149-772de1d21bf3",
-      "title": "US Taxpayer - Paid Data Sourcing Opportunity",
-      "field": "Finance",
-      "pay": "",
+      "id": "fd0f8643-6d5e-4747-9696-ae0e925edf5c",
+      "title": "Singer (Europe)",
+      "field": "Language & Audio",
+      "pay": "$30–$40/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
+      "id": "f65068cd-4310-406e-9943-3f847faa01a6",
+      "title": "Singer (United States)",
+      "field": "Language & Audio",
+      "pay": "$30–$40/hr",
       "posted_at": "2026-12-14"
     },
     {
@@ -216,10 +219,38 @@
       "posted_at": "2026-12-14"
     },
     {
+      "id": "a6b1784f-1f9b-452c-b30a-0a298afed656",
+      "title": "Singer (South Africa)",
+      "field": "Language & Audio",
+      "pay": "$21–$25/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
       "id": "9f808efd-d40b-40ba-a93c-dc84316fdfe4",
       "title": "Arts & Humanities Education Specialist",
       "field": "Education",
       "pay": "$80–$130/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
+      "id": "42888a31-a1e1-4d11-a7e4-f01caf6fd185",
+      "title": "Singer (Asia)",
+      "field": "Language & Audio",
+      "pay": "$21–$25/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
+      "id": "3a5aff92-afc2-4165-b337-70e7476c3cfa",
+      "title": "Singer (Mexico)",
+      "field": "Language & Audio",
+      "pay": "$21–$25/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
+      "id": "0e31c42e-5173-40d6-8953-5d53ca13bf82",
+      "title": "Cryptanalysis Expert",
+      "field": "Cybersecurity",
+      "pay": "",
       "posted_at": "2026-12-14"
     },
     {
@@ -230,6 +261,20 @@
       "posted_at": "2026-12-14"
     },
     {
+      "id": "d3772eed-33ab-404e-b149-772de1d21bf3",
+      "title": "US Taxpayer - Paid Data Sourcing Opportunity",
+      "field": "Finance",
+      "pay": "",
+      "posted_at": "2026-12-13"
+    },
+    {
+      "id": "9c08e66a-800a-45e1-9a82-20744fc33a6a",
+      "title": "Legal Expert (Patent Litigation)",
+      "field": "Other",
+      "pay": "$80–$180/hr",
+      "posted_at": "2026-12-13"
+    },
+    {
       "id": "899dfb10-ad77-4cf1-beac-fd696cd94bb0",
       "title": "Legal Expert (Tax Law)",
       "field": "Finance",
@@ -237,16 +282,23 @@
       "posted_at": "2026-12-13"
     },
     {
-      "id": "fab1e0d2-e9f4-4dab-b46d-4bbfd8779fad",
-      "title": "Paid Video Recording Opportunity (Vietnam)",
-      "field": "Language & Audio",
-      "pay": "",
-      "posted_at": "2026-12-11"
+      "id": "1f9bee1a-cdd2-48f6-998b-9cb431d5d009",
+      "title": "Legal Expert (Sports Law)",
+      "field": "Other",
+      "pay": "$80–$180/hr",
+      "posted_at": "2026-12-13"
+    },
+    {
+      "id": "1af21ae6-d6e2-48b0-ba6a-733bf084d7c5",
+      "title": "Legal Expert (Food and Drug Law)",
+      "field": "Other",
+      "pay": "$80–$180/hr",
+      "posted_at": "2026-12-13"
     },
     {
       "id": "f30d5236-303f-4850-8fd6-dccaf39e27cf",
       "title": "Legal Expert (Animal Law)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
       "posted_at": "2026-12-11"
     },
@@ -267,14 +319,14 @@
     {
       "id": "e58d5dc5-f949-4816-8a80-cdb0664efdc3",
       "title": "Legal Expert (American Indian Law)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
       "posted_at": "2026-12-11"
     },
     {
       "id": "e482f83a-5df2-4982-aefa-d8c6afec173e",
       "title": "Senior Mechanical Design Engineer, Robotics Machined Components",
-      "field": "Engineering",
+      "field": "Applied Engineering",
       "pay": "$100–$200/hr",
       "posted_at": "2026-12-11"
     },
@@ -283,13 +335,6 @@
       "title": "Sales Specialist",
       "field": "Business & Operations",
       "pay": "$100–$300/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
-      "id": "d850b322-e699-4b61-9a4f-3433a4bfee47",
-      "title": "Korean-Speaking Paid Video Recording Opportunity (US)",
-      "field": "Language & Audio",
-      "pay": "",
       "posted_at": "2026-12-11"
     },
     {
@@ -302,28 +347,21 @@
     {
       "id": "cd6bb76e-d0e4-46ac-a015-ad49a06211c9",
       "title": "Legal Expert (Bankruptcy Law)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
-      "id": "c63ae158-cc63-43a7-99c0-abb72ddd386b",
-      "title": "Paid Video Recording Opportunity (Mexico)",
-      "field": "Language & Audio",
-      "pay": "",
       "posted_at": "2026-12-11"
     },
     {
       "id": "b197f7bc-5840-405b-955e-84a96d681e4c",
       "title": "Aerospace Design Lead - Machined Parts and GD&T",
-      "field": "Engineering",
+      "field": "Applied Engineering",
       "pay": "$100–$200/hr",
       "posted_at": "2026-12-11"
     },
     {
       "id": "ab6eec0b-faa8-434f-94e0-14ae08cc8be5",
       "title": "Legal Expert (Local Public Agency)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
       "posted_at": "2026-12-11"
     },
@@ -337,15 +375,8 @@
     {
       "id": "833d8741-e480-4891-ae2c-e85bc548f1a2",
       "title": "Legal Expert (Space Law)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
-      "id": "82193733-8dd1-4a6f-a97e-b519692e1538",
-      "title": "Paid Video Recording Opportunity (UK)",
-      "field": "Language & Audio",
-      "pay": "",
       "posted_at": "2026-12-11"
     },
     {
@@ -356,52 +387,38 @@
       "posted_at": "2026-12-11"
     },
     {
-      "id": "769eaf5c-3ce8-49a7-98aa-4b7520203a03",
-      "title": "Paid Video Recording Opportunity (Japan)",
-      "field": "Language & Audio",
-      "pay": "",
-      "posted_at": "2026-12-11"
-    },
-    {
       "id": "6961efd0-741d-404f-ba51-f89adadcfdc4",
       "title": "Legal Expert (Capital Markets Law)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
       "posted_at": "2026-12-11"
     },
     {
       "id": "6636ac1f-eae3-472d-827a-aaf8ac136413",
       "title": "Senior Mechanical Design Engineer - Consumer Hardware",
-      "field": "Engineering",
+      "field": "Applied Engineering",
       "pay": "$100–$200/hr",
       "posted_at": "2026-12-11"
     },
     {
       "id": "62979b65-0cd5-4478-89c3-46079e0d81fe",
       "title": "Legal Expert (Public International Law)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
       "posted_at": "2026-12-11"
     },
     {
       "id": "61a60978-c3f9-4330-a4b3-85b0f1ec8432",
       "title": "Legal Expert (Derivatives)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
       "posted_at": "2026-12-11"
     },
     {
       "id": "5c6ebd78-c6bc-455f-9499-62d263b697d0",
-      "title": "Codeforces Problem Setter: , paid per task",
+      "title": "Codeforces Problem Setter",
       "field": "Software Engineering",
-      "pay": "$45–$65/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
-      "id": "56922747-0fac-4b0d-94ea-bfe9733f23c6",
-      "title": "Paid Video Recording Opportunity (France)",
-      "field": "Language & Audio",
-      "pay": "",
+      "pay": "$45–$65/hr (paid per task)",
       "posted_at": "2026-12-11"
     },
     {
@@ -419,31 +436,24 @@
       "posted_at": "2026-12-11"
     },
     {
-      "id": "44e3c54b-c818-43f9-aa68-5d692cdcb257",
-      "title": "Inpatient Coder (CCS / CIC)",
-      "field": "Healthcare",
-      "pay": "$50–$70/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
       "id": "44744a55-c5df-4bfe-b7ab-1ac951282b56",
       "title": "Legal Expert (Securities Law)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
-      "id": "4112b359-fa06-4367-8803-f3d786c0b980",
-      "title": "Mandarin-Speaking Paid Video Recording Opportunity (US)",
-      "field": "Language & Audio",
-      "pay": "",
       "posted_at": "2026-12-11"
     },
     {
       "id": "30823a3e-16c1-4f18-8f48-038aa2625505",
       "title": "Legal Expert (Commodities Trading Law)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
+      "posted_at": "2026-12-11"
+    },
+    {
+      "id": "2fb3f266-b5b2-4faa-aafa-c8adca096373",
+      "title": "Media Programmer (Audio, Video, Graphics & 3D)",
+      "field": "Other",
+      "pay": "$60–$120/hr (paid per task)",
       "posted_at": "2026-12-11"
     },
     {
@@ -461,23 +471,23 @@
       "posted_at": "2026-12-11"
     },
     {
+      "id": "237e0716-42fe-4e88-b998-f29ff8a6e768",
+      "title": "Cybersecurity Expert",
+      "field": "Cybersecurity",
+      "pay": "$60–$120/hr (paid per task)",
+      "posted_at": "2026-12-11"
+    },
+    {
       "id": "1ef1edc3-26fd-4524-8d10-fa40a5a0de87",
       "title": "Legal Expert (Legal Ethics)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
       "posted_at": "2026-12-11"
     },
     {
       "id": "1b6f0f0a-aaac-4e48-a96c-b7b2e012decc",
       "title": "Legal Expert (Military Law)",
-      "field": "Legal",
-      "pay": "$80–$180/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
-      "id": "13b1c084-5c77-4fe6-8464-d76747820140",
-      "title": "Legal Expert (Legal Operations & Support)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
       "posted_at": "2026-12-11"
     },
@@ -491,21 +501,21 @@
     {
       "id": "1030bf90-beb5-45ce-b259-7d2b89f9af25",
       "title": "Legal Expert (Emerging Company & Venture Capital)",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$180/hr",
       "posted_at": "2026-12-11"
     },
     {
-      "id": "feaa2ae3-7932-4053-bc54-8b62d27f2a52",
-      "title": "Research & Science Recruiter",
-      "field": "Finance",
-      "pay": "",
+      "id": "fc08b8a4-7728-4ddd-b6ab-c017d63607d0",
+      "title": "Software Engineering Specialist",
+      "field": "Other",
+      "pay": "$100–$300/hr",
       "posted_at": "2026-12-10"
     },
     {
-      "id": "f8a26c82-1526-4939-aaa2-bc94a321c16f",
-      "title": "Software Engineering Recruiter",
-      "field": "Finance",
+      "id": "fab1e0d2-e9f4-4dab-b46d-4bbfd8779fad",
+      "title": "Paid Video Recording Opportunity (Vietnam)",
+      "field": "Language & Audio",
       "pay": "",
       "posted_at": "2026-12-10"
     },
@@ -538,6 +548,13 @@
       "posted_at": "2026-12-10"
     },
     {
+      "id": "d850b322-e699-4b61-9a4f-3433a4bfee47",
+      "title": "Korean-Speaking Paid Video Recording Opportunity (US)",
+      "field": "Language & Audio",
+      "pay": "",
+      "posted_at": "2026-12-10"
+    },
+    {
       "id": "caddca2c-7701-4871-a74e-216b9ccf0bdc",
       "title": "Language Reviewer",
       "field": "Language & Audio",
@@ -545,16 +562,9 @@
       "posted_at": "2026-12-10"
     },
     {
-      "id": "c1d5df60-1832-4527-9241-9fa9503030bf",
-      "title": "Engineering and Manufacturing Recruiter",
-      "field": "Finance",
-      "pay": "",
-      "posted_at": "2026-12-10"
-    },
-    {
-      "id": "bc1dbcdc-9685-4147-b504-2540ea9300ed",
-      "title": "Physician & Clinical Recruiter",
-      "field": "Healthcare",
+      "id": "c63ae158-cc63-43a7-99c0-abb72ddd386b",
+      "title": "Paid Video Recording Opportunity (Mexico)",
+      "field": "Language & Audio",
       "pay": "",
       "posted_at": "2026-12-10"
     },
@@ -580,9 +590,16 @@
       "posted_at": "2026-12-10"
     },
     {
-      "id": "894b570e-8408-4e50-a8ee-af302ee09f8c",
-      "title": "Legal Recruiter",
-      "field": "Legal",
+      "id": "82193733-8dd1-4a6f-a97e-b519692e1538",
+      "title": "Paid Video Recording Opportunity (UK)",
+      "field": "Language & Audio",
+      "pay": "",
+      "posted_at": "2026-12-10"
+    },
+    {
+      "id": "769eaf5c-3ce8-49a7-98aa-4b7520203a03",
+      "title": "Paid Video Recording Opportunity (Japan)",
+      "field": "Language & Audio",
       "pay": "",
       "posted_at": "2026-12-10"
     },
@@ -601,24 +618,17 @@
       "posted_at": "2026-12-10"
     },
     {
-      "id": "497a483d-c737-4f77-b2a1-776391a0f8cb",
-      "title": "Cleared & Government Recruiter",
-      "field": "Finance",
+      "id": "56922747-0fac-4b0d-94ea-bfe9733f23c6",
+      "title": "Paid Video Recording Opportunity (France)",
+      "field": "Language & Audio",
       "pay": "",
       "posted_at": "2026-12-10"
     },
     {
-      "id": "43b499bf-0047-4a67-ac37-a305c8646db7",
-      "title": "Paid Data Sourcing Opportunity for US Taxpayers",
-      "field": "Finance",
+      "id": "4112b359-fa06-4367-8803-f3d786c0b980",
+      "title": "Mandarin-Speaking Paid Video Recording Opportunity (US)",
+      "field": "Language & Audio",
       "pay": "",
-      "posted_at": "2026-12-10"
-    },
-    {
-      "id": "41239985-e4a4-4e17-878f-a87744c8c744",
-      "title": "Cardiologist",
-      "field": "Healthcare",
-      "pay": "$100–$150/hr",
       "posted_at": "2026-12-10"
     },
     {
@@ -629,10 +639,10 @@
       "posted_at": "2026-12-10"
     },
     {
-      "id": "2e33074e-d2f4-4f58-9bb6-777ccc6dd638",
-      "title": "Finance & Accounting Recruiter",
-      "field": "Finance",
-      "pay": "",
+      "id": "2e4e5490-4b29-4033-af81-742f034c6509",
+      "title": "Spectrum Auction Strategist (Auction Expert)",
+      "field": "Other",
+      "pay": "$120–$250/hr",
       "posted_at": "2026-12-10"
     },
     {
@@ -640,20 +650,6 @@
       "title": "Paid Video Recording Opportunity (Spain)",
       "field": "Language & Audio",
       "pay": "",
-      "posted_at": "2026-12-10"
-    },
-    {
-      "id": "1ced5129-9994-4722-bfb7-44752ea7106e",
-      "title": "Neurologist",
-      "field": "Healthcare",
-      "pay": "$100–$150/hr",
-      "posted_at": "2026-12-10"
-    },
-    {
-      "id": "0ac5c591-0efd-4bb3-b108-cbab9775cff1",
-      "title": "Pediatrician",
-      "field": "Healthcare",
-      "pay": "$100–$150/hr",
       "posted_at": "2026-12-10"
     },
     {
@@ -666,35 +662,119 @@
     {
       "id": "b884adb9-9c6e-4977-b68b-1a47d1d7d333",
       "title": "Internal Medicine Hospitalist",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$80–$115/hr",
+      "posted_at": "2026-12-09"
+    },
+    {
+      "id": "ac4fae84-945f-4f34-8f9a-9a403fe2b8a7",
+      "title": "Military Intelligence Expert - Korean Speaking",
+      "field": "Other",
+      "pay": "$80–$170/hr",
+      "posted_at": "2026-12-09"
+    },
+    {
+      "id": "a9d87539-9cc4-41b6-81a5-febe3cdeeefb",
+      "title": "Military Operations Expert - Korea Related Experience",
+      "field": "Other",
+      "pay": "$80–$170/hr",
+      "posted_at": "2026-12-09"
+    },
+    {
+      "id": "8fc43d65-04db-48b4-aef4-cfb0bddc2707",
+      "title": "Military Intelligence Expert - Korea Related Experience",
+      "field": "Other",
+      "pay": "$80–$170/hr",
       "posted_at": "2026-12-09"
     },
     {
       "id": "56b0953a-d269-4efb-9c9e-2e2d2e6d3650",
       "title": "Family Medicine Hospitalist",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$80–$115/hr",
       "posted_at": "2026-12-09"
     },
     {
+      "id": "52eadfe4-f9a1-48d2-86ce-bdf64f0a7084",
+      "title": "Military Intelligence Expert - German Speaking",
+      "field": "Other",
+      "pay": "$80–$170/hr",
+      "posted_at": "2026-12-09"
+    },
+    {
+      "id": "43b499bf-0047-4a67-ac37-a305c8646db7",
+      "title": "Paid Data Sourcing Opportunity for US Taxpayers",
+      "field": "Finance",
+      "pay": "",
+      "posted_at": "2026-12-09"
+    },
+    {
+      "id": "41239985-e4a4-4e17-878f-a87744c8c744",
+      "title": "Cardiologist",
+      "field": "Medicine",
+      "pay": "$100–$150/hr",
+      "posted_at": "2026-12-09"
+    },
+    {
+      "id": "1ced5129-9994-4722-bfb7-44752ea7106e",
+      "title": "Neurologist",
+      "field": "Medicine",
+      "pay": "$100–$150/hr",
+      "posted_at": "2026-12-09"
+    },
+    {
+      "id": "0ac5c591-0efd-4bb3-b108-cbab9775cff1",
+      "title": "Pediatrician",
+      "field": "Medicine",
+      "pay": "$100–$150/hr",
+      "posted_at": "2026-12-09"
+    },
+    {
+      "id": "0786f8ea-2335-42e2-8914-871d04952e82",
+      "title": "Military Operations Expert - German Speaking",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-09"
+    },
+    {
+      "id": "d2db82d2-e25e-44d4-bccd-27d674932903",
+      "title": "Military Intelligence Expert - Romanian Speaking",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-08"
+    },
+    {
+      "id": "8857dc51-2f1d-4b12-b0ef-4ca3ab7a77ff",
+      "title": "Business Professional - Enterprise AI Agent Testing",
+      "field": "Other",
+      "pay": "$25–$45/hr",
+      "posted_at": "2026-12-08"
+    },
+    {
       "id": "7fe94441-482e-4f42-96f7-daf1b1957b54",
       "title": "Pathologist",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$80–$100/hr",
       "posted_at": "2026-12-08"
     },
     {
       "id": "214bb4e7-e5e4-40a6-b1fa-857ca9ecc4cc",
       "title": "Hospitalist Physician | Locum Tenens",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$100–$120/hr",
       "posted_at": "2026-12-08"
     },
     {
+      "id": "f012b7b2-6e66-4c35-a733-9740f759588c",
+      "title": "Military Intelligence Expert - Spanish Speaking",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-07"
+    },
+    {
       "id": "8e5678dc-0d7a-4115-a221-a0a73edec847",
       "title": "Paralegal and Law School Students",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$50–$100/hr",
       "posted_at": "2026-12-07"
     },
@@ -708,7 +788,7 @@
     {
       "id": "4eaceca8-77fd-4953-bab2-4f046c6f8f47",
       "title": "Attorney, Legal Research and Analysis Expert",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$80–$150/hr",
       "posted_at": "2026-12-07"
     },
@@ -741,10 +821,24 @@
       "posted_at": "2026-12-06"
     },
     {
+      "id": "ffe14cc6-bdfe-43bd-882b-ee6f0941b0c4",
+      "title": "Military Operations Expert - Mandarin Chinese Speaking",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-05"
+    },
+    {
       "id": "e33fe0f2-be2c-4bd7-ae0e-e7ea089aa2cc",
       "title": "Pharmacovigilance Expert",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$50–$80/hr",
+      "posted_at": "2026-12-05"
+    },
+    {
+      "id": "e2789da1-250f-490a-af43-ab7c22b1e2e3",
+      "title": "Military Intelligence Expert - Polish Speaking",
+      "field": "Other",
+      "pay": "$80–$170/hr",
       "posted_at": "2026-12-05"
     },
     {
@@ -757,29 +851,78 @@
     {
       "id": "b0ff1da1-ffb8-4f7e-b3b5-0a05c8d19db4",
       "title": "Biostatistician",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$50–$80/hr",
       "posted_at": "2026-12-05"
     },
     {
       "id": "ac026e57-ebd1-4787-8933-864b6b966d57",
       "title": "Clinician (Oncology / Hematology)",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$160–$200/hr",
+      "posted_at": "2026-12-05"
+    },
+    {
+      "id": "ab87db4e-6c29-4eed-afce-c5da671bd6e6",
+      "title": "Architect",
+      "field": "Other",
+      "pay": "$30–$50/hr",
       "posted_at": "2026-12-05"
     },
     {
       "id": "a6136099-73ae-4715-9b4b-2dfb90fac2ca",
       "title": "Medical Writer / Clinical Document Author",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$50–$80/hr",
+      "posted_at": "2026-12-05"
+    },
+    {
+      "id": "a07fa43e-15ea-4e34-b06c-18c3a6ce4943",
+      "title": "Military Intelligence Expert - Russian Speaking",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-05"
+    },
+    {
+      "id": "476ebcdd-e17c-46d7-bb3d-b0ae7ada43bf",
+      "title": "Military Intelligence Expert - Portuguese Speaking",
+      "field": "Other",
+      "pay": "$80–$170/hr",
+      "posted_at": "2026-12-05"
+    },
+    {
+      "id": "33615ecc-c41a-4c62-8ae3-4ff28c7fdb4b",
+      "title": "Military Operations Expert - Polish Speaking",
+      "field": "Other",
+      "pay": "$80–$170/hr",
+      "posted_at": "2026-12-05"
+    },
+    {
+      "id": "22e84210-4cd9-483c-b4f2-03b9df26ad07",
+      "title": "Military Operations Expert - Spanish Speaking",
+      "field": "Other",
+      "pay": "$80–$170/hr",
       "posted_at": "2026-12-05"
     },
     {
       "id": "18d9175c-50bc-4a35-9ad5-a8e508dcedf2",
       "title": "Regulatory Affairs Specialist",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$50–$80/hr",
+      "posted_at": "2026-12-05"
+    },
+    {
+      "id": "0a0e2b93-e99f-488c-b595-8754bf493d98",
+      "title": "Military Intelligence Expert - Japanese Speaking",
+      "field": "Other",
+      "pay": "$80–$170/hr",
+      "posted_at": "2026-12-05"
+    },
+    {
+      "id": "07da9008-03f8-4f36-a0ee-f9f8b43db47b",
+      "title": "Military Operations Expert - Portuguese Speaking",
+      "field": "Other",
+      "pay": "$80–$170/hr",
       "posted_at": "2026-12-05"
     },
     {
@@ -790,37 +933,65 @@
       "posted_at": "2026-12-05"
     },
     {
+      "id": "03bfa83a-7b0d-45cc-b749-07507c34d2fe",
+      "title": "Military Operations Expert - Japanese Speaking",
+      "field": "Other",
+      "pay": "$80–$170/hr",
+      "posted_at": "2026-12-05"
+    },
+    {
+      "id": "f42afd27-20eb-4660-92c1-1ceaa71b9eec",
+      "title": "Military Operations Expert - Russian Speaking",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
       "id": "ef8f456c-dbba-4194-8568-20f4347ad7c3",
       "title": "Lawyer",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$90–$130/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "e8c61fab-69ee-4c3f-af90-463af6812e17",
+      "title": "Military Operations Expert - French Speaking",
+      "field": "Other",
+      "pay": "$90–$170/hr",
       "posted_at": "2026-12-04"
     },
     {
       "id": "e7179846-9c79-4c72-bdbd-3c81d0a5e690",
       "title": "Orthopedic Surgery",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$80–$120/hr",
       "posted_at": "2026-12-04"
     },
     {
       "id": "d32b756d-1ee0-48e1-b49d-700ffd50844d",
       "title": "Rheumatologist",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$80–$120/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "cdafb4c2-3b48-40ec-98a0-7be60150a82c",
+      "title": "Federal Procurement Specialist",
+      "field": "Other",
+      "pay": "$50–$90/hr",
       "posted_at": "2026-12-04"
     },
     {
       "id": "9aefedea-c430-4791-a229-0266c300bcbb",
       "title": "Remote Licensed Therapist",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$50–$70/hr",
       "posted_at": "2026-12-04"
     },
     {
       "id": "7a9a3982-00c0-4dbf-9d7d-14fb9d83b103",
       "title": "Derivatives Counsel",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$90–$200/hr",
       "posted_at": "2026-12-04"
     },
@@ -834,28 +1005,49 @@
     {
       "id": "5254a8a3-9535-40b2-9ba8-424ba5991d88",
       "title": "Otolaryngologist (ENT Physician)",
-      "field": "Healthcare",
-      "pay": "$80–120/hr",
+      "field": "Medicine",
+      "pay": "",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "3db9fb39-3cb9-4111-bfee-d097e7c8c62d",
+      "title": "Military Intelligence Expert",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "16814b19-23b2-432c-98a4-c91126261d2c",
+      "title": "Military Intelligence Expert - French Speaking",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "1122cd88-bdf7-4289-951d-c5ce2fd67e0f",
+      "title": "Technical Recruiter / Talent Acquisition Specialist",
+      "field": "Other",
+      "pay": "$25–$45/hr",
       "posted_at": "2026-12-04"
     },
     {
       "id": "0e96e70f-4be0-4ee3-8ee5-21d028e2d8bc",
       "title": "Federal Civil Litigation Attorney",
-      "field": "Legal",
+      "field": "Law",
       "pay": "$150–$250/hr",
       "posted_at": "2026-12-04"
     },
     {
       "id": "00a066e3-4f9b-4a43-896e-403a76c49c6d",
       "title": "Geriatric Medicine Physician (Geriatrician)",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$80–$100/hr",
       "posted_at": "2026-12-04"
     },
     {
       "id": "ff24bfd0-7ba8-431a-851a-3b7ae37c54dc",
       "title": "Inpatient Medical Coder",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$20–$70/hr",
       "posted_at": "2026-12-03"
     },
@@ -867,17 +1059,24 @@
       "posted_at": "2026-12-03"
     },
     {
+      "id": "d4fe336c-9063-4171-889a-726c00db127a",
+      "title": "Protective Coatings Inspector",
+      "field": "Other",
+      "pay": "$40–$60/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
       "id": "d3577355-f4c1-4efa-853e-a87063455423",
       "title": "Computational Neuroscientist",
-      "field": "Healthcare",
+      "field": "Medicine",
       "pay": "$60–$120/hr",
       "posted_at": "2026-12-03"
     },
     {
       "id": "d159c27a-f44c-47eb-b915-86d23e3dd028",
-      "title": "Life Sciences Research Expert (Python): , paid per task",
+      "title": "Life Sciences Research Expert (Python)",
       "field": "Science & Research",
-      "pay": "$60–$120/hr",
+      "pay": "$60–$120/hr (paid per task)",
       "posted_at": "2026-12-03"
     },
     {
@@ -888,24 +1087,31 @@
       "posted_at": "2026-12-03"
     },
     {
-      "id": "b31e4d98-1102-466e-af00-6b8250b01e94",
-      "title": "General Surgeon",
-      "field": "Healthcare",
-      "pay": "$100–$150/hr",
+      "id": "915f8f0e-567a-49c0-aa3a-f2f37f325644",
+      "title": "Senior Book Editor",
+      "field": "Other",
+      "pay": "$80–$120/hr",
       "posted_at": "2026-12-03"
     },
     {
-      "id": "aa0a329a-78e1-4568-bd38-ffe18faec3fa",
-      "title": "Critical Care Physician (Intensivist)",
-      "field": "Healthcare",
-      "pay": "$80–$100/hr",
+      "id": "823d82cc-fdf0-4c6d-9c21-d14241c38f2e",
+      "title": "Materials Science Expert",
+      "field": "Other",
+      "pay": "$60–$120/hr (paid per task)",
       "posted_at": "2026-12-03"
     },
     {
-      "id": "8fcb7a1b-6c06-4a7f-98e1-e89199ab0f3a",
-      "title": "Clinical / Health Domain Expert",
-      "field": "Healthcare",
-      "pay": "",
+      "id": "3d7c88d3-4730-42a8-9f40-a1bdf3803318",
+      "title": "Elevator and Escalator Adjuster",
+      "field": "Other",
+      "pay": "$40–$60/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "15583619-1c91-4492-9a18-3fc0f8d1d654",
+      "title": "Freight Damage Claims Examiner",
+      "field": "Other",
+      "pay": "$40–$60/hr",
       "posted_at": "2026-12-03"
     },
     {
@@ -916,214 +1122,11 @@
       "posted_at": "2026-12-02"
     },
     {
-      "id": "ed3cbd54-729c-4ce2-9318-9bb330e62683",
-      "title": "Product and Commercial Marketing Lead",
-      "field": "Business & Operations",
-      "pay": "$20–$50/hr",
+      "id": "f07843d1-7aee-48a7-be5b-b0300a1a4fb6",
+      "title": "Military Operations Expert - EU Related Matters",
+      "field": "Other",
+      "pay": "$90–$170/hr",
       "posted_at": "2026-12-02"
-    },
-    {
-      "id": "e159f047-4fe1-4298-bac0-5c9da1a9c755",
-      "title": "Data Science Specialist",
-      "field": "Data Analysis",
-      "pay": "$150–$300/hr",
-      "posted_at": "2026-12-02"
-    },
-    {
-      "id": "daac54d5-b42f-4cc5-ae82-5a0da117e3e4",
-      "title": "5-Axis & Mill-Turn CAM Expert (Autodesk Fusion): , paid per task",
-      "field": "Engineering",
-      "pay": "$60–$120/hr",
-      "posted_at": "2026-12-02"
-    },
-    {
-      "id": "900aaacc-103e-4774-98c8-a359124611d8",
-      "title": "Software Engineer",
-      "field": "Software Engineering",
-      "pay": "$240–$280/hr",
-      "posted_at": "2026-12-02"
-    },
-    {
-      "id": "53a003fd-b1de-4a25-aeeb-22597f955705",
-      "title": "Generalist",
-      "field": "Robotics",
-      "pay": "$20–$35/hr",
-      "posted_at": "2026-12-02"
-    },
-    {
-      "id": "4ca71b0f-b902-4afd-9f5e-9420e73371d6",
-      "title": "Communications/Marketing & Design Expert",
-      "field": "Arts & Design",
-      "pay": "$240–$280/hr",
-      "posted_at": "2026-12-02"
-    },
-    {
-      "id": "397d31de-851b-44ea-853d-ec9cd03b71b4",
-      "title": "Social and Community Lead",
-      "field": "Business & Operations",
-      "pay": "$20–$35/hr",
-      "posted_at": "2026-12-02"
-    },
-    {
-      "id": "37a2aba9-4afe-443e-84a4-4660e2a6f89f",
-      "title": "Marketing Analytics Lead",
-      "field": "Business & Operations",
-      "pay": "$20–$50/hr",
-      "posted_at": "2026-12-02"
-    },
-    {
-      "id": "1d9074a2-6be1-4692-9563-d93b9ff4b8c0",
-      "title": "Parking Compliance and Citation Review Specialist",
-      "field": "Finance",
-      "pay": "$40–$60/hr",
-      "posted_at": "2026-12-02"
-    },
-    {
-      "id": "1b8314c6-dc77-46e6-8e79-fc331d1c0781",
-      "title": "Insurance Claims Expert, Liability and Property",
-      "field": "Finance",
-      "pay": "$20–$60/hr",
-      "posted_at": "2026-12-02"
-    },
-    {
-      "id": "05481aa1-12c9-4a09-bece-014db686b5e5",
-      "title": "Growth Marketing Manager",
-      "field": "Business & Operations",
-      "pay": "$20–$40/hr",
-      "posted_at": "2026-12-02"
-    },
-    {
-      "id": "fe4f3882-875c-4168-92d0-0d53634676c3",
-      "title": "Internal Medicine Physician",
-      "field": "Healthcare",
-      "pay": "$40–$90/hr",
-      "posted_at": "2026-12-01"
-    },
-    {
-      "id": "f350c584-3826-4835-986f-9bca48ed208a",
-      "title": "Junior Transactional Attorney",
-      "field": "Legal",
-      "pay": "$70–$90/hr",
-      "posted_at": "2026-12-01"
-    },
-    {
-      "id": "df20552c-d5c4-4d4b-a3bc-7b2659e77fc4",
-      "title": "Technical 3D Artist, Simulation-Ready Assets & Digital Twins",
-      "field": "Robotics",
-      "pay": "$30–$100/hr",
-      "posted_at": "2026-12-01"
-    },
-    {
-      "id": "cdedef83-de80-4201-a659-7a88496f1212",
-      "title": "Investment Funds Attorney",
-      "field": "Legal",
-      "pay": "$90–$130/hr",
-      "posted_at": "2026-12-01"
-    },
-    {
-      "id": "8de073ac-c639-481d-a5f1-e8d066a4e6e1",
-      "title": "Oncologist",
-      "field": "Healthcare",
-      "pay": "$50–$90/hr",
-      "posted_at": "2026-12-01"
-    },
-    {
-      "id": "7d28a472-ad90-4ab3-aa2d-d881a35ffcbe",
-      "title": "Legal Counsel",
-      "field": "Legal",
-      "pay": "$90–$130/hr",
-      "posted_at": "2026-12-01"
-    },
-    {
-      "id": "264af779-6d86-4f48-9674-676a922a309b",
-      "title": "M&A Attorney",
-      "field": "Legal",
-      "pay": "$90–$130/hr",
-      "posted_at": "2026-12-01"
-    },
-    {
-      "id": "afe60e64-3620-4014-92ca-e9a171639089",
-      "title": "Infectious Disease Physician",
-      "field": "Healthcare",
-      "pay": "$100–$150/hr",
-      "posted_at": "2026-11-30"
-    },
-    {
-      "id": "a0e3dea5-4e95-4d05-8150-9f8a354c850b",
-      "title": "Obstetrics and Gynecology (OB/GYN) Physician",
-      "field": "Healthcare",
-      "pay": "$50–$90/hr",
-      "posted_at": "2026-11-30"
-    },
-    {
-      "id": "49f8dcd8-ebf2-4608-a9c3-0b63b20e3df5",
-      "title": "Simulation Engineer, Physics Calibration & Sim-to-Real Validation",
-      "field": "Robotics",
-      "pay": "$30–$100/hr",
-      "posted_at": "2026-11-30"
-    },
-    {
-      "id": "fee3f048-a229-4386-bf43-1890d891cfcd",
-      "title": "Nephrologist",
-      "field": "Healthcare",
-      "pay": "$100–$150/hr",
-      "posted_at": "2026-11-29"
-    },
-    {
-      "id": "704e63bd-803a-4de2-89ae-2c0d53becb19",
-      "title": "Physician Expert Panel",
-      "field": "Healthcare",
-      "pay": "$80–$120/hr",
-      "posted_at": "2026-11-29"
-    },
-    {
-      "id": "63c33e4c-7dac-4da6-a3a8-91e0e09ea5ab",
-      "title": "Endocrinologist",
-      "field": "Healthcare",
-      "pay": "$100–$150/hr",
-      "posted_at": "2026-11-29"
-    },
-    {
-      "id": "5810f305-bcc1-4b0a-bc20-875b32653220",
-      "title": "Ophthalmologist",
-      "field": "Healthcare",
-      "pay": "$100–$150/hr",
-      "posted_at": "2026-11-29"
-    },
-    {
-      "id": "226c173d-5c47-48ae-9fe2-5c5d65261f95",
-      "title": "Dermatologist",
-      "field": "Healthcare",
-      "pay": "$100–$150/hr",
-      "posted_at": "2026-11-29"
-    },
-    {
-      "id": "a8a0b814-85d6-413e-9da9-1efc8a4f9576",
-      "title": "Transactional Attorney",
-      "field": "Legal",
-      "pay": "$75–$90/hr",
-      "posted_at": "2026-11-28"
-    },
-    {
-      "id": "5d3f6960-f04d-4907-a12e-c34782778925",
-      "title": "Lawyer",
-      "field": "Legal",
-      "pay": "$75–$90/hr",
-      "posted_at": "2026-11-28"
-    },
-    {
-      "id": "396c070a-ef59-40a1-a540-267475b605f3",
-      "title": "General Counsel",
-      "field": "Legal",
-      "pay": "$75–$90/hr",
-      "posted_at": "2026-11-28"
-    },
-    {
-      "id": "b98b37ac-2973-4d90-97cb-673fc91d8eb9",
-      "title": "Senior Tax Reviewer",
-      "field": "Finance",
-      "pay": "$30–$70/hr",
-      "posted_at": "2026-11-26"
     }
   ]
 }
