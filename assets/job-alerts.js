@@ -1,93 +1,10 @@
 'use strict';
-(() => {
-  const button = document.getElementById('job-alert-button');
-  const message = document.getElementById('job-alert-status');
-  if (!button || !message) return;
-
-  let sdk = null;
-  let busy = false;
-
-  function status(text) {
-    message.textContent = text;
-  }
-
-  function refreshButton() {
-    if (!sdk) return;
-    if (!sdk.Notifications.isPushSupported()) {
-      button.disabled = true;
-      button.textContent = '🔔 Job Alerts';
-      status('Web notifications are not supported in this browser. Try a supported browser.');
-      return;
-    }
-    const subscribed = Boolean(sdk.User.PushSubscription.optedIn);
-    button.disabled = busy;
-    button.textContent = subscribed ? '🔕 Turn Off Job Alerts' : '🔔 Get Job Alerts';
-    status(subscribed
-      ? 'Job alerts are enabled on this browser. You can turn them off here.'
-      : 'Get browser notifications about newly listed jobs. You can turn them off anytime.');
-  }
-
-  button.addEventListener('click', async () => {
-    if (!sdk || busy) return;
-    busy = true;
-    button.disabled = true;
-    let notice = '';
-    try {
-      if (sdk.User.PushSubscription.optedIn) {
-        await sdk.User.PushSubscription.optOut();
-        notice = 'Job alerts have been turned off for this browser.';
-      } else if ('Notification' in window && Notification.permission === 'denied') {
-        notice = 'Notifications are blocked. Allow them for tundekozma.com in your browser site settings.';
-      } else {
-        // Ask for browser permission only after a visitor clicks the button.
-        if (!sdk.Notifications.permission) {
-          await sdk.Notifications.requestPermission();
-        }
-        if (!sdk.Notifications.permission) {
-          notice = 'Notifications were not enabled. You can try again using the button.';
-        } else {
-          if (!sdk.User.PushSubscription.optedIn) {
-            await sdk.User.PushSubscription.optIn();
-          }
-          notice = sdk.User.PushSubscription.optedIn
-            ? 'Job alerts are enabled for this browser.'
-            : 'Permission granted. Your browser is finishing the subscription; please check again shortly.';
-        }
-      }
-    } catch (error) {
-      console.error('Job alerts:', error);
-      notice = 'Could not update notifications. Please check your browser settings and try again.';
-    } finally {
-      busy = false;
-      refreshButton();
-      if (notice) status(notice);
-    }
-  });
-
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  window.OneSignalDeferred.push(async (OneSignal) => {
-    try {
-      await OneSignal.init({
-        appId: '3480f87b-b423-483b-a045-3214bf981f2d',
-        serviceWorkerPath: '/OneSignalSDKWorker.js',
-        notifyButton: { enable: false },
-        welcomeNotification: { disable: true },
-        autoResubscribe: true,
-        promptOptions: { slidedown: { prompts: [{ type: 'push', autoPrompt: false }] } }
-      });
-      sdk = OneSignal;
-      OneSignal.User.PushSubscription.addEventListener('change', refreshButton);
-      OneSignal.Notifications.addEventListener('permissionChange', refreshButton);
-      refreshButton();
-    } catch (error) {
-      console.error('Job alerts initialization:', error);
-      button.disabled = true;
-      const cause = String(error && (error.message || error) || '');
-      if (/origin|domain|site url|siteurl|site name|web platform|not configured|configuration|app id|invalid app/i.test(cause)) {
-        status('OneSignal web setup is not ready. In OneSignal, open Push & in-app setup → Web and confirm Web is active and the Site URL is https://www.tundekozma.com.');
-      } else {
-        status('Job alerts could not start. Please check that the Web platform is active in OneSignal (Push & in-app setup → Web), then reload this page.');
-      }
-    }
-  });
+(()=>{const button=document.getElementById('job-alert-button'),message=document.getElementById('job-alert-status');if(!button||!message)return;const key='tk-push-consent-v1';let sdk=null,loading=null,busy=false;
+const status=t=>message.textContent=t;
+const saved=()=>{try{return localStorage.getItem(key)==='yes'}catch(e){return false}};
+const save=v=>{try{if(v)localStorage.setItem(key,'yes');else localStorage.removeItem(key)}catch(e){}};
+function refresh(){const on=sdk?Boolean(sdk.User.PushSubscription.optedIn):saved();button.textContent=on?'🔕 Turn Off Job Alerts':'🔔 Get Job Alerts';button.disabled=busy;status(on?'Job alerts are enabled on this browser. You can turn them off here.':'Optional job alerts use OneSignal to process browser and subscription data. Select Get Job Alerts to agree. See our privacy notice.');}
+function load(){if(sdk)return Promise.resolve(sdk);if(loading)return loading;loading=new Promise((resolve,reject)=>{window.OneSignalDeferred=window.OneSignalDeferred||[];window.OneSignalDeferred.push(async os=>{try{await os.init({appId:'3480f87b-b423-483b-a045-3214bf981f2d',serviceWorkerPath:'/OneSignalSDKWorker.js',notifyButton:{enable:false},welcomeNotification:{disable:true},autoResubscribe:false,promptOptions:{slidedown:{prompts:[{type:'push',autoPrompt:false}]}}});sdk=os;os.User.PushSubscription.addEventListener('change',refresh);os.Notifications.addEventListener('permissionChange',refresh);resolve(os);}catch(e){reject(e)}});const script=document.createElement('script');script.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';script.async=true;script.onerror=reject;document.head.append(script)}).catch(e=>{loading=null;throw e});return loading;}
+button.onclick=async()=>{if(busy)return;busy=true;button.disabled=true;let notice='';try{const was=saved()||(sdk&&sdk.User.PushSubscription.optedIn);if(!was&&'Notification'in window&&Notification.permission==='denied'){notice='Notifications are blocked in your browser settings.';return;}const os=await load();if(was){await os.User.PushSubscription.optOut();save(false);notice='Job alerts turned off. You may also revoke notification permission in your browser.';location.reload();return;}if(!os.Notifications.isPushSupported()){notice='This browser does not support web push.';return;}if(!os.Notifications.permission)await os.Notifications.requestPermission();if(os.Notifications.permission){await os.User.PushSubscription.optIn();save(true);notice='Job alerts requested for this browser.';}else{save(false);await os.User.PushSubscription.optOut();notice='Notifications were not enabled.';}}catch(e){notice='Could not update alerts. Please check browser settings and try again.';}finally{busy=false;refresh();if(notice)status(notice);}};
+refresh();if(saved())load().then(refresh).catch(()=>status('Job alerts could not start. Please try again.'));
 })();
