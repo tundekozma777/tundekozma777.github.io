@@ -1,7 +1,7 @@
 name: Refresh recently listed opportunities
 on:
   schedule:
-    - cron: '17 15 * * *'  # Daily afternoon refresh, Athens time.
+    - cron: '17 2,6,10,14,18 * * *'  # Five refreshes, Athens time.
       timezone: 'Europe/Athens'
     - cron: '17 22 * * *'  # Daily evening refresh and ONE push digest, Athens time.
       timezone: 'Europe/Athens'
