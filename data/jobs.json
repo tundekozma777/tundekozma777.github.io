@@ -23,6 +23,13 @@
       "posted_at": "2026-12-17"
     },
     {
+      "id": "d1684a63-4792-49bc-a956-dbf5245fe644",
+      "title": "Enfermero/a (México)",
+      "field": "Medicine",
+      "pay": "$70–$83/hr",
+      "posted_at": "2026-12-17"
+    },
+    {
       "id": "cb1c4e2b-f380-4f85-a6c6-e868cf50310b",
       "title": "Electronics, Embedded Systems & Robotics Specialist",
       "field": "Applied Engineering",
@@ -40,7 +47,7 @@
       "id": "5d15ac27-eac0-4c8b-8d46-846074a90e99",
       "title": "Primary Care Physician",
       "field": "Medicine",
-      "pay": "$40–$80/hr",
+      "pay": "$70–$100/hr",
       "posted_at": "2026-12-17"
     },
     {
@@ -240,6 +247,20 @@
       "posted_at": "2026-12-14"
     },
     {
+      "id": "9318f7f5-c848-42f6-b0bf-6f9f0a7feb37",
+      "title": "UAS and Robotics SME",
+      "field": "Robotics",
+      "pay": "$80–$250/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
+      "id": "553862b4-a7dd-4085-9ac6-4f670a16d6ec",
+      "title": "Rocket, Directed Energy and Advanced Defense SME",
+      "field": "Other",
+      "pay": "$80–$250/hr",
+      "posted_at": "2026-12-14"
+    },
+    {
       "id": "42888a31-a1e1-4d11-a7e4-f01caf6fd185",
       "title": "Singer (Asia)",
       "field": "Language & Audio",
@@ -352,6 +373,13 @@
       "posted_at": "2026-12-11"
     },
     {
+      "id": "db51ec5c-7c9c-4cff-9d49-b17f1cf111ec",
+      "title": "Firearms and Ammunition Specialist",
+      "field": "Other",
+      "pay": "$80–$250/hr",
+      "posted_at": "2026-12-11"
+    },
+    {
       "id": "d3092f6f-1317-46eb-84b4-f7e0d223ed0f",
       "title": "Auction Expert (MSc. or PhD)",
       "field": "Finance",
@@ -409,7 +437,7 @@
     },
     {
       "id": "6636ac1f-eae3-472d-827a-aaf8ac136413",
-      "title": "Senior Mechanical Design Engineer - Consumer Hardware",
+      "title": "Senior Mechanical Design Engineer - Consumer Electronics",
       "field": "Applied Engineering",
       "pay": "$100–$200/hr",
       "posted_at": "2026-12-11"
@@ -517,6 +545,13 @@
       "title": "Legal Expert (Emerging Company & Venture Capital)",
       "field": "Law",
       "pay": "$80–$180/hr",
+      "posted_at": "2026-12-11"
+    },
+    {
+      "id": "06a50705-f4e9-4e6f-9ac6-7d5dddac74f4",
+      "title": "Aircraft and Naval Platform SME",
+      "field": "Other",
+      "pay": "$80–$250/hr",
       "posted_at": "2026-12-11"
     },
     {
@@ -1091,41 +1126,6 @@
       "title": "Life Sciences Research Expert (Python)",
       "field": "Science & Research",
       "pay": "$60–$120/hr (paid per task)",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "bd135bc3-c23e-4498-93f7-ea6d620a6fd8",
-      "title": "Large Codebases and Frameworks (SWE)",
-      "field": "Software Engineering",
-      "pay": "$60–$120/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "915f8f0e-567a-49c0-aa3a-f2f37f325644",
-      "title": "Senior Book Editor",
-      "field": "Other",
-      "pay": "$80–$120/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "823d82cc-fdf0-4c6d-9c21-d14241c38f2e",
-      "title": "Materials Science Expert",
-      "field": "Other",
-      "pay": "$60–$120/hr (paid per task)",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "3d7c88d3-4730-42a8-9f40-a1bdf3803318",
-      "title": "Elevator and Escalator Adjuster",
-      "field": "Other",
-      "pay": "$40–$60/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "15583619-1c91-4492-9a18-3fc0f8d1d654",
-      "title": "Freight Damage Claims Examiner",
-      "field": "Other",
-      "pay": "$40–$60/hr",
       "posted_at": "2026-12-03"
     }
   ]
