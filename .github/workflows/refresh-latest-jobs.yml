@@ -24,7 +24,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Refresh titles from published RSS feeds
+      - name: Refresh titles from licensed public open data
         run: python scripts/update_jobs.py
       - name: Notify opted-in readers if new roles were discovered
         if: github.event_name == 'schedule' && github.event.schedule == '17 22 * * *'
