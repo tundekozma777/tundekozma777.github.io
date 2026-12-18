@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Send one optional evening digest for new roles found across both daily checks.
+"""Send one optional evening digest for new roles found across all daily checks.
 
 Tracks previously considered role IDs in data/notification-state.json, so jobs
 discovered at 15:00 can still be included in the 22:00 digest. An idempotency
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import json
 import os
 import sys
@@ -35,16 +36,17 @@ def main() -> int:
         print("OneSignal push disabled: ONESIGNAL_REST_API_KEY secret missing.")
         return 0
     now = datetime.now(timezone.utc)
-    today = now.date()
+    today = now.astimezone(ZoneInfo("Europe/Athens")).date()
+    feed_date = now.date()
     current = json.loads(JOBS.read_text(encoding="utf-8"))
-    if current.get("checked_at") != today.isoformat():
+    if current.get("checked_at") != feed_date.isoformat():
         print("Job feed has not been successfully checked today; no digest.")
         return 0
     if not STATE.exists():
         print("Missing notification baseline; no digest to prevent an unexpected broadcast.")
         return 0
     state = json.loads(STATE.read_text(encoding="utf-8"))
-    if state.get("last_digest_date") == today.isoformat():
+    if state.get("last_sent_local_date") == today.isoformat():
         print("Daily digest already processed: skipping.")
         return 0
     seen = set(state.get("seen_ids", []))
@@ -65,16 +67,15 @@ def main() -> int:
     # Keep a rolling baseline so that the afternoon refresh is included,
     # and posts that disappear from the 160-entry list aren't re-announced.
     future_state = {
-        "last_digest_date": today.isoformat(),
+        "last_sent_local_date": today.isoformat(),
         "seen_ids": sorted(seen | latest_ids),
     }
     if not added:
         print("No newly discovered recent positions; no notification.")
-        write_state(future_state)
         return 0
 
     count = len(added)
-    request_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{APP_ID}:jobs:{today.isoformat()}"))
+    request_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{APP_ID}:jobs:athens:{today.isoformat()}"))
     payload = {
         "app_id": APP_ID,
         "target_channel": "push",
