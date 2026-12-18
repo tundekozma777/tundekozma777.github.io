@@ -9,6 +9,27 @@
   },
   "jobs": [
     {
+      "id": "db7d43a7-65e5-495c-91d7-fef54e971932",
+      "title": "Mechanical CAD Design Expert",
+      "field": "Other",
+      "pay": "$60–$90/hr",
+      "posted_at": "2026-12-18"
+    },
+    {
+      "id": "d353632a-dbc3-4b44-b868-902c4b14bd41",
+      "title": "Family Medicine Physician",
+      "field": "Medicine",
+      "pay": "$70–$100/hr",
+      "posted_at": "2026-12-18"
+    },
+    {
+      "id": "332445d1-8422-415d-b9f2-8fa264a59838",
+      "title": "FreeCAD Design Expert",
+      "field": "Other",
+      "pay": "$60–$90/hr",
+      "posted_at": "2026-12-18"
+    },
+    {
       "id": "ef6c91e6-7481-43ea-b7bf-aecf4c6a7b83",
       "title": "Generalist AI trainer",
       "field": "Generalist",
@@ -509,7 +530,7 @@
       "id": "2593bd3a-74d1-4934-8121-1e1f5b30b5ca",
       "title": "Video Data Collector (Insta360 X5 or X6 series)",
       "field": "Robotics",
-      "pay": "$10–$25/hr",
+      "pay": "$10–$30/hr",
       "posted_at": "2026-12-11"
     },
     {
@@ -682,7 +703,7 @@
     },
     {
       "id": "3925bd92-ff78-4462-bc65-0d473f62b5a8",
-      "title": "Video Data Collector (Insta360 X-series) (India, Thailand, Indonesia, Malaysia, Brazil, Korea-based)",
+      "title": "Video Data Collector (Insta360 X-series)",
       "field": "Robotics",
       "pay": "$12/hr",
       "posted_at": "2026-12-10"
@@ -1105,27 +1126,6 @@
       "title": "Inpatient Medical Coder",
       "field": "Medicine",
       "pay": "$20–$70/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "eaee6e74-1609-46df-ad41-8ac0bf5f7bd7",
-      "title": "Workflows and Integrations (SWE)",
-      "field": "Software Engineering",
-      "pay": "$60–$120/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "d4fe336c-9063-4171-889a-726c00db127a",
-      "title": "Protective Coatings Inspector",
-      "field": "Other",
-      "pay": "$40–$60/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "d3577355-f4c1-4efa-853e-a87063455423",
-      "title": "Computational Neuroscientist",
-      "field": "Medicine",
-      "pay": "$60–$120/hr",
       "posted_at": "2026-12-03"
     }
   ]
