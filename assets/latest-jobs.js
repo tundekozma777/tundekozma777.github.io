@@ -4,7 +4,10 @@
   const el = (id) => document.getElementById(id);
   const list = el('jobs'), count = el('result-count'), search = el('search'), field = el('field'), more = el('more');
   el('year').textContent = String(new Date().getFullYear());
-  let all = [], selected = [], shown = 18;
+  const catalog=window.TKCategories, category=document.body.dataset.category||'';
+  const group=j=>catalog?.classify(j)||j.field||'Other';
+  const label=j=>catalog?.bySlug[group(j)]?.label||j.field||'Specialist opportunity';
+  let all = [], selected = [], shown = 18, ready = false;
 
   function asDate(value) {
     if (!value) return null;
@@ -23,7 +26,7 @@
   function card(job) {
     const article = document.createElement('article'); article.className = 'job';
     const top = document.createElement('div');
-    top.append(text('span', job.field || 'Specialist opportunity', 'job-type'));
+    top.append(text('span', label(job), 'job-type'));
     top.append(text('h3', job.title || 'Untitled role'));
     article.append(top);
     const footer = document.createElement('div'); footer.className='job-footer';
@@ -41,7 +44,7 @@
   }
   function render() {
     const term = search.value.toLowerCase().trim(), chosen = field.value;
-    selected = all.filter(job => (!chosen || (job.field || '') === chosen) && (!term || [job.title,job.field,job.pay].join(' ').toLowerCase().includes(term)));
+    selected = all.filter(job => (!chosen || group(job) === chosen) && (!term || [job.title,job.field,label(job),job.pay].join(' ').toLowerCase().includes(term)));
     list.replaceChildren();
     const subset=selected.slice(0,shown);
     if (!subset.length) {
@@ -54,13 +57,15 @@
     more.hidden = shown >= selected.length;
   }
   more.addEventListener('click', () => { shown += 18; render(); });
-  [search,field].forEach(input=>input.addEventListener('input',()=>{shown=18;render();}));
-  fetch('data/jobs.json?v=' + Date.now(), { cache:'no-store' }).then(response=>{if(!response.ok) throw new Error('HTTP '+response.status);return response.json();}).then(data=>{
+  [search,field].forEach(input=>input.addEventListener('input',()=>{if(ready){shown=18;render();}}));
+  fetch('/data/jobs.json?v=' + Date.now(), { cache:'no-store' }).then(response=>{if(!response.ok) throw new Error('HTTP '+response.status);return response.json();}).then(data=>{
     if (!Array.isArray(data.jobs)) throw new Error('Unexpected job list');
-    all = data.jobs.filter(j=>j && typeof j.title==='string' && j.title.trim() && j.title.length<220);
+    all = data.jobs.filter(j=>j && typeof j.title==='string' && j.title.trim() && j.title.length<220 && (!category || catalog?.matches(j,category)));
     all.sort((a,b)=>(b.posted_at || '').localeCompare(a.posted_at || '') || a.title.localeCompare(b.title));
-    const fields=[...new Set(all.map(j=>j.field).filter(Boolean))].sort();
-    fields.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;field.append(option);});
+    const fields=[...new Set(all.map(group).filter(Boolean))].sort((a,b)=>(catalog?.bySlug[a]?.label||a).localeCompare(catalog?.bySlug[b]?.label||b));
+    fields.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=catalog?.bySlug[name]?.label||name;field.append(option);});
+    if(category && category!=='high-paying-jobs') field.hidden=true;
+    ready=true;
     const when=asDate(data.checked_at), age=when ? (Date.now()-when.getTime())/86400000 : Infinity;
     el('last-checked').textContent = when ? ((age>3 ? 'Last available check: ' : 'Source checked: ') + displayDate(data.checked_at)) : 'Date not available';
     if(age>3) el('last-checked').style.background = '#fff3df';
@@ -90,9 +95,9 @@
     render();
   }).catch(()=>{
     el('last-checked').textContent='Live listings temporarily unavailable';
-    list.replaceChildren();const message = document.createElement('div');message.className='message';
-    message.append(text('h3', 'The latest listings are temporarily unavailable'));
-    message.append(text('p', 'Please use the Browse all opportunities button above to see available roles on the external platform.'));
-    list.append(message); count.textContent='';
+    search.disabled=true;field.disabled=true;more.hidden=true;
+    if(list.querySelector('.job')) {count.textContent='Live refresh unavailable; showing the last published list. Confirm availability on the external platform.';return;}
+    if(list.querySelector('.message')) return;
+    list.append(text('p','Live listings are temporarily unavailable. Browse the external directory for current opportunities.','message'));
   });
 })();

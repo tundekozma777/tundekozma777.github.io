@@ -26,6 +26,8 @@ jobs:
           python-version: '3.12'
       - name: Refresh titles from licensed public open data
         run: python scripts/update_jobs.py
+      - name: Build current category pages and sitemap
+        run: node scripts/build_categories.cjs
       - name: Notify opted-in readers if new roles were discovered
         if: github.event_name == 'schedule' && github.event.schedule == '17 22 * * *'
         env:
@@ -34,13 +36,13 @@ jobs:
         continue-on-error: true
       - name: Publish new list if changed
         run: |
-          if git diff --quiet -- data/jobs.json data/notification-state.json; then
+          if git diff --quiet -- data/jobs.json data/notification-state.json index.html categories sitemap.xml && [ -z "$(git ls-files --others --exclude-standard -- categories)" ]; then
             echo 'No changes to publish.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/jobs.json data/notification-state.json
+          git add data/jobs.json data/notification-state.json index.html categories sitemap.xml
           git commit -m 'Refresh recently listed job titles'
           if ! git push; then
             echo 'Main branch changed during refresh; retrying safely.'

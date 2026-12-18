@@ -1,0 +1,31 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {categories,bySlug,classify,matches,highPay}=require('../assets/category-map.js');
+const root=path.resolve(__dirname,'..');
+const data=JSON.parse(fs.readFileSync(path.join(root,'data/jobs.json'),'utf8'));
+const c=(title,field)=>classify({title,field});
+assert.equal(c('Remote Business Analyst, Excel and Forecasting (US)','Other'),'business-finance-jobs');
+assert.equal(c('Registered Nurse (US)','Medicine'),'healthcare-jobs');
+assert.equal(c('Backend Engineer','Software Engineering'),'software-engineering-jobs');
+assert.equal(c('GIS & Geospatial Specialist','Applied Engineering'),'engineering-jobs');
+assert.equal(c('Generalist AI trainer','Generalist'),'ai-training-jobs');
+assert.equal(c('Language Reviewer','Generalist'),'language-audio-jobs');
+assert.equal(c('Legal Expert (Tax Law)','Finance'),'legal-jobs');
+assert.equal(c('Unknown Specialist','Other'),'other-specialist-jobs');
+assert(highPay({pay:'$50–$123/hr'}));assert(!highPay({pay:'Up to $150/hr'}));assert(!highPay({pay:'$25–$123/hr'}));assert(!highPay({pay:'$500/task'}));
+for(const j of data.jobs)assert(bySlug[classify(j)]);
+const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+assert.equal((sitemap.match(/<loc>/g)||[]).length,categories.length+1);
+const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+for(const cat of categories){
+  const href='/categories/'+cat.slug+'/';
+  const html=fs.readFileSync(path.join(root,href.slice(1),'index.html'),'utf8');
+  assert(home.includes('href="'+href+'"'));
+  assert(sitemap.includes('https://www.tundekozma.com'+href+'</loc>'));
+  assert(html.includes('rel="canonical" href="https://www.tundekozma.com'+href+'"'));
+  assert(html.includes('data-category="'+cat.slug+'"'));
+  assert(html.includes('assets/privacy.js'));
+  assert(!html.includes('application/ld+json'));
+  assert.equal((html.match(/<article class="job">/g)||[]).length,Math.min(18,data.jobs.filter(j=>matches(j,cat.slug)).length));
+}
+console.log('Category, compensation, HTML and sitemap checks passed.');
