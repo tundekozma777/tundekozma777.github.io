@@ -9,6 +9,13 @@
   },
   "jobs": [
     {
+      "id": "f4f3539d-94f1-4610-bcde-49569eeabe06",
+      "title": "Cybersecurity Challenge Expert (TryHackMe)",
+      "field": "Cybersecurity",
+      "pay": "$60–$120/hr (paid per task)",
+      "posted_at": "2026-12-18"
+    },
+    {
       "id": "db7d43a7-65e5-495c-91d7-fef54e971932",
       "title": "Mechanical CAD Design Expert",
       "field": "Other",
@@ -23,11 +30,25 @@
       "posted_at": "2026-12-18"
     },
     {
+      "id": "96aef7a9-da0f-43c9-957a-a6e12904bd22",
+      "title": "Audit and Controls Reviewer",
+      "field": "Finance",
+      "pay": "$30–$90/hr",
+      "posted_at": "2026-12-18"
+    },
+    {
       "id": "332445d1-8422-415d-b9f2-8fa264a59838",
       "title": "FreeCAD Design Expert",
       "field": "Other",
       "pay": "$60–$90/hr",
       "posted_at": "2026-12-18"
+    },
+    {
+      "id": "f470446c-621b-47c0-a946-6683111ea054",
+      "title": "Outpatient Primary Care Physician",
+      "field": "Medicine",
+      "pay": "$70–$100/hr",
+      "posted_at": "2026-12-17"
     },
     {
       "id": "ef6c91e6-7481-43ea-b7bf-aecf4c6a7b83",
@@ -276,7 +297,7 @@
     },
     {
       "id": "553862b4-a7dd-4085-9ac6-4f670a16d6ec",
-      "title": "Rocket, Directed Energy and Advanced Defense SME",
+      "title": "Rocket and Advanced Defense SME",
       "field": "Other",
       "pay": "$80–$250/hr",
       "posted_at": "2026-12-14"
@@ -1106,27 +1127,6 @@
       "field": "Other",
       "pay": "$25–$45/hr",
       "posted_at": "2026-12-04"
-    },
-    {
-      "id": "0e96e70f-4be0-4ee3-8ee5-21d028e2d8bc",
-      "title": "Federal Civil Litigation Attorney",
-      "field": "Law",
-      "pay": "$150–$250/hr",
-      "posted_at": "2026-12-04"
-    },
-    {
-      "id": "00a066e3-4f9b-4a43-896e-403a76c49c6d",
-      "title": "Geriatric Medicine Physician (Geriatrician)",
-      "field": "Medicine",
-      "pay": "$80–$100/hr",
-      "posted_at": "2026-12-04"
-    },
-    {
-      "id": "ff24bfd0-7ba8-431a-851a-3b7ae37c54dc",
-      "title": "Inpatient Medical Coder",
-      "field": "Medicine",
-      "pay": "$20–$70/hr",
-      "posted_at": "2026-12-03"
     }
   ]
 }
