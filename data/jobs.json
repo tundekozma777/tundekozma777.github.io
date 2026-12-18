@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-17",
+  "checked_at": "2026-12-18",
   "source": {
     "name": "TrainerGigs",
     "url": "https://trainergigs.com",
     "license": "CC BY 4.0",
-    "counted_at": "2026-12-17",
+    "counted_at": "2026-12-18",
     "modified": true
   },
   "jobs": [
@@ -877,6 +877,13 @@
       "posted_at": "2026-12-05"
     },
     {
+      "id": "f4dab48c-a48b-4093-8c37-33033afd173f",
+      "title": "Gravador(a) de Vídeos com Smartphone",
+      "field": "Robotics",
+      "pay": "$6/hr",
+      "posted_at": "2026-12-05"
+    },
+    {
       "id": "e33fe0f2-be2c-4bd7-ae0e-e7ea089aa2cc",
       "title": "Pharmacovigilance Expert",
       "field": "Medicine",
@@ -1119,13 +1126,6 @@
       "title": "Computational Neuroscientist",
       "field": "Medicine",
       "pay": "$60–$120/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "d159c27a-f44c-47eb-b915-86d23e3dd028",
-      "title": "Life Sciences Research Expert (Python)",
-      "field": "Science & Research",
-      "pay": "$60–$120/hr (paid per task)",
       "posted_at": "2026-12-03"
     }
   ]
