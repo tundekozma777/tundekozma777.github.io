@@ -39,6 +39,7 @@ function source(){
   let s='Job data: <a href="https://trainergigs.com/" target="_blank" rel="noopener noreferrer">TrainerGigs</a>';
   if(data.source?.license==='CC BY 4.0')s+=' · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Selected and formatted from public data';
   if(data.source?.counted_at)s+=' · Source date: '+esc(data.source.counted_at);
+  if(jobs.some(j=>j.manual))s+=' · Also includes individually supplied listings';
   return s+' · Last updated: '+esc(data.checked_at||'date unavailable');
 }
 function listPage(html,c){

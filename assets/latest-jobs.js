@@ -92,6 +92,7 @@
       sc.append(' · ',license,' · Selected and formatted from public data');
       if(data.source.counted_at) sc.append(' · Source date: '+displayDate(data.source.counted_at));
     }
+    if(all.some(j=>j.manual)) sc.append(' · Also includes individually supplied listings');
     sc.append(' · Last updated: ' + (when ? displayDate(data.checked_at) : 'date unavailable'));
     render();
   }).catch(()=>{

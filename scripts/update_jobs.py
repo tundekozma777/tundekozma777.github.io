@@ -3,7 +3,8 @@
 
 Only recent, dated micro1 roles are selected. Do not retain the downloaded
 dataset, descriptions, candidate information, or source-provided application URLs.
-Manually supplied referral URLs and excluded IDs are kept in referral-overrides.json.
+Manually supplied referral URLs, individually listed roles and excluded IDs
+are kept in referral-overrides.json. Manual listings expire after MAX_AGE_DAYS.
 https://trainergigs.com/open-data documents the license, schema and endpoint.
 """
 from __future__ import annotations
@@ -125,7 +126,33 @@ def parse_data(data, now, overrides=None):
             unique[role_id] = role
     if len(unique) < 3:
         raise ValueError("Too few eligible recent roles; previous list left untouched")
-    roles = sorted(apply_referral_overrides(unique.values(), overrides or {}), key=lambda row: (row["posted_at"], row["id"]), reverse=True)[:MAX_POSTS]
+    overrides = overrides or {}
+    # Individually confirmed listings missing from the source remain visible for
+    # the normal directory freshness window; the date is when we listed them.
+    manual = {}
+    for entry in overrides.get("manual_jobs", []):
+        if not isinstance(entry, dict):
+            continue
+        role_id = entry.get("id")
+        listed = day(entry.get("posted_at"))
+        title = entry.get("title")
+        field = entry.get("field")
+        pay = entry.get("pay")
+        if (not isinstance(role_id, str) or not ROLE_ID.fullmatch(role_id)
+                or not listed or not 0 <= (today - listed).days <= MAX_AGE_DAYS
+                or not isinstance(title, str) or not 4 <= len(title) <= 165
+                or not isinstance(field, str) or not isinstance(pay, str)):
+            continue
+        manual[role_id] = {"id": role_id, "title": title, "field": field,
+                           "pay": pay, "posted_at": listed.isoformat(), "manual": True}
+    confirmed = [row for row in apply_referral_overrides(manual.values(), overrides)
+                 if row.get("apply_url")]
+    included = {row["id"] for row in confirmed}
+    sort_key = lambda row: (row["posted_at"], row["id"])
+    source_roles = sorted(apply_referral_overrides(
+        (row for key, row in unique.items() if key not in included), overrides),
+        key=sort_key, reverse=True)[:MAX_POSTS]
+    roles = sorted(source_roles + confirmed, key=sort_key, reverse=True)
     return {"checked_at": today.isoformat(), "source": {"name": "TrainerGigs", "url": SOURCE, "license": "CC BY 4.0", "counted_at": counted.isoformat(), "modified": True}, "jobs": roles}
 
 
