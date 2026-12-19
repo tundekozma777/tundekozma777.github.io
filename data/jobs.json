@@ -18,6 +18,13 @@
       "apply_url": "https://jobs.micro1.ai/post/e5a0105a-1535-4ea8-97ff-d6ff43441e42?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
+      "id": "9b51cdb7-c74a-4d95-90f5-c299a2ac080b",
+      "title": "Medical Writer (Pharmaceutical)",
+      "field": "Medicine",
+      "pay": "$30–$60/hr",
+      "posted_at": "2026-12-19"
+    },
+    {
       "id": "f4f3539d-94f1-4610-bcde-49569eeabe06",
       "title": "Cybersecurity Challenge Expert (TryHackMe)",
       "field": "Cybersecurity",
@@ -444,20 +451,6 @@
       "posted_at": "2026-12-11"
     },
     {
-      "id": "ef9ab42f-cf16-4df0-9ce5-83027f2be57e",
-      "title": "Backend Engineer",
-      "field": "Software Engineering",
-      "pay": "$65–$120/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
-      "id": "e907ce21-988d-4d34-87b1-a902bbd07316",
-      "title": "Frontend Engineer",
-      "field": "Software Engineering",
-      "pay": "$65–$120/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
       "id": "e58d5dc5-f949-4816-8a80-cdb0664efdc3",
       "title": "Legal Expert (American Indian Law)",
       "field": "Law",
@@ -570,13 +563,6 @@
       "posted_at": "2026-12-11"
     },
     {
-      "id": "52aa43d8-136f-49e9-878b-8d2c0294cfbd",
-      "title": "Software Developer",
-      "field": "Software Engineering",
-      "pay": "$65–$120/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
       "id": "47cdb696-2c83-4580-9e97-b9f21b6b7a8c",
       "title": "Go-to-Market Specialist (GTM)",
       "field": "Business & Operations",
@@ -602,13 +588,6 @@
       "title": "Media Programmer (Audio, Video, Graphics & 3D)",
       "field": "Other",
       "pay": "$60–$120/hr (paid per task)",
-      "posted_at": "2026-12-11"
-    },
-    {
-      "id": "2be2c6aa-c90f-4308-85ce-9c1d04e03c30",
-      "title": "Full Stack Developer",
-      "field": "Software Engineering",
-      "pay": "$65–$120/hr",
       "posted_at": "2026-12-11"
     },
     {
@@ -1162,6 +1141,34 @@
       "title": "Otolaryngologist (ENT Physician)",
       "field": "Medicine",
       "pay": "",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "3db9fb39-3cb9-4111-bfee-d097e7c8c62d",
+      "title": "Military Intelligence Expert",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "16814b19-23b2-432c-98a4-c91126261d2c",
+      "title": "Military Intelligence Expert - French Speaking",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "0e96e70f-4be0-4ee3-8ee5-21d028e2d8bc",
+      "title": "Federal Civil Litigation Attorney",
+      "field": "Law",
+      "pay": "$150–$250/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "00a066e3-4f9b-4a43-896e-403a76c49c6d",
+      "title": "Geriatric Medicine Physician (Geriatrician)",
+      "field": "Medicine",
+      "pay": "$80–$100/hr",
       "posted_at": "2026-12-04"
     }
   ]
