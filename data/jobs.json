@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-18",
+  "checked_at": "2026-12-19",
   "source": {
     "name": "TrainerGigs",
     "url": "https://trainergigs.com",
     "license": "CC BY 4.0",
-    "counted_at": "2026-12-18",
+    "counted_at": "2026-12-19",
     "modified": true
   },
   "jobs": [
@@ -30,10 +30,38 @@
       "posted_at": "2026-12-18"
     },
     {
+      "id": "d2e8dad0-8338-4b10-9d7b-4edf2bdbada3",
+      "title": "Family Medicine Physician",
+      "field": "Medicine",
+      "pay": "$80–$105/hr",
+      "posted_at": "2026-12-18"
+    },
+    {
       "id": "96aef7a9-da0f-43c9-957a-a6e12904bd22",
       "title": "Audit and Controls Reviewer",
       "field": "Finance",
       "pay": "$30–$90/hr",
+      "posted_at": "2026-12-18"
+    },
+    {
+      "id": "7858b94a-d368-4502-8cc6-9a203c02002d",
+      "title": "Senior Physician Adjudicator - Internal/Family Medicine",
+      "field": "Medicine",
+      "pay": "$80–$115/hr",
+      "posted_at": "2026-12-18"
+    },
+    {
+      "id": "3da41454-921e-482b-81ee-ddefdbbcfe88",
+      "title": "Nurse Practitioner/Physician Assistant",
+      "field": "Medicine",
+      "pay": "$50–$75/hr",
+      "posted_at": "2026-12-18"
+    },
+    {
+      "id": "39819799-58d7-4fa3-a791-a44bfb2072f1",
+      "title": "Internal Medicine Physician",
+      "field": "Medicine",
+      "pay": "$80–$115/hr",
       "posted_at": "2026-12-18"
     },
     {
@@ -1080,13 +1108,6 @@
       "posted_at": "2026-12-04"
     },
     {
-      "id": "9aefedea-c430-4791-a229-0266c300bcbb",
-      "title": "Remote Licensed Therapist",
-      "field": "Medicine",
-      "pay": "$50–$70/hr",
-      "posted_at": "2026-12-04"
-    },
-    {
       "id": "7a9a3982-00c0-4dbf-9d7d-14fb9d83b103",
       "title": "Derivatives Counsel",
       "field": "Law",
@@ -1105,27 +1126,6 @@
       "title": "Otolaryngologist (ENT Physician)",
       "field": "Medicine",
       "pay": "",
-      "posted_at": "2026-12-04"
-    },
-    {
-      "id": "3db9fb39-3cb9-4111-bfee-d097e7c8c62d",
-      "title": "Military Intelligence Expert",
-      "field": "Other",
-      "pay": "$90–$170/hr",
-      "posted_at": "2026-12-04"
-    },
-    {
-      "id": "16814b19-23b2-432c-98a4-c91126261d2c",
-      "title": "Military Intelligence Expert - French Speaking",
-      "field": "Other",
-      "pay": "$90–$170/hr",
-      "posted_at": "2026-12-04"
-    },
-    {
-      "id": "1122cd88-bdf7-4289-951d-c5ce2fd67e0f",
-      "title": "Technical Recruiter / Talent Acquisition Specialist",
-      "field": "Other",
-      "pay": "$25–$45/hr",
       "posted_at": "2026-12-04"
     }
   ]
