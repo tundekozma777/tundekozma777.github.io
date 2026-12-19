@@ -27,9 +27,13 @@ function region(s,marker,html){
 }
 function featuredCard(){
   const fallback = '<div class="hero-decor" aria-hidden="true"><div class="decor-top"><span class="decor-icon">✦</span>Opportunities worth exploring</div><div class="decor-row"><b>Technology & AI</b><small>Work on next-generation products</small></div><div class="decor-row"><b>Healthcare & Research</b><small>Bring domain expertise to new projects</small></div><div class="decor-row"><b>Writing & Languages</b><small>Use your communication skills</small></div></div>';
-  if(!config?.id || !/^\/assets\/[a-z0-9-]+\.webp$/.test(config.image||'') || !fs.existsSync(path.join(root,config.image.slice(1))))return fallback;
+  if(!config?.id)return fallback;
   const j=jobs.find(j=>j.id===config.id), link=directApplyUrl(j);
   if(!j||!link)return fallback;
+  // A partial checkout must not silently erase the active featured card.
+  if(!/^\/assets\/[a-z0-9-]+\.webp$/.test(config.image||'') || !fs.existsSync(path.join(root,config.image.slice(1)))) {
+    throw new Error('Configured featured job image missing or invalid; refusing to replace published pages');
+  }
   const details=[config.work_arrangement,config.commitment].filter(x=>typeof x==='string'&&x.trim()).map(esc).join(' · ');
   return '<a class="featured-job" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer sponsored" aria-label="Apply for featured job: '+esc(j.title)+' on the external platform"><span class="featured-label">Featured job</span><img class="featured-image" src="'+esc(config.image)+'" alt="'+esc(j.title)+' — anime illustration of an engineer at work" width="1200" height="800" fetchpriority="high"><span class="featured-info"><span><span class="featured-pay">'+esc(j.pay||'Check pay on platform')+'</span><span class="featured-details">'+details+'</span></span><span class="button featured-cta">Apply Now ↗</span></span></a>';
 }

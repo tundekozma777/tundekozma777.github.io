@@ -30,7 +30,8 @@ for(const cat of categories){
 }
 const overrides=JSON.parse(fs.readFileSync(path.join(root,'data/referral-overrides.json'),'utf8'));
 const featured=data.jobs.find(j=>j.id===overrides.featured_job?.id);
-if(featured&&directApplyUrl(featured)&&fs.existsSync(path.join(root,overrides.featured_job.image.slice(1)))){
+if(featured&&directApplyUrl(featured)){
+  assert(fs.existsSync(path.join(root,overrides.featured_job.image.slice(1))),'Configured featured job image must exist');
   const card=home.match(/<a class="featured-job"[\s\S]*?<\/a>/)?.[0];
   assert(card,'Home displays the selected feature');
   assert(card.includes('href="'+directApplyUrl(featured).replace(/&/g,'&amp;')+'"'));
