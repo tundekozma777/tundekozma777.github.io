@@ -34,12 +34,13 @@
     info.append(text('div', job.pay || 'Check pay on platform', job.pay ? 'job-pay' : 'job-pay none'));
     if (job.posted_at) info.append(text('div', 'Listed ' + displayDate(job.posted_at), 'job-date'));
     footer.append(info);
-    const a = document.createElement('a'); a.href=REFERRAL_URL; a.target='_blank'; a.rel='noopener noreferrer sponsored';
-    a.className='button small-button'; a.textContent='Browse opportunities ↗';
-    a.setAttribute('aria-label', 'Browse all opportunities on external platform; search for ' + job.title);
+    const direct = catalog?.directApplyUrl?.(job);
+    const a = document.createElement('a'); a.href=direct||REFERRAL_URL; a.target='_blank'; a.rel='noopener noreferrer sponsored';
+    a.className='button small-button'; a.textContent=direct?'Apply Now ↗':'Browse opportunities ↗';
+    a.setAttribute('aria-label', direct ? 'Apply for ' + job.title + ' on the external platform' : 'Browse all opportunities on external platform; search for ' + job.title);
     const action = document.createElement('div'); action.className='job-action';
     action.append(a);
-    action.append(text('span', 'Search for this job title on the next page.', 'job-search-tip'));
+    if (!direct) action.append(text('span', 'Search for this job title on the next page.', 'job-search-tip'));
     footer.append(action); article.append(footer); return article;
   }
   function render() {

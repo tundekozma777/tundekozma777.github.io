@@ -2,7 +2,8 @@
 """Refresh the small Latest Jobs list from TrainerGigs' CC BY 4.0 open data.
 
 Only recent, dated micro1 roles are selected. Do not retain the downloaded
-dataset, descriptions, candidate information, or platform application URLs.
+dataset, descriptions, candidate information, or source-provided application URLs.
+Manually supplied referral URLs and excluded IDs are kept in referral-overrides.json.
 https://trainergigs.com/open-data documents the license, schema and endpoint.
 """
 from __future__ import annotations
@@ -19,6 +20,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "jobs.json"
+OVERRIDES_PATH = ROOT / "data" / "referral-overrides.json"
 SOURCE = "https://trainergigs.com"
 OPEN_DATA = SOURCE + "/ai-training-jobs-roles.json"
 MAX_AGE_DAYS = 30
@@ -73,7 +75,28 @@ def format_pay(row):
     return pay
 
 
-def parse_data(data, now):
+def apply_referral_overrides(roles, overrides):
+    """Use only owner-supplied links and exclude explicitly removed IDs."""
+    urls = overrides.get("apply_urls", {})
+    excluded = set(overrides.get("excluded_ids", []))
+    result = []
+    for row in roles:
+        if row["id"] in excluded:
+            continue
+        role = dict(row)
+        role.pop("apply_url", None)
+        url = urls.get(role["id"])
+        if isinstance(url, str) and re.fullmatch(
+            r"https://jobs\.micro1\.ai/post/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}"
+            r"\?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral"
+            r"&utm_medium=share&utm_campaign=job_referral", url
+        ):
+            role["apply_url"] = url
+        result.append(role)
+    return result
+
+
+def parse_data(data, now, overrides=None):
     if not isinstance(data, dict) or not isinstance(data.get("roles"), list):
         raise ValueError("Unexpected open-data format")
     today = now.date()
@@ -102,7 +125,7 @@ def parse_data(data, now):
             unique[role_id] = role
     if len(unique) < 3:
         raise ValueError("Too few eligible recent roles; previous list left untouched")
-    roles = sorted(unique.values(), key=lambda row: (row["posted_at"], row["id"]), reverse=True)[:MAX_POSTS]
+    roles = sorted(apply_referral_overrides(unique.values(), overrides or {}), key=lambda row: (row["posted_at"], row["id"]), reverse=True)[:MAX_POSTS]
     return {"checked_at": today.isoformat(), "source": {"name": "TrainerGigs", "url": SOURCE, "license": "CC BY 4.0", "counted_at": counted.isoformat(), "modified": True}, "jobs": roles}
 
 
@@ -113,7 +136,8 @@ def collect(now=None):
         body = response.read(MAX_BYTES + 1)
     if len(body) > MAX_BYTES:
         raise ValueError("Oversized open-data response")
-    return parse_data(json.loads(body), now)
+    overrides = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
+    return parse_data(json.loads(body), now, overrides)
 
 
 def main():

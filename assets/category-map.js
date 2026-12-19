@@ -52,5 +52,10 @@
   function matches(j,slug) {
     return !slug || (slug==='high-paying-jobs'?highPay(j):classify(j)===slug);
   }
-  return {categories,bySlug,classify,matches,highPay};
+  // Only accept the owner-supplied referral URL format, never arbitrary feed links.
+  function directApplyUrl(j) {
+    const value = j?.apply_url;
+    return typeof value === 'string' && /^https:\/\/jobs\.micro1\.ai\/post\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral$/.test(value) ? value : '';
+  }
+  return {categories,bySlug,classify,matches,highPay,directApplyUrl};
 });

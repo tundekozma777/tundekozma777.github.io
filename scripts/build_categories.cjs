@@ -1,11 +1,11 @@
 /* Generate crawlable category pages and sitemap from the current title/pay-only feed.
  * Run after scripts/update_jobs.py, or independently when categories change.
- * No individual job pages or JobPosting schema: links are to a general referral directory.
+ * No individual job pages or JobPosting schema; owner-supplied links can target individual roles.
  */
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const {categories,bySlug,classify,matches}=require('../assets/category-map.js');
+const {categories,bySlug,classify,matches,directApplyUrl}=require('../assets/category-map.js');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const write=(p,s)=>{const dest=path.join(root,p);fs.mkdirSync(path.dirname(dest),{recursive:true});if(!fs.existsSync(dest)||fs.readFileSync(dest,'utf8')!==s)fs.writeFileSync(dest,s);};
 const domain='https://www.tundekozma.com';
@@ -26,7 +26,11 @@ function region(s,marker,html){
 }
 function jobCard(j){
   const title=esc(j.title), group=esc(bySlug[classify(j)]?.label||j.field||'Specialist opportunity');
-  return '<article class="job"><div><span class="job-type">'+group+'</span><h3>'+title+'</h3></div><div class="job-footer"><div><div class="job-pay'+(j.pay?'':' none')+'">'+esc(j.pay||'Check pay on platform')+'</div>'+(j.posted_at?'<div class="job-date">Listed '+esc(j.posted_at)+'</div>':'')+'</div><div class="job-action"><a href="'+referral+'" target="_blank" rel="noopener noreferrer sponsored" class="button small-button" aria-label="Browse all opportunities on external platform; search for '+title+'">Browse opportunities ↗</a><span class="job-search-tip">Search for this job title on the next page.</span></div></div></article>';
+  const direct=directApplyUrl(j), target=direct?esc(direct):referral;
+  const aria=direct?'Apply for '+title+' on the external platform':'Browse all opportunities on external platform; search for '+title;
+  const actionText=direct?'Apply Now ↗':'Browse opportunities ↗';
+  const tip=direct?'':'<span class="job-search-tip">Search for this job title on the next page.</span>';
+  return '<article class="job"><div><span class="job-type">'+group+'</span><h3>'+title+'</h3></div><div class="job-footer"><div><div class="job-pay'+(j.pay?'':' none')+'">'+esc(j.pay||'Check pay on platform')+'</div>'+(j.posted_at?'<div class="job-date">Listed '+esc(j.posted_at)+'</div>':'')+'</div><div class="job-action"><a href="'+target+'" target="_blank" rel="noopener noreferrer sponsored" class="button small-button" aria-label="'+aria+'">'+actionText+'</a>'+tip+'</div></div></article>';
 }
 function links(active){
   return '<a href="/#latest"'+(!active?' aria-current="page"':'')+'>All opportunities</a>'+categories.map(c=>'<a href="'+url(c)+'"'+(active===c.slug?' aria-current="page"':'')+'>'+esc(c.label)+'</a>').join('');

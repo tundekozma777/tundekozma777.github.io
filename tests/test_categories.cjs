@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {categories,bySlug,classify,matches,highPay}=require('../assets/category-map.js');
+const {categories,bySlug,classify,matches,highPay,directApplyUrl}=require('../assets/category-map.js');
 const root=path.resolve(__dirname,'..');
 const data=JSON.parse(fs.readFileSync(path.join(root,'data/jobs.json'),'utf8'));
 const c=(title,field)=>classify({title,field});
@@ -28,4 +28,25 @@ for(const cat of categories){
   assert(!html.includes('application/ld+json'));
   assert.equal((html.match(/<article class="job">/g)||[]).length,Math.min(18,data.jobs.filter(j=>matches(j,cat.slug)).length));
 }
-console.log('Category, compensation, HTML and sitemap checks passed.');
+const overrides=JSON.parse(fs.readFileSync(path.join(root,'data/referral-overrides.json'),'utf8'));
+assert(!data.jobs.some(j=>overrides.excluded_ids.includes(j.id)));
+assert.equal(directApplyUrl({apply_url:'javascript:alert(1)'}),'');
+for (const j of data.jobs) assert.equal(directApplyUrl(j),overrides.apply_urls[j.id]||'');
+const rendered=[home,...categories.map(c=>fs.readFileSync(path.join(root,'categories',c.slug,'index.html'),'utf8'))];
+for (const html of rendered) {
+  for (const card of html.matchAll(/<article class="job">[\s\S]*?<\/article>/g)) {
+    const markup=card[0];
+    const direct=markup.includes('Apply Now ↗');
+    if(direct) {
+      assert(markup.includes('href="https://jobs.micro1.ai/post/'));
+      assert(!markup.includes('job-search-tip'));
+    } else {
+      assert(markup.includes('href="https://refer.micro1.ai/referral/jobs?'));
+      assert(markup.includes('job-search-tip'));
+    }
+  }
+}
+for(const j of data.jobs.filter(j=>directApplyUrl(j))) {
+  assert(rendered.some(html=>html.includes(directApplyUrl(j).replace(/&/g,'&amp;'))));
+}
+console.log('Category, compensation, HTML, sitemap and referral checks passed.');

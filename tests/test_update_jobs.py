@@ -1,28 +1,44 @@
 import sys
 from pathlib import Path
 from datetime import datetime, timezone
+import json
 import unittest
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from update_jobs import parse_feed, clean_title, parse_date
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from update_jobs import apply_referral_overrides, clean_title, day, parse_data
 
-FEED=b'''<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0"><channel><title>Recent opportunities</title>
-<item><title>AI Language Evaluator at micro1</title><link>https://trainergigs.com/job-micro1-92adefba-ef8c-4d8f-8eee-ed78c1c663b8</link><description>Pay: $30-$60/hr, remote</description><pubDate>Sun, 13 Dec 2026 10:00:00 GMT</pubDate></item>
-<item><title>Other Platform Job</title><link>https://trainergigs.com/job-company-abc</link><pubDate>Sun, 13 Dec 2026 10:00:00 GMT</pubDate></item>
-<item><title>Old position</title><link>https://trainergigs.com/job-micro1-aabbccdd-eeff-1234-aabb-999999999999</link><pubDate>Wed, 01 Jul 2026 09:00:00 GMT</pubDate></item>
-</channel></rss>'''
-
-class TestFeed(unittest.TestCase):
-    def test_only_recent_micro1(self):
-        jobs=parse_feed(FEED,'Language & Audio',datetime(2026,12,14,tzinfo=timezone.utc))
-        self.assertEqual(len(jobs),1)
-        self.assertEqual(jobs[0]['title'],'AI Language Evaluator')
-        self.assertEqual(jobs[0]['pay'],'$30-$60/hr')
-        self.assertEqual(jobs[0]['posted_at'],'2026-12-13')
-    def test_dates(self):
-        self.assertEqual(parse_date('Sun, 13 Dec 2026 10:00:00 GMT'),'2026-12-13')
+class TestUpdate(unittest.TestCase):
     def test_title_cleaning(self):
-        self.assertEqual(clean_title(' Software Engineer | micro1 '),'Software Engineer')
+        self.assertEqual(clean_title(" Software Engineer | micro1 "), "Software Engineer")
 
-if __name__=='__main__':unittest.main()
+    def test_dates(self):
+        self.assertEqual(str(day("2026-12-19")), "2026-12-19")
+        self.assertIsNone(day("2026-02-30"))
+
+    def test_refresh_preserves_manual_links_and_exclusions(self):
+        overrides = json.loads((ROOT / "data/referral-overrides.json").read_text())
+        current = json.loads((ROOT / "data/jobs.json").read_text())
+        # Synthetic refresh of the current list, including the excluded ID.
+        rows = [dict(id="job-micro1-" + j["id"], title=j["title"], field=j["field"],
+                     platform="micro1", kind="role", posted="2026-12-19",
+                     pay_unit="hr", pay_min=30, pay_max=45,
+                     apply_url="https://untrusted.example") for j in current["jobs"]]
+        for excluded in overrides["excluded_ids"]:
+            rows.append(dict(rows[0], id="job-micro1-" + excluded, title="Family Medicine Physician"))
+        refreshed = parse_data({"counted":"2026-12-19","roles":rows},
+                               datetime(2026,12,19,tzinfo=timezone.utc), overrides)
+        actual = {j["id"]:j for j in refreshed["jobs"]}
+        self.assertTrue(set(actual).isdisjoint(overrides["excluded_ids"]))
+        for j in current["jobs"]:
+            self.assertEqual(actual[j["id"]].get("apply_url"), overrides["apply_urls"].get(j["id"]))
+        self.assertEqual(sum("apply_url" in j for j in actual.values()),
+                         sum(j["id"] in overrides["apply_urls"] for j in current["jobs"]))
+
+    def test_invalid_manual_url_is_ignored(self):
+        roles = [{"id":"test","apply_url":"https://untrusted.example"}]
+        self.assertEqual(apply_referral_overrides(roles, {"apply_urls":{"test":"javascript:alert(1)"}}),
+                         [{"id":"test"}])
+
+if __name__ == "__main__":
+    unittest.main()
