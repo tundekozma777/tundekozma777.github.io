@@ -48,5 +48,11 @@
       "pay": "$50–$100/hr (paid per task)",
       "posted_at": "2026-12-19"
     }
-  ]
+  ],
+  "featured_job": {
+    "id": "e5a0105a-1535-4ea8-97ff-d6ff43441e42",
+    "image": "/assets/featured-backend.webp",
+    "work_arrangement": "Remote",
+    "commitment": "Contractor · approx. 15 hours/week"
+  }
 }

@@ -29,6 +29,19 @@ for(const cat of categories){
   assert.equal((html.match(/<article class="job">/g)||[]).length,Math.min(18,data.jobs.filter(j=>matches(j,cat.slug)).length));
 }
 const overrides=JSON.parse(fs.readFileSync(path.join(root,'data/referral-overrides.json'),'utf8'));
+const featured=data.jobs.find(j=>j.id===overrides.featured_job?.id);
+if(featured&&directApplyUrl(featured)&&fs.existsSync(path.join(root,overrides.featured_job.image.slice(1)))){
+  const card=home.match(/<a class="featured-job"[\s\S]*?<\/a>/)?.[0];
+  assert(card,'Home displays the selected feature');
+  assert(card.includes('href="'+directApplyUrl(featured).replace(/&/g,'&amp;')+'"'));
+  assert(card.includes('src="'+overrides.featured_job.image+'"'));
+  assert(card.includes('Featured job')&&card.includes('Apply Now'));
+  for(const cat of categories){
+    const html=fs.readFileSync(path.join(root,'categories',cat.slug,'index.html'),'utf8');
+    assert(!html.includes('<a class="featured-job"'),'Feature belongs on home page only');
+  }
+}
+
 assert(!data.jobs.some(j=>overrides.excluded_ids.includes(j.id)));
 assert.equal(directApplyUrl({apply_url:'javascript:alert(1)'}),'');
 for (const j of data.jobs) assert.equal(directApplyUrl(j),overrides.apply_urls[j.id]||'');

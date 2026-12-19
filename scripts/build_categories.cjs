@@ -17,12 +17,21 @@ if(!Array.isArray(data.jobs))throw new Error('Missing current job list');
 const jobs=data.jobs.filter(j=>j&&typeof j.title==='string'&&j.title.trim()&&j.title.length<220).sort((a,b)=>(b.posted_at||'').localeCompare(a.posted_at||'')||a.title.localeCompare(b.title));
 if(!jobs.length)throw new Error('Empty feed; refusing to replace published pages');
 const referral=base.match(/id="hero-referral-link" href="([^"]+)"/)?.[1];
+const config=JSON.parse(read('data/referral-overrides.json')).featured_job;
 if(!referral)throw new Error('Referral link not found in homepage');
 function region(s,marker,html){
   const start='<!-- '+marker+'_START -->',end='<!-- '+marker+'_END -->';
   const a=s.indexOf(start),b=s.indexOf(end);
   if(a<0||b<a)throw new Error('Missing '+marker+' markers');
   return s.slice(0,a+start.length)+html+s.slice(b);
+}
+function featuredCard(){
+  const fallback = '<div class="hero-decor" aria-hidden="true"><div class="decor-top"><span class="decor-icon">✦</span>Opportunities worth exploring</div><div class="decor-row"><b>Technology & AI</b><small>Work on next-generation products</small></div><div class="decor-row"><b>Healthcare & Research</b><small>Bring domain expertise to new projects</small></div><div class="decor-row"><b>Writing & Languages</b><small>Use your communication skills</small></div></div>';
+  if(!config?.id || !/^\/assets\/[a-z0-9-]+\.webp$/.test(config.image||'') || !fs.existsSync(path.join(root,config.image.slice(1))))return fallback;
+  const j=jobs.find(j=>j.id===config.id), link=directApplyUrl(j);
+  if(!j||!link)return fallback;
+  const details=[config.work_arrangement,config.commitment].filter(x=>typeof x==='string'&&x.trim()).map(esc).join(' · ');
+  return '<a class="featured-job" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer sponsored" aria-label="Apply for featured job: '+esc(j.title)+' on the external platform"><span class="featured-label">Featured job</span><img class="featured-image" src="'+esc(config.image)+'" alt="'+esc(j.title)+' — anime illustration of an engineer at work" width="1200" height="800" fetchpriority="high"><span class="featured-info"><span><span class="featured-pay">'+esc(j.pay||'Check pay on platform')+'</span><span class="featured-details">'+details+'</span></span><span class="button featured-cta">Apply Now ↗</span></span></a>';
 }
 function jobCard(j){
   const title=esc(j.title), group=esc(bySlug[classify(j)]?.label||j.field||'Specialist opportunity');
@@ -50,7 +59,7 @@ function listPage(html,c){
   html=html.replace(/(<p class="results" id="result-count"[^>]*>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+selected.length+' '+(selected.length===1?'opportunity':'opportunities')+' in this view'+(selected.length>18?' · Showing the first 18; enable JavaScript to filter or show more.':'')+b);
   return html;
 }
-const home=listPage(base);
+const home=listPage(region(base,'FEATURED',featuredCard()));
 write('index.html',home);
 for(const c of categories){
   let html=home.replace('<body>','<body data-category="'+c.slug+'">')
