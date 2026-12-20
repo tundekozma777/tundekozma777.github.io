@@ -35,7 +35,7 @@ function featuredCard(){
     throw new Error('Configured featured job image missing or invalid; refusing to replace published pages');
   }
   const details=[config.work_arrangement,config.commitment].filter(x=>typeof x==='string'&&x.trim()).map(esc).join(' · ');
-  return '<a class="featured-job" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer sponsored" aria-label="Apply for featured job: '+esc(j.title)+' on the external platform"><span class="featured-label">Featured job</span><img class="featured-image" src="'+esc(config.image)+'" alt="'+esc(j.title)+' — anime illustration of an engineer at work" width="1200" height="800" fetchpriority="high"><span class="featured-info"><span><span class="featured-pay">'+esc(j.pay||'Check pay on platform')+'</span><span class="featured-details">'+details+'</span></span><span class="button featured-cta">Apply Now ↗</span></span></a>';
+  return '<a class="featured-job" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer sponsored" aria-label="Apply for featured job: '+esc(j.title)+' on the external platform"><span class="featured-label">Featured job</span><img class="featured-image" src="'+esc(config.image)+'" alt="'+esc(j.title)+' — '+esc(j.pay||'Check pay on platform')+'" width="1200" height="800" fetchpriority="high"><span class="featured-info"><span><span class="featured-pay">'+esc(j.pay||'Check pay on platform')+'</span><span class="featured-details">'+details+'</span></span><span class="button featured-cta">Apply Now ↗</span></span></a>';
 }
 function jobCard(j){
   const title=esc(j.title), group=esc(bySlug[classify(j)]?.label||j.field||'Specialist opportunity');

@@ -35,25 +35,26 @@
     "c4f3a7d0-2f70-489a-b7d8-e4a4bb7afc14": "https://jobs.micro1.ai/post/c4f3a7d0-2f70-489a-b7d8-e4a4bb7afc14?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "553862b4-a7dd-4085-9ac6-4f670a16d6ec": "https://jobs.micro1.ai/post/553862b4-a7dd-4085-9ac6-4f670a16d6ec?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "2b318f58-1f19-413f-b0b4-a2c340644c5e": "https://jobs.micro1.ai/post/2b318f58-1f19-413f-b0b4-a2c340644c5e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-    "e5a0105a-1535-4ea8-97ff-d6ff43441e42": "https://jobs.micro1.ai/post/e5a0105a-1535-4ea8-97ff-d6ff43441e42?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-    "9b51cdb7-c74a-4d95-90f5-c299a2ac080b": "https://jobs.micro1.ai/post/9b51cdb7-c74a-4d95-90f5-c299a2ac080b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    "9b51cdb7-c74a-4d95-90f5-c299a2ac080b": "https://jobs.micro1.ai/post/9b51cdb7-c74a-4d95-90f5-c299a2ac080b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "bb55ec4e-3cb8-4bbc-87fb-63cb8740d17a": "https://jobs.micro1.ai/post/bb55ec4e-3cb8-4bbc-87fb-63cb8740d17a?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
   },
   "excluded_ids": [
-    "d353632a-dbc3-4b44-b868-902c4b14bd41"
+    "d353632a-dbc3-4b44-b868-902c4b14bd41",
+    "e5a0105a-1535-4ea8-97ff-d6ff43441e42"
   ],
   "manual_jobs": [
     {
-      "id": "e5a0105a-1535-4ea8-97ff-d6ff43441e42",
-      "title": "Software Engineer - Backend",
-      "field": "Software Engineering",
-      "pay": "$50–$100/hr (paid per task)",
-      "posted_at": "2026-12-19"
+      "id": "bb55ec4e-3cb8-4bbc-87fb-63cb8740d17a",
+      "title": "Deployment Strategist, Enterprise AI",
+      "field": "Business & Operations",
+      "pay": "$240,000–$360,000/year",
+      "posted_at": "2026-12-20"
     }
   ],
   "featured_job": {
-    "id": "e5a0105a-1535-4ea8-97ff-d6ff43441e42",
-    "image": "/assets/featured-backend.webp",
+    "id": "bb55ec4e-3cb8-4bbc-87fb-63cb8740d17a",
+    "image": "/assets/featured-deployment-strategist.webp",
     "work_arrangement": "Remote",
-    "commitment": "Contractor · approx. 15 hours/week"
+    "commitment": "Full-time · 1 opening"
   }
 }
