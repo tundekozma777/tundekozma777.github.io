@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-20",
   "source": {
     "name": "TrainerGigs",
     "url": "https://trainergigs.com",
     "license": "CC BY 4.0",
-    "counted_at": "2026-12-19",
+    "counted_at": "2026-12-20",
     "modified": true
   },
   "jobs": [
@@ -932,13 +932,6 @@
       "posted_at": "2026-12-07"
     },
     {
-      "id": "5039b01e-5774-4f66-988f-3964c27b8d2d",
-      "title": "Gmail & Google Calendar AI Assistant Evaluator",
-      "field": "Generalist",
-      "pay": "$30–$80/hr",
-      "posted_at": "2026-12-07"
-    },
-    {
       "id": "4eaceca8-77fd-4953-bab2-4f046c6f8f47",
       "title": "Attorney, Legal Research and Analysis Expert",
       "field": "Law",
@@ -1189,6 +1182,13 @@
       "field": "Medicine",
       "pay": "$80–$100/hr",
       "posted_at": "2026-12-04"
+    },
+    {
+      "id": "ff24bfd0-7ba8-431a-851a-3b7ae37c54dc",
+      "title": "Inpatient Medical Coder",
+      "field": "Medicine",
+      "pay": "$20–$70/hr",
+      "posted_at": "2026-12-03"
     }
   ]
 }
