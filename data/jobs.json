@@ -9,84 +9,11 @@
   },
   "jobs": [
     {
-      "id": "fa161b1d-6445-4a93-8f54-4b0cdd2771ca",
-      "title": "Mechanical Design Engineer — Aerospace CNC Parts",
-      "field": "Applied Engineering",
-      "pay": "$90–$155/hr",
-      "posted_at": "2026-12-18",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
-    },
-    {
-      "id": "90902472-c9d4-4726-bb0b-a82135b1e5ba",
-      "title": "Executive Presentation Strategy Expert (Business & Technical)",
-      "field": "Business & Operations",
-      "pay": "$110–$300/hr",
-      "posted_at": "2026-12-18",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/90902472-c9d4-4726-bb0b-a82135b1e5ba?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
-    },
-    {
-      "id": "644f3f12-c2a2-4fb9-8652-57263a807c5e",
-      "title": "Corporate Finance & Financial Modeling Expert",
-      "field": "Finance",
-      "pay": "$60–$120/hr (paid per task)",
-      "posted_at": "2026-12-18",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/644f3f12-c2a2-4fb9-8652-57263a807c5e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
-    },
-    {
-      "id": "daac54d5-b42f-4cc5-ae82-5a0da117e3e4",
-      "title": "5-Axis & Mill-Turn CAM Expert (Autodesk Fusion)",
-      "field": "Applied Engineering",
-      "pay": "$60–$120/hr equivalent (paid per accepted task)",
-      "posted_at": "2026-12-21",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/daac54d5-b42f-4cc5-ae82-5a0da117e3e4?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
-    },
-    {
-      "id": "9e71c046-bf91-4a80-a3a5-084703ed068b",
-      "title": "CAM Programmer (Autodesk Fusion)",
-      "field": "Applied Engineering",
-      "pay": "$80–$120/hr",
-      "posted_at": "2026-12-21",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/9e71c046-bf91-4a80-a3a5-084703ed068b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
-    },
-    {
-      "id": "9f1e63d5-0494-4124-9a1f-94be2378c42b",
-      "title": "Autodesk Fusion CAM Expert",
-      "field": "Applied Engineering",
-      "pay": "$60–$120/hr (paid per task)",
-      "posted_at": "2026-12-21",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/9f1e63d5-0494-4124-9a1f-94be2378c42b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
-    },
-    {
-      "id": "e511d686-859b-422d-8562-70f7c8257035",
-      "title": "Manufacturing Specialist (Fusion360 CAM)",
-      "field": "Applied Engineering",
-      "pay": "$60–$100/hr (paid per task)",
-      "posted_at": "2026-12-21",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/e511d686-859b-422d-8562-70f7c8257035?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
-    },
-    {
-      "id": "76b0e621-b4f4-4fa4-bd7b-c4fe96f96610",
-      "title": "CUDA Engineering Expert",
-      "field": "Software Engineering",
-      "pay": "$60–$120/hr",
-      "posted_at": "2026-12-21",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/76b0e621-b4f4-4fa4-bd7b-c4fe96f96610?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
+      "id": "af83f2d9-d62d-4e6d-be06-e91d73f03781",
+      "title": "Paid Photo Contributor Opportunity",
+      "field": "Generalist",
+      "pay": "",
+      "posted_at": "2026-12-21"
     },
     {
       "id": "e376dad8-dfdd-4bea-8c32-f51d1c3219cd",
@@ -114,6 +41,13 @@
       "posted_at": "2026-12-20",
       "manual": true,
       "apply_url": "https://jobs.micro1.ai/post/734e6aff-6a2a-488c-aa69-fabc32dc91ab?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "b06fa280-dbd8-4239-934b-0fa567df3980",
+      "title": "Veterans Program",
+      "field": "Generalist",
+      "pay": "$80–$170/hr",
+      "posted_at": "2026-12-19"
     },
     {
       "id": "9b51cdb7-c74a-4d95-90f5-c299a2ac080b",
@@ -204,36 +138,12 @@
       "apply_url": "https://jobs.micro1.ai/post/e4103061-f0e7-49a2-8fb2-e1a81e762cd0?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
-      "id": "e732be83-5c3a-4f11-8be9-25fd808b6181",
-      "title": "Technical Project Manager - Engineering",
-      "field": "Applied Engineering",
-      "pay": "$50–$123/hr",
-      "posted_at": "2026-12-17",
-      "apply_url": "https://jobs.micro1.ai/post/e732be83-5c3a-4f11-8be9-25fd808b6181?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
       "id": "d1684a63-4792-49bc-a956-dbf5245fe644",
       "title": "Enfermero/a (México)",
       "field": "Medicine",
       "pay": "$70–$83/hr",
       "posted_at": "2026-12-17",
       "apply_url": "https://jobs.micro1.ai/post/d1684a63-4792-49bc-a956-dbf5245fe644?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "cb1c4e2b-f380-4f85-a6c6-e868cf50310b",
-      "title": "Electronics, Embedded Systems & Robotics Specialist",
-      "field": "Applied Engineering",
-      "pay": "$50–$123/hr",
-      "posted_at": "2026-12-17",
-      "apply_url": "https://jobs.micro1.ai/post/cb1c4e2b-f380-4f85-a6c6-e868cf50310b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "95837464-73ef-410e-a0d5-1f1ac64b89cf",
-      "title": "CAD/BIM & Mechanical Engineering Specialist",
-      "field": "Applied Engineering",
-      "pay": "$50–$123/hr",
-      "posted_at": "2026-12-17",
-      "apply_url": "https://jobs.micro1.ai/post/95837464-73ef-410e-a0d5-1f1ac64b89cf?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "5d15ac27-eac0-4c8b-8d46-846074a90e99",
@@ -244,12 +154,11 @@
       "apply_url": "https://jobs.micro1.ai/post/5d15ac27-eac0-4c8b-8d46-846074a90e99?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
-      "id": "142c8294-9bf1-44a9-ae83-f95293e65188",
-      "title": "GIS & Geospatial Specialist",
-      "field": "Applied Engineering",
-      "pay": "$50–$123/hr",
-      "posted_at": "2026-12-17",
-      "apply_url": "https://jobs.micro1.ai/post/142c8294-9bf1-44a9-ae83-f95293e65188?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+      "id": "adfc1ac5-60c6-4976-93f2-9dfac654a41b",
+      "title": "Robotics Data Collection Specialist (U.S Based)",
+      "field": "Robotics",
+      "pay": "$20–$40/hr",
+      "posted_at": "2026-12-16"
     },
     {
       "id": "1acf4c88-0465-478a-9f26-5a1c6be1a6af",
@@ -305,7 +214,7 @@
     },
     {
       "id": "b5c8db0a-2baa-44f0-b00b-19d768c5496f",
-      "title": "Automotive Design Lead, Machined Parts and GD&T",
+      "title": "Senior Mechanical Design Engineer - Automotive, Machined Parts and GD&T",
       "field": "Applied Engineering",
       "pay": "$100–$200/hr",
       "posted_at": "2026-12-15",
@@ -1268,6 +1177,13 @@
       "title": "Inpatient Medical Coder",
       "field": "Medicine",
       "pay": "$20–$70/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "eaee6e74-1609-46df-ad41-8ac0bf5f7bd7",
+      "title": "Workflows and Integrations (SWE)",
+      "field": "Software Engineering",
+      "pay": "$60–$120/hr",
       "posted_at": "2026-12-03"
     }
   ]
