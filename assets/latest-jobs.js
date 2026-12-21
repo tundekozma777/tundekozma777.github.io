@@ -62,7 +62,7 @@
   fetch('/data/jobs.json?v=' + Date.now(), { cache:'no-store' }).then(response=>{if(!response.ok) throw new Error('HTTP '+response.status);return response.json();}).then(data=>{
     if (!Array.isArray(data.jobs)) throw new Error('Unexpected job list');
     all = data.jobs.filter(j=>j && typeof j.title==='string' && j.title.trim() && j.title.length<220 && (!category || catalog?.matches(j,category)));
-    all.sort((a,b)=>(b.posted_at || '').localeCompare(a.posted_at || '') || a.title.localeCompare(b.title));
+    all.sort((a,b)=>(b.added_at || b.posted_at || '').localeCompare(a.added_at || a.posted_at || ''));
     const fields=[...new Set(all.map(group).filter(Boolean))].sort((a,b)=>(catalog?.bySlug[a]?.label||a).localeCompare(catalog?.bySlug[b]?.label||b));
     fields.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=catalog?.bySlug[name]?.label||name;field.append(option);});
     if(category && category!=='high-paying-jobs') field.hidden=true;
