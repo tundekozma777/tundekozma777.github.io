@@ -145,10 +145,13 @@ def parse_data(data, now, overrides=None):
             continue
         manual[role_id] = {"id": role_id, "title": title, "field": field,
                            "pay": pay, "posted_at": listed.isoformat(), "manual": True}
+        added = day(entry.get("added_at"))
+        if added and added <= today:
+            manual[role_id]["added_at"] = added.isoformat()
     confirmed = [row for row in apply_referral_overrides(manual.values(), overrides)
                  if row.get("apply_url")]
     included = {row["id"] for row in confirmed}
-    sort_key = lambda row: (row["posted_at"], row["id"])
+    sort_key = lambda row: (row.get("added_at", row["posted_at"]), row["id"])
     source_roles = sorted(apply_referral_overrides(
         (row for key, row in unique.items() if key not in included), overrides),
         key=sort_key, reverse=True)[:MAX_POSTS]
