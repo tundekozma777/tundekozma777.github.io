@@ -73,7 +73,7 @@
       "id": "094f341c-e550-41cf-b489-e75d35e7d90e",
       "title": "UI/UX Designer",
       "field": "Arts & Design",
-      "pay": "Base $80,000–$130,000/year; advertised range $160,000–$250,000/year",
+      "pay": "$160,000–$250,000/year (advertised compensation, not base salary)",
       "posted_at": "2026-12-22",
       "added_at": "2026-12-22"
     },
@@ -81,7 +81,7 @@
       "id": "5c4d1820-c59b-43c1-aad3-c069fd4c1c4d",
       "title": "Software Engineer, Product Engineering",
       "field": "Software Engineering",
-      "pay": "Base $120,000–$160,000/year; advertised range $200,000–$300,000/year",
+      "pay": "$200,000–$300,000/year (advertised compensation, not base salary)",
       "posted_at": "2026-12-22",
       "added_at": "2026-12-22"
     },
@@ -129,7 +129,7 @@
       "id": "a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba",
       "title": "Medical Doctor / Physician (Mexico Only)",
       "field": "Medicine",
-      "pay": "Advertised $140/hr; description also states $110/hr (confirm rate)",
+      "pay": "$140/hr (advertised rate; confirm with hiring platform)",
       "posted_at": "2026-12-22",
       "added_at": "2026-12-22"
     },
@@ -160,14 +160,14 @@
       "id": "734e6aff-6a2a-488c-aa69-fabc32dc91ab",
       "title": "Engineering Manager, AI Platforms",
       "field": "Software Engineering",
-      "pay": "Base $200,000–$250,000/year; advertised range $300,000–$450,000/year",
+      "pay": "$300,000–$450,000/year (advertised compensation, not base salary)",
       "posted_at": "2026-12-20"
     },
     {
       "id": "e376dad8-dfdd-4bea-8c32-f51d1c3219cd",
       "title": "FP&A Analyst (US-based)",
       "field": "Finance",
-      "pay": "Base $120,000–$160,000/year; advertised range $180,000–$240,000/year",
+      "pay": "$180,000–$240,000/year (advertised compensation, not base salary)",
       "posted_at": "2026-12-20"
     },
     {
