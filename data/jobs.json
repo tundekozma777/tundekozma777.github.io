@@ -9,73 +9,13 @@
   },
   "jobs": [
     {
-      "id": "922fc5ce-a7d1-4cca-ba9e-aa1bcd5f4286",
-      "title": "Member of Technical Staff, Realm Lab (frontier AI research)",
-      "field": "Science & Research",
-      "pay": "$600,000–$2,000,000/year",
-      "posted_at": "2026-12-22",
-      "added_at": "2026-12-22",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/922fc5ce-a7d1-4cca-ba9e-aa1bcd5f4286?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "094f341c-e550-41cf-b489-e75d35e7d90e",
-      "title": "UI/UX Designer",
-      "field": "Arts & Design",
-      "pay": "$160,000–$250,000/year",
-      "posted_at": "2026-12-22",
-      "added_at": "2026-12-22",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/094f341c-e550-41cf-b489-e75d35e7d90e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "5c4d1820-c59b-43c1-aad3-c069fd4c1c4d",
-      "title": "Software Engineer, Product Engineering",
-      "field": "Software Engineering",
-      "pay": "$200,000–$300,000/year",
-      "posted_at": "2026-12-22",
-      "added_at": "2026-12-22",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/5c4d1820-c59b-43c1-aad3-c069fd4c1c4d?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "e907ce21-988d-4d34-87b1-a902bbd07316",
-      "title": "Frontend Engineer",
-      "field": "Software Engineering",
-      "pay": "$65–$120/hr",
-      "posted_at": "2026-12-22",
-      "added_at": "2026-12-22",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/e907ce21-988d-4d34-87b1-a902bbd07316?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "2be2c6aa-c90f-4308-85ce-9c1d04e03c30",
-      "title": "Full Stack Developer",
-      "field": "Software Engineering",
-      "pay": "$65–$120/hr",
-      "posted_at": "2026-12-22",
-      "added_at": "2026-12-22",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/2be2c6aa-c90f-4308-85ce-9c1d04e03c30?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "52aa43d8-136f-49e9-878b-8d2c0294cfbd",
-      "title": "Software Developer",
-      "field": "Software Engineering",
-      "pay": "$65–$120/hr",
-      "posted_at": "2026-12-22",
-      "added_at": "2026-12-22",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/52aa43d8-136f-49e9-878b-8d2c0294cfbd?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
       "id": "ef9ab42f-cf16-4df0-9ce5-83027f2be57e",
       "title": "Backend Engineer",
       "field": "Software Engineering",
       "pay": "$65–$120/hr",
       "posted_at": "2026-12-22",
-      "added_at": "2026-12-22",
       "manual": true,
+      "added_at": "2026-12-22",
       "apply_url": "https://jobs.micro1.ai/post/ef9ab42f-cf16-4df0-9ce5-83027f2be57e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
@@ -84,19 +24,19 @@
       "field": "Software Engineering",
       "pay": "$60–$120/hr",
       "posted_at": "2026-12-22",
-      "added_at": "2026-12-22",
       "manual": true,
+      "added_at": "2026-12-22",
       "apply_url": "https://jobs.micro1.ai/post/ef804d87-812e-4f58-ab40-768af005ae11?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
-      "id": "a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba",
-      "title": "Medical Doctor / Physician (Mexico Only)",
-      "field": "Medicine",
-      "pay": "$140/hr",
+      "id": "e907ce21-988d-4d34-87b1-a902bbd07316",
+      "title": "Frontend Engineer",
+      "field": "Software Engineering",
+      "pay": "$65–$120/hr",
       "posted_at": "2026-12-22",
-      "added_at": "2026-12-22",
       "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+      "added_at": "2026-12-22",
+      "apply_url": "https://jobs.micro1.ai/post/e907ce21-988d-4d34-87b1-a902bbd07316?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "bf94217f-7da3-4c51-bce9-1c6609c96f2c",
@@ -104,9 +44,59 @@
       "field": "Arts & Design",
       "pay": "$37.50 per accepted set ($562.50–$937.50 total; minimum 15 accepted sets)",
       "posted_at": "2026-12-22",
-      "added_at": "2026-12-22",
       "manual": true,
+      "added_at": "2026-12-22",
       "apply_url": "https://jobs.micro1.ai/post/bf94217f-7da3-4c51-bce9-1c6609c96f2c?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba",
+      "title": "Medical Doctor / Physician (Mexico Only)",
+      "field": "Medicine",
+      "pay": "$140/hr",
+      "posted_at": "2026-12-22",
+      "manual": true,
+      "added_at": "2026-12-22",
+      "apply_url": "https://jobs.micro1.ai/post/a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "922fc5ce-a7d1-4cca-ba9e-aa1bcd5f4286",
+      "title": "Member of Technical Staff, Realm Lab (frontier AI research)",
+      "field": "Science & Research",
+      "pay": "$600,000–$2,000,000/year",
+      "posted_at": "2026-12-22",
+      "manual": true,
+      "added_at": "2026-12-22",
+      "apply_url": "https://jobs.micro1.ai/post/922fc5ce-a7d1-4cca-ba9e-aa1bcd5f4286?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "5c4d1820-c59b-43c1-aad3-c069fd4c1c4d",
+      "title": "Software Engineer, Product Engineering",
+      "field": "Software Engineering",
+      "pay": "$200,000–$300,000/year",
+      "posted_at": "2026-12-22",
+      "manual": true,
+      "added_at": "2026-12-22",
+      "apply_url": "https://jobs.micro1.ai/post/5c4d1820-c59b-43c1-aad3-c069fd4c1c4d?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "52aa43d8-136f-49e9-878b-8d2c0294cfbd",
+      "title": "Software Developer",
+      "field": "Software Engineering",
+      "pay": "$65–$120/hr",
+      "posted_at": "2026-12-22",
+      "manual": true,
+      "added_at": "2026-12-22",
+      "apply_url": "https://jobs.micro1.ai/post/52aa43d8-136f-49e9-878b-8d2c0294cfbd?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "2be2c6aa-c90f-4308-85ce-9c1d04e03c30",
+      "title": "Full Stack Developer",
+      "field": "Software Engineering",
+      "pay": "$65–$120/hr",
+      "posted_at": "2026-12-22",
+      "manual": true,
+      "added_at": "2026-12-22",
+      "apply_url": "https://jobs.micro1.ai/post/2be2c6aa-c90f-4308-85ce-9c1d04e03c30?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "24119d95-0db7-463e-9137-ee958c847c6e",
@@ -114,9 +104,19 @@
       "field": "Arts & Design",
       "pay": "$750 fixed project payment upon successful submission",
       "posted_at": "2026-12-22",
-      "added_at": "2026-12-22",
       "manual": true,
+      "added_at": "2026-12-22",
       "apply_url": "https://jobs.micro1.ai/post/24119d95-0db7-463e-9137-ee958c847c6e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "094f341c-e550-41cf-b489-e75d35e7d90e",
+      "title": "UI/UX Designer",
+      "field": "Arts & Design",
+      "pay": "$160,000–$250,000/year",
+      "posted_at": "2026-12-22",
+      "manual": true,
+      "added_at": "2026-12-22",
+      "apply_url": "https://jobs.micro1.ai/post/094f341c-e550-41cf-b489-e75d35e7d90e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "fa161b1d-6445-4a93-8f54-4b0cdd2771ca",
