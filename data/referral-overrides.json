@@ -48,7 +48,17 @@
     "e511d686-859b-422d-8562-70f7c8257035": "https://jobs.micro1.ai/post/e511d686-859b-422d-8562-70f7c8257035?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "76b0e621-b4f4-4fa4-bd7b-c4fe96f96610": "https://jobs.micro1.ai/post/76b0e621-b4f4-4fa4-bd7b-c4fe96f96610?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "b9ad4c82-e190-4c56-bc9b-d4d978b455e1": "https://jobs.micro1.ai/post/b9ad4c82-e190-4c56-bc9b-d4d978b455e1?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-    "2859665c-c149-4ef1-bfad-96b38c1be6c6": "https://jobs.micro1.ai/post/2859665c-c149-4ef1-bfad-96b38c1be6c6?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    "2859665c-c149-4ef1-bfad-96b38c1be6c6": "https://jobs.micro1.ai/post/2859665c-c149-4ef1-bfad-96b38c1be6c6?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "094f341c-e550-41cf-b489-e75d35e7d90e": "https://jobs.micro1.ai/post/094f341c-e550-41cf-b489-e75d35e7d90e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "5c4d1820-c59b-43c1-aad3-c069fd4c1c4d": "https://jobs.micro1.ai/post/5c4d1820-c59b-43c1-aad3-c069fd4c1c4d?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "e907ce21-988d-4d34-87b1-a902bbd07316": "https://jobs.micro1.ai/post/e907ce21-988d-4d34-87b1-a902bbd07316?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "2be2c6aa-c90f-4308-85ce-9c1d04e03c30": "https://jobs.micro1.ai/post/2be2c6aa-c90f-4308-85ce-9c1d04e03c30?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "52aa43d8-136f-49e9-878b-8d2c0294cfbd": "https://jobs.micro1.ai/post/52aa43d8-136f-49e9-878b-8d2c0294cfbd?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "ef9ab42f-cf16-4df0-9ce5-83027f2be57e": "https://jobs.micro1.ai/post/ef9ab42f-cf16-4df0-9ce5-83027f2be57e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "ef804d87-812e-4f58-ab40-768af005ae11": "https://jobs.micro1.ai/post/ef804d87-812e-4f58-ab40-768af005ae11?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba": "https://jobs.micro1.ai/post/a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "bf94217f-7da3-4c51-bce9-1c6609c96f2c": "https://jobs.micro1.ai/post/bf94217f-7da3-4c51-bce9-1c6609c96f2c?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "24119d95-0db7-463e-9137-ee958c847c6e": "https://jobs.micro1.ai/post/24119d95-0db7-463e-9137-ee958c847c6e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
   },
   "excluded_ids": [
     "d353632a-dbc3-4b44-b868-902c4b14bd41",
@@ -59,6 +69,86 @@
     "b9988089-beea-4a4f-b6b8-9b3d849cc52e"
   ],
   "manual_jobs": [
+    {
+      "id": "094f341c-e550-41cf-b489-e75d35e7d90e",
+      "title": "UI/UX Designer",
+      "field": "Arts & Design",
+      "pay": "Base $80,000–$130,000/year; advertised range $160,000–$250,000/year",
+      "posted_at": "2026-12-22",
+      "added_at": "2026-12-22"
+    },
+    {
+      "id": "5c4d1820-c59b-43c1-aad3-c069fd4c1c4d",
+      "title": "Software Engineer, Product Engineering",
+      "field": "Software Engineering",
+      "pay": "Base $120,000–$160,000/year; advertised range $200,000–$300,000/year",
+      "posted_at": "2026-12-22",
+      "added_at": "2026-12-22"
+    },
+    {
+      "id": "e907ce21-988d-4d34-87b1-a902bbd07316",
+      "title": "Frontend Engineer",
+      "field": "Software Engineering",
+      "pay": "$65–$120/hr",
+      "posted_at": "2026-12-22",
+      "added_at": "2026-12-22"
+    },
+    {
+      "id": "2be2c6aa-c90f-4308-85ce-9c1d04e03c30",
+      "title": "Full Stack Developer",
+      "field": "Software Engineering",
+      "pay": "$65–$120/hr",
+      "posted_at": "2026-12-22",
+      "added_at": "2026-12-22"
+    },
+    {
+      "id": "52aa43d8-136f-49e9-878b-8d2c0294cfbd",
+      "title": "Software Developer",
+      "field": "Software Engineering",
+      "pay": "$65–$120/hr",
+      "posted_at": "2026-12-22",
+      "added_at": "2026-12-22"
+    },
+    {
+      "id": "ef9ab42f-cf16-4df0-9ce5-83027f2be57e",
+      "title": "Backend Engineer",
+      "field": "Software Engineering",
+      "pay": "$65–$120/hr",
+      "posted_at": "2026-12-22",
+      "added_at": "2026-12-22"
+    },
+    {
+      "id": "ef804d87-812e-4f58-ab40-768af005ae11",
+      "title": "Competitive Data Scientist (Kaggle)",
+      "field": "Software Engineering",
+      "pay": "$60–$120/hr",
+      "posted_at": "2026-12-22",
+      "added_at": "2026-12-22"
+    },
+    {
+      "id": "a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba",
+      "title": "Medical Doctor / Physician (Mexico Only)",
+      "field": "Medicine",
+      "pay": "Advertised $140/hr; description also states $110/hr (confirm rate)",
+      "posted_at": "2026-12-22",
+      "added_at": "2026-12-22"
+    },
+    {
+      "id": "bf94217f-7da3-4c51-bce9-1c6609c96f2c",
+      "title": "Professional Photographer – Sony A1 II or a7R VI (Remote, Project-Based)",
+      "field": "Arts & Design",
+      "pay": "$37.50 per accepted set ($562.50–$937.50 total; minimum 15 accepted sets)",
+      "posted_at": "2026-12-22",
+      "added_at": "2026-12-22"
+    },
+    {
+      "id": "24119d95-0db7-463e-9137-ee958c847c6e",
+      "title": "Professional Photographer – Sony A1 II or a7R VI (Remote, Project-Based)",
+      "field": "Arts & Design",
+      "pay": "$750 fixed project payment upon successful submission",
+      "posted_at": "2026-12-22",
+      "added_at": "2026-12-22"
+    },
     {
       "id": "bb55ec4e-3cb8-4bbc-87fb-63cb8740d17a",
       "title": "Deployment Strategist, Enterprise AI",
