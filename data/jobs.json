@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-21",
+  "checked_at": "2026-12-22",
   "source": {
     "name": "TrainerGigs",
     "url": "https://trainergigs.com",
     "license": "CC BY 4.0",
-    "counted_at": "2026-12-21",
+    "counted_at": "2026-12-22",
     "modified": true
   },
   "jobs": [
@@ -15,58 +15,8 @@
       "pay": "$90–$155/hr",
       "posted_at": "2026-12-18",
       "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
-    },
-    {
-      "id": "90902472-c9d4-4726-bb0b-a82135b1e5ba",
-      "title": "Executive Presentation Strategy Expert (Business & Technical)",
-      "field": "Business & Operations",
-      "pay": "$110–$300/hr",
-      "posted_at": "2026-12-18",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/90902472-c9d4-4726-bb0b-a82135b1e5ba?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
-    },
-    {
-      "id": "644f3f12-c2a2-4fb9-8652-57263a807c5e",
-      "title": "Corporate Finance & Financial Modeling Expert",
-      "field": "Finance",
-      "pay": "$60–$120/hr (paid per task)",
-      "posted_at": "2026-12-18",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/644f3f12-c2a2-4fb9-8652-57263a807c5e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
-    },
-    {
-      "id": "daac54d5-b42f-4cc5-ae82-5a0da117e3e4",
-      "title": "5-Axis & Mill-Turn CAM Expert (Autodesk Fusion)",
-      "field": "Applied Engineering",
-      "pay": "$60–$120/hr equivalent (paid per accepted task)",
-      "posted_at": "2026-12-21",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/daac54d5-b42f-4cc5-ae82-5a0da117e3e4?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
-    },
-    {
-      "id": "9e71c046-bf91-4a80-a3a5-084703ed068b",
-      "title": "CAM Programmer (Autodesk Fusion)",
-      "field": "Applied Engineering",
-      "pay": "$80–$120/hr",
-      "posted_at": "2026-12-21",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/9e71c046-bf91-4a80-a3a5-084703ed068b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
-    },
-    {
-      "id": "9f1e63d5-0494-4124-9a1f-94be2378c42b",
-      "title": "Autodesk Fusion CAM Expert",
-      "field": "Applied Engineering",
-      "pay": "$60–$120/hr (paid per task)",
-      "posted_at": "2026-12-21",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/9f1e63d5-0494-4124-9a1f-94be2378c42b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
+      "added_at": "2026-12-21",
+      "apply_url": "https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "e511d686-859b-422d-8562-70f7c8257035",
@@ -75,8 +25,69 @@
       "pay": "$60–$100/hr (paid per task)",
       "posted_at": "2026-12-21",
       "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/e511d686-859b-422d-8562-70f7c8257035?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
+      "added_at": "2026-12-21",
+      "apply_url": "https://jobs.micro1.ai/post/e511d686-859b-422d-8562-70f7c8257035?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "de5a5600-34ed-4d8b-bb23-730ae39b2a6c",
+      "title": "Military Operations Expert - Ukrainian Speaking",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-21"
+    },
+    {
+      "id": "daac54d5-b42f-4cc5-ae82-5a0da117e3e4",
+      "title": "5-Axis & Mill-Turn CAM Expert (Autodesk Fusion)",
+      "field": "Applied Engineering",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-21",
+      "manual": true,
+      "added_at": "2026-12-21",
+      "apply_url": "https://jobs.micro1.ai/post/daac54d5-b42f-4cc5-ae82-5a0da117e3e4?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "b9ad4c82-e190-4c56-bc9b-d4d978b455e1",
+      "title": "Internal Medicine Physician",
+      "field": "Medicine",
+      "pay": "$70–$100/hr",
+      "posted_at": "2026-12-21"
+    },
+    {
+      "id": "b9988089-beea-4a4f-b6b8-9b3d849cc52e",
+      "title": "Military Intelligence Expert - Ukranian Speaking",
+      "field": "Other",
+      "pay": "$80–$170/hr",
+      "posted_at": "2026-12-21"
+    },
+    {
+      "id": "9f1e63d5-0494-4124-9a1f-94be2378c42b",
+      "title": "Autodesk Fusion CAM Expert",
+      "field": "Applied Engineering",
+      "pay": "$60–$120/hr (paid per task)",
+      "posted_at": "2026-12-21",
+      "manual": true,
+      "added_at": "2026-12-21",
+      "apply_url": "https://jobs.micro1.ai/post/9f1e63d5-0494-4124-9a1f-94be2378c42b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "9e71c046-bf91-4a80-a3a5-084703ed068b",
+      "title": "CAM Programmer (Autodesk Fusion)",
+      "field": "Applied Engineering",
+      "pay": "$80–$120/hr",
+      "posted_at": "2026-12-21",
+      "manual": true,
+      "added_at": "2026-12-21",
+      "apply_url": "https://jobs.micro1.ai/post/9e71c046-bf91-4a80-a3a5-084703ed068b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "90902472-c9d4-4726-bb0b-a82135b1e5ba",
+      "title": "Executive Presentation Strategy Expert (Business & Technical)",
+      "field": "Business & Operations",
+      "pay": "$110–$300/hr",
+      "posted_at": "2026-12-18",
+      "manual": true,
+      "added_at": "2026-12-21",
+      "apply_url": "https://jobs.micro1.ai/post/90902472-c9d4-4726-bb0b-a82135b1e5ba?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "76b0e621-b4f4-4fa4-bd7b-c4fe96f96610",
@@ -85,8 +96,25 @@
       "pay": "$60–$120/hr",
       "posted_at": "2026-12-21",
       "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/76b0e621-b4f4-4fa4-bd7b-c4fe96f96610?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-      "added_at": "2026-12-21"
+      "added_at": "2026-12-21",
+      "apply_url": "https://jobs.micro1.ai/post/76b0e621-b4f4-4fa4-bd7b-c4fe96f96610?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "644f3f12-c2a2-4fb9-8652-57263a807c5e",
+      "title": "Corporate Finance & Financial Modeling Expert",
+      "field": "Finance",
+      "pay": "$60–$120/hr (paid per task)",
+      "posted_at": "2026-12-18",
+      "manual": true,
+      "added_at": "2026-12-21",
+      "apply_url": "https://jobs.micro1.ai/post/644f3f12-c2a2-4fb9-8652-57263a807c5e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "2859665c-c149-4ef1-bfad-96b38c1be6c6",
+      "title": "Family Physician",
+      "field": "Medicine",
+      "pay": "$70–$100/hr",
+      "posted_at": "2026-12-21"
     },
     {
       "id": "e376dad8-dfdd-4bea-8c32-f51d1c3219cd",
@@ -1237,20 +1265,6 @@
       "field": "Medicine",
       "pay": "$80–$100/hr",
       "posted_at": "2026-12-04"
-    },
-    {
-      "id": "ff24bfd0-7ba8-431a-851a-3b7ae37c54dc",
-      "title": "Inpatient Medical Coder",
-      "field": "Medicine",
-      "pay": "$20–$70/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "eaee6e74-1609-46df-ad41-8ac0bf5f7bd7",
-      "title": "Workflows and Integrations (SWE)",
-      "field": "Software Engineering",
-      "pay": "$60–$120/hr",
-      "posted_at": "2026-12-03"
     }
   ]
 }
