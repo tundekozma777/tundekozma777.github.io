@@ -1253,6 +1253,20 @@
       "field": "Medicine",
       "pay": "$80–$100/hr",
       "posted_at": "2026-12-04"
+    },
+    {
+      "id": "ff24bfd0-7ba8-431a-851a-3b7ae37c54dc",
+      "title": "Inpatient Medical Coder",
+      "field": "Medicine",
+      "pay": "$20–$70/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "eaee6e74-1609-46df-ad41-8ac0bf5f7bd7",
+      "title": "Workflows and Integrations (SWE)",
+      "field": "Software Engineering",
+      "pay": "$60–$120/hr",
+      "posted_at": "2026-12-03"
     }
   ]
 }
