@@ -58,7 +58,8 @@
     "ef804d87-812e-4f58-ab40-768af005ae11": "https://jobs.micro1.ai/post/ef804d87-812e-4f58-ab40-768af005ae11?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba": "https://jobs.micro1.ai/post/a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "bf94217f-7da3-4c51-bce9-1c6609c96f2c": "https://jobs.micro1.ai/post/bf94217f-7da3-4c51-bce9-1c6609c96f2c?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-    "24119d95-0db7-463e-9137-ee958c847c6e": "https://jobs.micro1.ai/post/24119d95-0db7-463e-9137-ee958c847c6e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    "24119d95-0db7-463e-9137-ee958c847c6e": "https://jobs.micro1.ai/post/24119d95-0db7-463e-9137-ee958c847c6e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "922fc5ce-a7d1-4cca-ba9e-aa1bcd5f4286": "https://jobs.micro1.ai/post/922fc5ce-a7d1-4cca-ba9e-aa1bcd5f4286?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
   },
   "excluded_ids": [
     "d353632a-dbc3-4b44-b868-902c4b14bd41",
@@ -69,6 +70,14 @@
     "b9988089-beea-4a4f-b6b8-9b3d849cc52e"
   ],
   "manual_jobs": [
+    {
+      "id": "922fc5ce-a7d1-4cca-ba9e-aa1bcd5f4286",
+      "title": "Member of Technical Staff, Realm Lab (frontier AI research)",
+      "field": "Science & Research",
+      "pay": "$240,000–$350,000/year",
+      "posted_at": "2026-12-22",
+      "added_at": "2026-12-22"
+    },
     {
       "id": "094f341c-e550-41cf-b489-e75d35e7d90e",
       "title": "UI/UX Designer",
