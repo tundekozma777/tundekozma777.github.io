@@ -9,16 +9,6 @@
   },
   "jobs": [
     {
-      "id": "7c7f7361-b824-4201-82b6-db147f9d140e",
-      "title": "Senior Accounting Expert (CPA/EA)",
-      "field": "Finance",
-      "pay": "$35–$60/hr",
-      "posted_at": "2026-12-23",
-      "manual": true,
-      "added_at": "2026-12-23",
-      "apply_url": "https://jobs.micro1.ai/post/7c7f7361-b824-4201-82b6-db147f9d140e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
       "id": "face58f1-9b2b-423c-a14b-56dd6ad4d470",
       "title": "Human Data Manager, U.S. based",
       "field": "Other",
@@ -57,6 +47,16 @@
       "manual": true,
       "added_at": "2026-12-23",
       "apply_url": "https://jobs.micro1.ai/post/c2f141bf-7cc4-4b87-ad75-45e19698c795?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "7c7f7361-b824-4201-82b6-db147f9d140e",
+      "title": "Senior Accounting Expert (CPA/EA)",
+      "field": "Finance",
+      "pay": "$35–$60/hr",
+      "posted_at": "2026-12-23",
+      "manual": true,
+      "added_at": "2026-12-23",
+      "apply_url": "https://jobs.micro1.ai/post/7c7f7361-b824-4201-82b6-db147f9d140e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "56f60576-cc05-4348-8a6c-58b7f2b3f995",
@@ -1395,6 +1395,48 @@
       "field": "Medicine",
       "pay": "",
       "posted_at": "2026-12-04"
+    },
+    {
+      "id": "3db9fb39-3cb9-4111-bfee-d097e7c8c62d",
+      "title": "Military Intelligence Expert",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "16814b19-23b2-432c-98a4-c91126261d2c",
+      "title": "Military Intelligence Expert - French Speaking",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "0e96e70f-4be0-4ee3-8ee5-21d028e2d8bc",
+      "title": "Federal Civil Litigation Attorney",
+      "field": "Law",
+      "pay": "$150–$250/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "00a066e3-4f9b-4a43-896e-403a76c49c6d",
+      "title": "Geriatric Medicine Physician (Geriatrician)",
+      "field": "Medicine",
+      "pay": "$80–$100/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
+      "id": "ff24bfd0-7ba8-431a-851a-3b7ae37c54dc",
+      "title": "Inpatient Medical Coder",
+      "field": "Medicine",
+      "pay": "$20–$70/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "eaee6e74-1609-46df-ad41-8ac0bf5f7bd7",
+      "title": "Workflows and Integrations (SWE)",
+      "field": "Software Engineering",
+      "pay": "$60–$120/hr",
+      "posted_at": "2026-12-03"
     }
   ]
 }
