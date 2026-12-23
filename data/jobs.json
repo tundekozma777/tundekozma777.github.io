@@ -4,10 +4,24 @@
     "name": "TrainerGigs",
     "url": "https://trainergigs.com",
     "license": "CC BY 4.0",
-    "counted_at": "2026-12-22",
+    "counted_at": "2026-12-23",
     "modified": true
   },
   "jobs": [
+    {
+      "id": "7c7f7361-b824-4201-82b6-db147f9d140e",
+      "title": "Senior Accounting Expert (CPA/EA)",
+      "field": "Finance",
+      "pay": "$35–$60/hr",
+      "posted_at": "2026-12-23"
+    },
+    {
+      "id": "face58f1-9b2b-423c-a14b-56dd6ad4d470",
+      "title": "Human Data Manager, U.S. based",
+      "field": "Other",
+      "pay": "$30–$45/hr",
+      "posted_at": "2026-12-22"
+    },
     {
       "id": "ef9ab42f-cf16-4df0-9ce5-83027f2be57e",
       "title": "Backend Engineer",
@@ -1362,20 +1376,6 @@
       "title": "Otolaryngologist (ENT Physician)",
       "field": "Medicine",
       "pay": "",
-      "posted_at": "2026-12-04"
-    },
-    {
-      "id": "3db9fb39-3cb9-4111-bfee-d097e7c8c62d",
-      "title": "Military Intelligence Expert",
-      "field": "Other",
-      "pay": "$90–$170/hr",
-      "posted_at": "2026-12-04"
-    },
-    {
-      "id": "16814b19-23b2-432c-98a4-c91126261d2c",
-      "title": "Military Intelligence Expert - French Speaking",
-      "field": "Other",
-      "pay": "$90–$170/hr",
       "posted_at": "2026-12-04"
     }
   ]
