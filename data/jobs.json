@@ -270,7 +270,7 @@
       "id": "2859665c-c149-4ef1-bfad-96b38c1be6c6",
       "title": "Family Physician",
       "field": "Medicine",
-      "pay": "$70–$100/hr",
+      "pay": "$70–$115/hr",
       "posted_at": "2026-12-21",
       "apply_url": "https://jobs.micro1.ai/post/2859665c-c149-4ef1-bfad-96b38c1be6c6?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
@@ -390,14 +390,6 @@
       "apply_url": "https://jobs.micro1.ai/post/e4103061-f0e7-49a2-8fb2-e1a81e762cd0?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
-      "id": "d1684a63-4792-49bc-a956-dbf5245fe644",
-      "title": "Enfermero/a (México)",
-      "field": "Medicine",
-      "pay": "$70–$83/hr",
-      "posted_at": "2026-12-17",
-      "apply_url": "https://jobs.micro1.ai/post/d1684a63-4792-49bc-a956-dbf5245fe644?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
       "id": "5d15ac27-eac0-4c8b-8d46-846074a90e99",
       "title": "Primary Care Physician",
       "field": "Medicine",
@@ -473,14 +465,6 @@
       "apply_url": "https://jobs.micro1.ai/post/b5c8db0a-2baa-44f0-b00b-19d768c5496f?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
-      "id": "b40de294-3c26-4b29-bb85-29d98e9c0e85",
-      "title": "Registered Nurse (Mexico)",
-      "field": "Medicine",
-      "pay": "$70–$83/hr",
-      "posted_at": "2026-12-15",
-      "apply_url": "https://jobs.micro1.ai/post/b40de294-3c26-4b29-bb85-29d98e9c0e85?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
       "id": "82a6e637-08cb-400e-ae95-f1b9f17c5d4b",
       "title": "Sr. GPU Programmer",
       "field": "Software Engineering",
@@ -509,14 +493,6 @@
       "field": "Language & Audio",
       "pay": "$30–$40/hr",
       "posted_at": "2026-12-15"
-    },
-    {
-      "id": "49260d03-8588-4864-b045-2b24b49487e9",
-      "title": "Registered Nurse (US)",
-      "field": "Medicine",
-      "pay": "$100–$128/hr",
-      "posted_at": "2026-12-15",
-      "apply_url": "https://jobs.micro1.ai/post/49260d03-8588-4864-b045-2b24b49487e9?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "4708b1ce-df8f-40cc-829e-e0f516faa429",
@@ -1436,6 +1412,27 @@
       "title": "Inpatient Medical Coder",
       "field": "Medicine",
       "pay": "$20–$70/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "eaee6e74-1609-46df-ad41-8ac0bf5f7bd7",
+      "title": "Workflows and Integrations (SWE)",
+      "field": "Software Engineering",
+      "pay": "$60–$120/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "d4fe336c-9063-4171-889a-726c00db127a",
+      "title": "Protective Coatings Inspector",
+      "field": "Other",
+      "pay": "$40–$60/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "d3577355-f4c1-4efa-853e-a87063455423",
+      "title": "Computational Neuroscientist",
+      "field": "Medicine",
+      "pay": "$60–$120/hr",
       "posted_at": "2026-12-03"
     }
   ]
