@@ -1138,6 +1138,13 @@
       "posted_at": "2026-12-08"
     },
     {
+      "id": "c0407fb0-af52-4571-8343-e6367e6c4741",
+      "title": "STEM Expert",
+      "field": "Other",
+      "pay": "$60–$120/hr (paid per task)",
+      "posted_at": "2026-12-08"
+    },
+    {
       "id": "8857dc51-2f1d-4b12-b0ef-4ca3ab7a77ff",
       "title": "Business Professional - Enterprise AI Agent Testing",
       "field": "Other",
@@ -1429,13 +1436,6 @@
       "title": "Inpatient Medical Coder",
       "field": "Medicine",
       "pay": "$20–$70/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "eaee6e74-1609-46df-ad41-8ac0bf5f7bd7",
-      "title": "Workflows and Integrations (SWE)",
-      "field": "Software Engineering",
-      "pay": "$60–$120/hr",
       "posted_at": "2026-12-03"
     }
   ]
