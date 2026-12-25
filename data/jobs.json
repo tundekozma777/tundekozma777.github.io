@@ -1359,6 +1359,13 @@
       "posted_at": "2026-12-04"
     },
     {
+      "id": "b5fa1327-d0c4-4dac-b6e6-39dbe74e7365",
+      "title": "Military Operations Expert",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-04"
+    },
+    {
       "id": "7a9a3982-00c0-4dbf-9d7d-14fb9d83b103",
       "title": "Derivatives Counsel",
       "field": "Law",
@@ -1426,13 +1433,6 @@
       "title": "Protective Coatings Inspector",
       "field": "Other",
       "pay": "$40–$60/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "d3577355-f4c1-4efa-853e-a87063455423",
-      "title": "Computational Neuroscientist",
-      "field": "Medicine",
-      "pay": "$60–$120/hr",
       "posted_at": "2026-12-03"
     }
   ]
