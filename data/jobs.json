@@ -9,6 +9,96 @@
   },
   "jobs": [
     {
+      "id": "2fb3f266-b5b2-4faa-aafa-c8adca096373",
+      "title": "Media Programmer (Audio, Video, Graphics & 3D)",
+      "field": "Software Engineering",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-11",
+      "added_at": "2026-12-26",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/2fb3f266-b5b2-4faa-aafa-c8adca096373?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "9461932b-7cfe-41c8-b7db-4d0b0d599187",
+      "title": "Medical Coder (CCS / CIC) – US only",
+      "field": "Medicine",
+      "pay": "$50–$70/hr",
+      "posted_at": "2026-12-26",
+      "added_at": "2026-12-26",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/9461932b-7cfe-41c8-b7db-4d0b0d599187?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "b19269e4-c4b6-4bf2-9c66-6176053020e0",
+      "title": "Clinical Psychologist – US only",
+      "field": "Medicine",
+      "pay": "$50–$70/hr",
+      "posted_at": "2026-12-26",
+      "added_at": "2026-12-26",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/b19269e4-c4b6-4bf2-9c66-6176053020e0?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "363c7c09-6789-45a5-b902-fa20fdad54ad",
+      "title": "Software Engineer, Mobile App",
+      "field": "Software Engineering",
+      "pay": "$130,000–$160,000/year",
+      "posted_at": "2026-12-26",
+      "added_at": "2026-12-26",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/363c7c09-6789-45a5-b902-fa20fdad54ad?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "823d82cc-fdf0-4c6d-9c21-d14241c38f2e",
+      "title": "Materials Science Expert",
+      "field": "Science & Research",
+      "pay": "$60–$120/hr equivalent (paid per task)",
+      "posted_at": "2026-12-26",
+      "added_at": "2026-12-26",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/823d82cc-fdf0-4c6d-9c21-d14241c38f2e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "1f738cfe-c245-4f5c-991e-eb3bedc55705",
+      "title": "AI Trainer (ML Engineering)",
+      "field": "AI & Data",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-26",
+      "added_at": "2026-12-26",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/1f738cfe-c245-4f5c-991e-eb3bedc55705?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "36e76ca9-8c78-4508-ad3a-817e9a12dfea",
+      "title": "AI Trainer (Mathematics & Statistics)",
+      "field": "Science & Research",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-26",
+      "added_at": "2026-12-26",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/36e76ca9-8c78-4508-ad3a-817e9a12dfea?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "cf351411-3ea6-400b-ae57-369d9b2884c5",
+      "title": "ML Engineer",
+      "field": "AI & Data",
+      "pay": "$60–$120/hr equivalent (paid per task)",
+      "posted_at": "2026-12-26",
+      "added_at": "2026-12-26",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/cf351411-3ea6-400b-ae57-369d9b2884c5?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "32f53086-51ef-4e17-8865-0b8f0bf8a6fa",
+      "title": "GPU Programming Software Engineer",
+      "field": "Software Engineering",
+      "pay": "$50–$120/hr equivalent (paid per task)",
+      "posted_at": "2026-12-26",
+      "added_at": "2026-12-26",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/32f53086-51ef-4e17-8865-0b8f0bf8a6fa?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
       "id": "face58f1-9b2b-423c-a14b-56dd6ad4d470",
       "title": "Human Data Manager, U.S. based",
       "field": "Other",
@@ -817,13 +907,6 @@
       "title": "Legal Expert (Commodities Trading Law)",
       "field": "Law",
       "pay": "$80–$180/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
-      "id": "2fb3f266-b5b2-4faa-aafa-c8adca096373",
-      "title": "Media Programmer (Audio, Video, Graphics & 3D)",
-      "field": "Other",
-      "pay": "$60–$120/hr (paid per task)",
       "posted_at": "2026-12-11"
     },
     {
