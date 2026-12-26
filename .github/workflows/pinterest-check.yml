@@ -1,0 +1,103 @@
+name: Pinterest - Buffer connection check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pinterest-check.yml']
+permissions: {}
+jobs:
+  verify:
+    name: Buffer + Pinterest (read only)
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check connection and count boards without publishing
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python3 -I - <<'PY'
+          import http.client
+          import json
+          import os
+          import re
+          from urllib.parse import urlsplit
+
+          def stop(reason):
+              print("::error::" + reason)
+              raise SystemExit(1)
+
+          def query(doc, **variables):
+              # This diagnostic has no post creation, draft or scheduling operations.
+              if not doc.lstrip().startswith("query ") or "mutation" in doc:
+                  stop("READ_ONLY")
+              ctx = http.client.HTTPSConnection("api.buffer.com", timeout=18)
+              try:
+                  ctx.request("POST", "/", json.dumps({"query": doc, "variables": variables}),
+                              {"Authorization": "Bearer " + key, "Content-Type": "application/json",
+                               "Accept": "application/json"})
+                  res = ctx.getresponse()
+                  if res.status != 200:
+                      stop("BUFFER_HTTP_" + str(int(res.status)))
+                  body = json.loads(res.read(2_000_000))
+              finally:
+                  ctx.close()
+              if body.get("errors"):
+                  codes = {str((e.get("extensions") or {}).get("code")) for e in body["errors"]}
+                  for code in ("UNAUTHENTICATED","FORBIDDEN","GRAPHQL_VALIDATION_FAILED","RATE_LIMIT_EXCEEDED"):
+                      if code in codes:
+                          stop(code)
+                  stop("BUFFER_QUERY_FAILED")
+              return body["data"]
+
+          def match(channel):
+              profile = urlsplit(channel.get("externalLink") or "").path.strip("/").split("/")[0]
+              names = (channel.get("name"),channel.get("displayName"),profile)
+              return any(re.sub("[^a-z0-9]", "", (n or "").lower()) in ("ynextrole", "yournextrole") for n in names)
+
+          def check():
+              if not key:
+                  stop("MISSING_BUFFER_API_KEY")
+              orgs = query("query Organizations { account { organizations { id } } }")["account"]["organizations"]
+              if not orgs:
+                  stop("NO_BUFFER_WORKSPACE")
+              print("BUFFER_OK")
+              pins = {}
+              for org in orgs:
+                  data = query("""query Connected($org: OrganizationId!) {
+                    channels(input: {organizationId: $org}) {
+                      id service name displayName externalLink isDisconnected isLocked
+                    }
+                  }""", org=org["id"])
+                  for ch in data["channels"]:
+                      if ch["service"].lower() == "pinterest":
+                          pins[ch["id"]] = ch
+              if not pins:
+                  stop("NO_PINTEREST")
+              targets = [ch for ch in pins.values() if match(ch)]
+              if len(targets) != 1:
+                  stop("VERIFY_PINTEREST_PROFILE")
+              pin = targets[0]
+              if pin["isDisconnected"] or pin["isLocked"]:
+                  stop("CHECK_CHANNEL_CONNECTION")
+              print("PINTEREST_OK")
+              result = query("""query ReadBoards($cid: ChannelId!) {
+                channel(input: {id: $cid}) {
+                  metadata { ... on PinterestMetadata { boards { serviceId } } }
+                }
+              }""", cid=pin["id"])
+              boards = {b["serviceId"] for b in result["channel"]["metadata"]["boards"] if b["serviceId"]}
+              if not boards:
+                  stop("NO_BOARDS")
+              print("PINTEREST_CHECK_OK boards=" + str(len(boards)) + " posts=0")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+                  out.write("### Pinterest: sikeres kapcsolati próba\n\n")
+                  out.write(f"Elérhető Pinterest-táblák: **{len(boards)}**. Nem készült poszt vagy piszkozat.\n")
+
+          key = os.environ.get("BUFFER_API_KEY","").strip()
+          try:
+              check()
+          except Exception:
+              # Never echo an API error, payload, credential, account ID or board name.
+              stop("BUFFER_CONNECTION_OR_RESPONSE_ERROR")
+          PY
