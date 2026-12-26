@@ -1,0 +1,214 @@
+name: Pinterest - job board selection
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pinterest-boards.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pinterest-channel-boards
+  cancel-in-progress: false
+jobs:
+  boards:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Read job data at this commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          sparse-checkout: data/jobs.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Match categories, never publish pins
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          # Only the initial approved push may create a board. Re-runs and manual checks only read.
+          FIRST_TEST: ${{ github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '4a02433e3f8461242d55f6795490afec2835db3b' }}
+        run: |
+          python3 -I - <<'PY'
+          import http.client
+          import json
+          import os
+          import re
+          from urllib.parse import urlsplit
+
+          def stop(reason):
+              print("::error::" + reason)
+              raise SystemExit(1)
+
+          def query(doc, **variables):
+              if not doc.lstrip().startswith("query ") and doc != CREATE:
+                  stop("UNSUPPORTED_OPERATION")
+              ctx = http.client.HTTPSConnection("api.buffer.com", timeout=18)
+              try:
+                  ctx.request("POST", "/", json.dumps({"query": doc, "variables": variables}),
+                              {"Authorization": "Bearer " + key, "Content-Type": "application/json",
+                               "Accept": "application/json"})
+                  res = ctx.getresponse()
+                  if res.status != 200:
+                      stop("BUFFER_HTTP_" + str(int(res.status)))
+                  body = json.loads(res.read(2_000_000))
+              finally:
+                  ctx.close()
+              if body.get("errors"):
+                  if doc == CREATE:
+                      for scope in ("channels:write", "posts:write", "account:write"):
+                          if any(scope in str(e.get("message", "")).lower() for e in body["errors"]):
+                              stop("CHECK_ACCESS_" + scope)
+                  codes = {str((e.get("extensions") or {}).get("code")) for e in body["errors"]}
+                  for code in ("UNAUTHENTICATED","FORBIDDEN","GRAPHQL_VALIDATION_FAILED","RATE_LIMIT_EXCEEDED"):
+                      if code in codes:
+                          stop(code)
+                  stop("BUFFER_QUERY_FAILED")
+              return body["data"]
+
+          def match(channel):
+              profile = urlsplit(channel.get("externalLink") or "").path.strip("/").split("/")[0]
+              names = (channel.get("name"),channel.get("displayName"),profile)
+              return any(re.sub("[^a-z0-9]", "", (n or "").lower()) in ("ynextrole", "yournextrole") for n in names)
+
+          def channel_id():
+              if not key:
+                  stop("MISSING_BUFFER_API_KEY")
+              orgs = query("query Organizations { account { organizations { id } } }")["account"]["organizations"]
+              if not orgs:
+                  stop("NO_BUFFER_WORKSPACE")
+              print("BUFFER_OK")
+              pins = {}
+              for org in orgs:
+                  data = query("""query Connected($org: OrganizationId!) {
+                    channels(input: {organizationId: $org}) {
+                      id service name displayName externalLink isDisconnected isLocked
+                    }
+                  }""", org=org["id"])
+                  for ch in data["channels"]:
+                      if ch["service"].lower() == "pinterest":
+                          pins[ch["id"]] = ch
+              if not pins:
+                  stop("NO_PINTEREST")
+              targets = [ch for ch in pins.values() if match(ch)]
+              if len(targets) != 1:
+                  stop("VERIFY_PINTEREST_PROFILE")
+              pin = targets[0]
+              if pin["isDisconnected"] or pin["isLocked"]:
+                  stop("CHECK_CHANNEL_CONNECTION")
+              print("PINTEREST_OK")
+              return pin["id"]
+
+          from datetime import datetime, date
+          from zoneinfo import ZoneInfo
+          from collections import Counter
+
+          CREATE = """mutation NewBoard($input: CreatePinterestBoardInput!) {
+            createPinterestBoard(input: $input) {
+              __typename
+              ... on CreatePinterestBoardSuccess { board { name serviceId } }
+            }
+          }"""
+
+          # Only reviewed, broad categories may become board names; never pass a job title as a name.
+          # Field, suggested board, recognition pattern, short description.
+          CATEGORIES = [
+              ("Medicine", "Remote Healthcare & Medical Jobs",
+               r"\b(?:health\w*|medical\w*|medicine|clinical\w*|physician\w*|psycholog\w*|nurs\w*|medic\w*|doctors?|pharma\w*|hospitals?|therap\w*|dent\w*|mental health|care jobs)\b",
+               "Discover remote healthcare jobs in medical coding, clinical psychology and more. Check each listing for pay, credentials and location requirements."),
+              ("Software Engineering", "Remote Software Engineering Jobs",
+               r"\b(?:engineer\w*|software|tech\w*|programm\w*|developers?|coding|comput\w*|it|devops|web development|backend|full stack)\b",
+               "Explore remote software development jobs, from mobile apps to GPU programming. Check each listing for pay and location requirements."),
+              ("Science & Research", "Remote Science & Research Jobs",
+               r"\b(?:scien\w*|research\w*|math\w*|stem|academic\w*|statistics|physics|chemistry|biology)\b",
+               "Discover remote roles for researchers and subject experts in mathematics, materials science and more. Check each listing for pay and location requirements."),
+              ("AI & Data", "Remote AI & Data Jobs",
+               r"\b(?:ai|artificial intelligence|data|machine learning|ml|llm|annotation|ai training)\b",
+               "Browse remote AI training, machine learning and data roles. Check pay and eligibility for each job."),
+              ("Law", "Remote Legal & Law Jobs",
+               r"\b(?:law\w*|legal|attorney\w*|counsel|paralegal\w*)\b",
+               "Explore remote legal roles for attorneys and other law professionals. Check each listing for pay and location requirements."),
+          ]
+
+          def fresh_jobs(feed, today):
+              seen = set()
+              counts = Counter()
+              for j in feed["jobs"]:
+                  stamp = j.get("added_at") or j.get("posted_at")
+                  if not stamp or not j.get("id") or not j.get("title") or j["id"] in seen:
+                      continue
+                  if not 0 <= (today - date.fromisoformat(stamp[:10])).days <= 1:
+                      continue
+                  seen.add(j["id"])
+                  counts[j.get("field")] += 1
+              return counts
+
+          def get_boards(cid):
+              data = query("""query ReadBoards($cid: ChannelId!) {
+                channel(input: {id: $cid}) {
+                  metadata { ... on PinterestMetadata { boards { serviceId name } } }
+                }
+              }""", cid=cid)
+              rows = data["channel"]["metadata"]["boards"]
+              if not rows or any(not b["serviceId"] or not b["name"].strip() for b in rows):
+                  stop("CHECK_EXISTING_BOARDS")
+              return {b["serviceId"]: b["name"] for b in rows}
+
+          def matches(boards, category):
+              pat = category[2]
+              return [bid for bid, name in boards.items()
+                      if re.search(pat, re.sub(r"[\W_]+", " ", name.casefold()))]
+
+          def check():
+              today = datetime.now(ZoneInfo("Europe/Athens")).date()
+              with open("data/jobs.json", encoding="utf-8") as f:
+                  counts = fresh_jobs(json.load(f), today)
+              cid = channel_id()
+              boards = get_boards(cid)
+              print("BOARDS_BEFORE=" + str(len(boards)))
+              missing = []
+              for cat in CATEGORIES:
+                  field = cat[0]
+                  if counts[field]:
+                      found = len(matches(boards, cat))
+                      status = "REUSE" if found == 1 else "REVIEW" if found else "MISSING"
+                      print(f"CATEGORY {field}: jobs={counts[field]} {status}")
+                      if not found and counts[field] >= 2:
+                          missing.append(cat)
+              if not missing:
+                  print("NO_NEW_BOARD_NEEDED posts=0")
+                  return
+              cat = missing[0]
+              _, name, _, description = cat
+              if os.getenv("FIRST_TEST") != "true" or today.isoformat() != "2026-12-26":
+                  print("PREVIEW_ONLY " + name + " posts=0")
+                  return
+              before = get_boards(cid)
+              if matches(before, cat) or before != boards:
+                  stop("BOARD_LIST_CHANGED")
+              # At most one write. Never retry a timeout or unknown result.
+              print("BOARD_TEST " + name, flush=True)
+              response = query(CREATE, input={"channelId":cid,"name":name,"description":description})["createPinterestBoard"]
+              kind = response["__typename"]
+              if kind == "InvalidInputError":
+                  stop("BOARD_INPUT_REJECTED")
+              if kind == "ChannelRefreshRequired":
+                  stop("RECONNECT_PINTEREST")
+              if kind != "CreatePinterestBoardSuccess":
+                  stop("CHECK_BOARD_RESULT")
+              created = response["board"]
+              if not created["serviceId"] or created["name"] != name:
+                  stop("CHECK_BOARD_RESULT")
+              print("BOARD_CREATED " + name)
+              after = get_boards(cid)
+              if after.get(created["serviceId"]) != name or len(matches(after, cat)) != 1:
+                  stop("BOARD_NOT_VERIFIED_DO_NOT_RETRY")
+              print(f"BOARD_VERIFIED boards={len(after)} posts=0")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+                  out.write(f"### Pinterest: {name}\n\nConfirmed in Buffer. Boards: {len(after)}. No Pins created.\n")
+
+          key = os.environ.get("BUFFER_API_KEY","").strip()
+          try:
+              check()
+          except Exception:
+              # Never echo any API response, token, IDs or existing board names.
+              stop("CHECK_CONNECTION_OR_RESULT_DO_NOT_RETRY")
+          PY
