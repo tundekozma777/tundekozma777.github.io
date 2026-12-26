@@ -74,7 +74,12 @@
     "1f738cfe-c245-4f5c-991e-eb3bedc55705": "https://jobs.micro1.ai/post/1f738cfe-c245-4f5c-991e-eb3bedc55705?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "36e76ca9-8c78-4508-ad3a-817e9a12dfea": "https://jobs.micro1.ai/post/36e76ca9-8c78-4508-ad3a-817e9a12dfea?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "cf351411-3ea6-400b-ae57-369d9b2884c5": "https://jobs.micro1.ai/post/cf351411-3ea6-400b-ae57-369d9b2884c5?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-    "32f53086-51ef-4e17-8865-0b8f0bf8a6fa": "https://jobs.micro1.ai/post/32f53086-51ef-4e17-8865-0b8f0bf8a6fa?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    "32f53086-51ef-4e17-8865-0b8f0bf8a6fa": "https://jobs.micro1.ai/post/32f53086-51ef-4e17-8865-0b8f0bf8a6fa?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "7bb29087-0c94-4f52-a89f-a8932e4894eb": "https://jobs.micro1.ai/post/7bb29087-0c94-4f52-a89f-a8932e4894eb?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "210d9d7c-bf43-466a-a401-56a4675bb2b2": "https://jobs.micro1.ai/post/210d9d7c-bf43-466a-a401-56a4675bb2b2?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "16a30c0f-7cb0-4587-82e1-0de5c2762cd7": "https://jobs.micro1.ai/post/16a30c0f-7cb0-4587-82e1-0de5c2762cd7?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "237e0716-42fe-4e88-b998-f29ff8a6e768": "https://jobs.micro1.ai/post/237e0716-42fe-4e88-b998-f29ff8a6e768?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "7a5153bb-963c-4da6-82a8-a5f20253bf14": "https://jobs.micro1.ai/post/7a5153bb-963c-4da6-82a8-a5f20253bf14?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
   },
   "excluded_ids": [
     "d353632a-dbc3-4b44-b868-902c4b14bd41",
@@ -85,6 +90,52 @@
     "b9988089-beea-4a4f-b6b8-9b3d849cc52e"
   ],
   "manual_jobs": [
+    {
+      "id": "7bb29087-0c94-4f52-a89f-a8932e4894eb",
+      "title": "Math Programmer (Lean 4)",
+      "field": "Science & Research",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-26",
+      "added_at": "2026-12-26"
+    },
+    {
+      "id": "210d9d7c-bf43-466a-a401-56a4675bb2b2",
+      "title": "Lean 4 Developer",
+      "field": "Software Engineering",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-26",
+      "added_at": "2026-12-26"
+    },
+    {
+      "id": "16a30c0f-7cb0-4587-82e1-0de5c2762cd7",
+      "title": "Mathlib Contributor",
+      "field": "Science & Research",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-26",
+      "added_at": "2026-12-26"
+    },
+    {
+      "id": "237e0716-42fe-4e88-b998-f29ff8a6e768",
+      "title": "Cybersecurity Expert",
+      "field": "Cybersecurity",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-11"
+    },
+    {
+      "id": "0e31c42e-5173-40d6-8953-5d53ca13bf82",
+      "title": "Cryptanalysis Expert",
+      "field": "Cybersecurity",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-14"
+    },
+    {
+      "id": "7a5153bb-963c-4da6-82a8-a5f20253bf14",
+      "title": "Funds Attorney",
+      "field": "Law",
+      "pay": "$90–$150/hr",
+      "posted_at": "2026-12-26",
+      "added_at": "2026-12-26"
+    },
     {
       "id": "2fb3f266-b5b2-4faa-aafa-c8adca096373",
       "title": "Media Programmer (Audio, Video, Graphics & 3D)",
