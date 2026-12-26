@@ -23,9 +23,9 @@ jobs:
           persist-credentials: false
       - name: Match categories, never publish pins
         env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          # Only the initial approved push may create a board. Re-runs and manual checks only read.
-          FIRST_TEST: ${{ github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '4a02433e3f8461242d55f6795490afec2835db3b' }}
+          BUFFER_BOARD_KEY: ${{ secrets.BUFFER_BOARD_KEY }}
+          # Only the approved healthcare trial may write, never a re-run or manual check.
+          HEALTHCARE_TRIAL: ${{ github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '2732b660473863b09613f151e0677937575156da' }}
         run: |
           python3 -I - <<'PY'
           import http.client
@@ -71,7 +71,7 @@ jobs:
 
           def channel_id():
               if not key:
-                  stop("MISSING_BUFFER_API_KEY")
+                  stop("MISSING_BUFFER_BOARD_KEY")
               orgs = query("query Organizations { account { organizations { id } } }")["account"]["organizations"]
               if not orgs:
                   stop("NO_BUFFER_WORKSPACE")
@@ -173,12 +173,12 @@ jobs:
                       print(f"CATEGORY {field}: jobs={counts[field]} {status}")
                       if not found and counts[field] >= 2:
                           missing.append(cat)
-              if not missing:
-                  print("NO_NEW_BOARD_NEEDED posts=0")
+              if not missing or missing[0][1] != 'Remote Healthcare & Medical Jobs':
+                  print("NO_HEALTHCARE_BOARD_CHANGE posts=0")
                   return
               cat = missing[0]
               _, name, _, description = cat
-              if os.getenv("FIRST_TEST") != "true" or today.isoformat() != "2026-12-26":
+              if os.getenv("HEALTHCARE_TRIAL") != "true" or today.isoformat() != "2026-12-26":
                   print("PREVIEW_ONLY " + name + " posts=0")
                   return
               before = get_boards(cid)
@@ -205,7 +205,7 @@ jobs:
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
                   out.write(f"### Pinterest: {name}\n\nConfirmed in Buffer. Boards: {len(after)}. No Pins created.\n")
 
-          key = os.environ.get("BUFFER_API_KEY","").strip()
+          key = os.environ.get("BUFFER_BOARD_KEY","").strip()
           try:
               check()
           except Exception:
