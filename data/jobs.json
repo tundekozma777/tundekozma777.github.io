@@ -9,64 +9,14 @@
   },
   "jobs": [
     {
-      "id": "7bb29087-0c94-4f52-a89f-a8932e4894eb",
-      "title": "Math Programmer (Lean 4)",
-      "field": "Science & Research",
-      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "id": "cf351411-3ea6-400b-ae57-369d9b2884c5",
+      "title": "ML Engineer",
+      "field": "AI & Data",
+      "pay": "$60–$120/hr equivalent (paid per task)",
       "posted_at": "2026-12-26",
-      "added_at": "2026-12-26",
       "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/7bb29087-0c94-4f52-a89f-a8932e4894eb?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "210d9d7c-bf43-466a-a401-56a4675bb2b2",
-      "title": "Lean 4 Developer",
-      "field": "Software Engineering",
-      "pay": "$60–$120/hr equivalent (paid per accepted task)",
-      "posted_at": "2026-12-26",
       "added_at": "2026-12-26",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/210d9d7c-bf43-466a-a401-56a4675bb2b2?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "16a30c0f-7cb0-4587-82e1-0de5c2762cd7",
-      "title": "Mathlib Contributor",
-      "field": "Science & Research",
-      "pay": "$60–$120/hr equivalent (paid per accepted task)",
-      "posted_at": "2026-12-26",
-      "added_at": "2026-12-26",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/16a30c0f-7cb0-4587-82e1-0de5c2762cd7?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "7a5153bb-963c-4da6-82a8-a5f20253bf14",
-      "title": "Funds Attorney",
-      "field": "Law",
-      "pay": "$90–$150/hr",
-      "posted_at": "2026-12-26",
-      "added_at": "2026-12-26",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/7a5153bb-963c-4da6-82a8-a5f20253bf14?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "2fb3f266-b5b2-4faa-aafa-c8adca096373",
-      "title": "Media Programmer (Audio, Video, Graphics & 3D)",
-      "field": "Software Engineering",
-      "pay": "$60–$120/hr equivalent (paid per accepted task)",
-      "posted_at": "2026-12-11",
-      "added_at": "2026-12-26",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/2fb3f266-b5b2-4faa-aafa-c8adca096373?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "9461932b-7cfe-41c8-b7db-4d0b0d599187",
-      "title": "Medical Coder (CCS / CIC) – US only",
-      "field": "Medicine",
-      "pay": "$50–$70/hr",
-      "posted_at": "2026-12-26",
-      "added_at": "2026-12-26",
-      "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/9461932b-7cfe-41c8-b7db-4d0b0d599187?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+      "apply_url": "https://jobs.micro1.ai/post/cf351411-3ea6-400b-ae57-369d9b2884c5?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "b19269e4-c4b6-4bf2-9c66-6176053020e0",
@@ -74,19 +24,19 @@
       "field": "Medicine",
       "pay": "$50–$70/hr",
       "posted_at": "2026-12-26",
-      "added_at": "2026-12-26",
       "manual": true,
+      "added_at": "2026-12-26",
       "apply_url": "https://jobs.micro1.ai/post/b19269e4-c4b6-4bf2-9c66-6176053020e0?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
-      "id": "363c7c09-6789-45a5-b902-fa20fdad54ad",
-      "title": "Software Engineer, Mobile App",
-      "field": "Software Engineering",
-      "pay": "$130,000–$160,000/year",
+      "id": "9461932b-7cfe-41c8-b7db-4d0b0d599187",
+      "title": "Medical Coder (CCS / CIC) – US only",
+      "field": "Medicine",
+      "pay": "$50–$70/hr",
       "posted_at": "2026-12-26",
-      "added_at": "2026-12-26",
       "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/363c7c09-6789-45a5-b902-fa20fdad54ad?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+      "added_at": "2026-12-26",
+      "apply_url": "https://jobs.micro1.ai/post/9461932b-7cfe-41c8-b7db-4d0b0d599187?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "823d82cc-fdf0-4c6d-9c21-d14241c38f2e",
@@ -94,19 +44,29 @@
       "field": "Science & Research",
       "pay": "$60–$120/hr equivalent (paid per task)",
       "posted_at": "2026-12-26",
-      "added_at": "2026-12-26",
       "manual": true,
+      "added_at": "2026-12-26",
       "apply_url": "https://jobs.micro1.ai/post/823d82cc-fdf0-4c6d-9c21-d14241c38f2e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
-      "id": "1f738cfe-c245-4f5c-991e-eb3bedc55705",
-      "title": "AI Trainer (ML Engineering)",
-      "field": "AI & Data",
+      "id": "7bb29087-0c94-4f52-a89f-a8932e4894eb",
+      "title": "Math Programmer (Lean 4)",
+      "field": "Science & Research",
       "pay": "$60–$120/hr equivalent (paid per accepted task)",
       "posted_at": "2026-12-26",
-      "added_at": "2026-12-26",
       "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/1f738cfe-c245-4f5c-991e-eb3bedc55705?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+      "added_at": "2026-12-26",
+      "apply_url": "https://jobs.micro1.ai/post/7bb29087-0c94-4f52-a89f-a8932e4894eb?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "7a5153bb-963c-4da6-82a8-a5f20253bf14",
+      "title": "Funds Attorney",
+      "field": "Law",
+      "pay": "$90–$150/hr",
+      "posted_at": "2026-12-26",
+      "manual": true,
+      "added_at": "2026-12-26",
+      "apply_url": "https://jobs.micro1.ai/post/7a5153bb-963c-4da6-82a8-a5f20253bf14?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "36e76ca9-8c78-4508-ad3a-817e9a12dfea",
@@ -114,19 +74,19 @@
       "field": "Science & Research",
       "pay": "$60–$120/hr equivalent (paid per accepted task)",
       "posted_at": "2026-12-26",
-      "added_at": "2026-12-26",
       "manual": true,
+      "added_at": "2026-12-26",
       "apply_url": "https://jobs.micro1.ai/post/36e76ca9-8c78-4508-ad3a-817e9a12dfea?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
-      "id": "cf351411-3ea6-400b-ae57-369d9b2884c5",
-      "title": "ML Engineer",
-      "field": "AI & Data",
-      "pay": "$60–$120/hr equivalent (paid per task)",
+      "id": "363c7c09-6789-45a5-b902-fa20fdad54ad",
+      "title": "Software Engineer, Mobile App",
+      "field": "Software Engineering",
+      "pay": "$130,000–$160,000/year",
       "posted_at": "2026-12-26",
-      "added_at": "2026-12-26",
       "manual": true,
-      "apply_url": "https://jobs.micro1.ai/post/cf351411-3ea6-400b-ae57-369d9b2884c5?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+      "added_at": "2026-12-26",
+      "apply_url": "https://jobs.micro1.ai/post/363c7c09-6789-45a5-b902-fa20fdad54ad?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "32f53086-51ef-4e17-8865-0b8f0bf8a6fa",
@@ -134,9 +94,49 @@
       "field": "Software Engineering",
       "pay": "$50–$120/hr equivalent (paid per task)",
       "posted_at": "2026-12-26",
-      "added_at": "2026-12-26",
       "manual": true,
+      "added_at": "2026-12-26",
       "apply_url": "https://jobs.micro1.ai/post/32f53086-51ef-4e17-8865-0b8f0bf8a6fa?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "2fb3f266-b5b2-4faa-aafa-c8adca096373",
+      "title": "Media Programmer (Audio, Video, Graphics & 3D)",
+      "field": "Software Engineering",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-11",
+      "manual": true,
+      "added_at": "2026-12-26",
+      "apply_url": "https://jobs.micro1.ai/post/2fb3f266-b5b2-4faa-aafa-c8adca096373?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "210d9d7c-bf43-466a-a401-56a4675bb2b2",
+      "title": "Lean 4 Developer",
+      "field": "Software Engineering",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-26",
+      "manual": true,
+      "added_at": "2026-12-26",
+      "apply_url": "https://jobs.micro1.ai/post/210d9d7c-bf43-466a-a401-56a4675bb2b2?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "1f738cfe-c245-4f5c-991e-eb3bedc55705",
+      "title": "AI Trainer (ML Engineering)",
+      "field": "AI & Data",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-26",
+      "manual": true,
+      "added_at": "2026-12-26",
+      "apply_url": "https://jobs.micro1.ai/post/1f738cfe-c245-4f5c-991e-eb3bedc55705?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "16a30c0f-7cb0-4587-82e1-0de5c2762cd7",
+      "title": "Mathlib Contributor",
+      "field": "Science & Research",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-26",
+      "manual": true,
+      "added_at": "2026-12-26",
+      "apply_url": "https://jobs.micro1.ai/post/16a30c0f-7cb0-4587-82e1-0de5c2762cd7?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
       "id": "face58f1-9b2b-423c-a14b-56dd6ad4d470",
@@ -1559,6 +1559,27 @@
       "title": "Protective Coatings Inspector",
       "field": "Other",
       "pay": "$40–$60/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "d3577355-f4c1-4efa-853e-a87063455423",
+      "title": "Computational Neuroscientist",
+      "field": "Medicine",
+      "pay": "$60–$120/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "d159c27a-f44c-47eb-b915-86d23e3dd028",
+      "title": "Life Sciences Research Expert (Python)",
+      "field": "Science & Research",
+      "pay": "$60–$120/hr (paid per task)",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "bd135bc3-c23e-4498-93f7-ea6d620a6fd8",
+      "title": "Large Codebases and Frameworks (SWE)",
+      "field": "Software Engineering",
+      "pay": "$60–$120/hr",
       "posted_at": "2026-12-03"
     }
   ]
