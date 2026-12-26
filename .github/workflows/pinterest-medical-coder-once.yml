@@ -1,0 +1,199 @@
+name: Pinterest - Medical Coder one-off
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pinterest-medical-coder-once.yml']
+permissions: {}
+concurrency:
+  group: pinterest-coder-one-off-86623538
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1 && github.event.before == 'a694de980b557bdba4acc9d9f7eb88b3145b20b8' && github.event.head_commit.message == 'Publish the single approved Medical Coder Pinterest Pin'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the image and target, then submit exactly one Pin and check its status
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python3 -I - <<'PY'
+          import http.client
+          import json
+          import os
+          import re
+          from urllib.parse import urlsplit
+
+          def stop(reason):
+              print("::error::" + reason)
+              raise SystemExit(1)
+
+          def query(doc, **variables):
+              if not doc.lstrip().startswith("query ") and doc != CREATE:
+                  stop("UNSUPPORTED_OPERATION")
+              ctx = http.client.HTTPSConnection("api.buffer.com", timeout=18)
+              try:
+                  ctx.request("POST", "/", json.dumps({"query": doc, "variables": variables}),
+                              {"Authorization": "Bearer " + key, "Content-Type": "application/json",
+                               "Accept": "application/json"})
+                  res = ctx.getresponse()
+                  if res.status != 200:
+                      stop("BUFFER_HTTP_" + str(int(res.status)))
+                  body = json.loads(res.read(2_000_000))
+              finally:
+                  ctx.close()
+              if body.get("errors"):
+                  if doc == CREATE:
+                      for scope in ("channels:write", "posts:write", "account:write"):
+                          if any(scope in str(e.get("message", "")).lower() for e in body["errors"]):
+                              stop("CHECK_ACCESS_" + scope)
+                  codes = {str((e.get("extensions") or {}).get("code")) for e in body["errors"]}
+                  for code in ("UNAUTHENTICATED","FORBIDDEN","GRAPHQL_VALIDATION_FAILED","RATE_LIMIT_EXCEEDED"):
+                      if code in codes:
+                          stop(code)
+                  stop("BUFFER_QUERY_FAILED")
+              return body["data"]
+
+          def match(channel):
+              profile = urlsplit(channel.get("externalLink") or "").path.strip("/").split("/")[0]
+              names = (channel.get("name"),channel.get("displayName"),profile)
+              return any(re.sub("[^a-z0-9]", "", (n or "").lower()) in ("ynextrole", "yournextrole") for n in names)
+
+          def channel_id():
+              if not key:
+                  stop("MISSING_PIN_KEY")
+              orgs = query("query Organizations { account { organizations { id } } }")["account"]["organizations"]
+              if not orgs:
+                  stop("NO_BUFFER_WORKSPACE")
+              print("BUFFER_OK")
+              pins, owners = {}, {}
+              for org in orgs:
+                  data = query("""query Connected($org: OrganizationId!) {
+                    channels(input: {organizationId: $org}) {
+                      id service name displayName externalLink isDisconnected isLocked
+                    }
+                  }""", org=org["id"])
+                  for ch in data["channels"]:
+                      if ch["service"].lower() == "pinterest":
+                          pins[ch["id"]] = ch
+                          owners[ch["id"]] = org["id"]
+              if not pins:
+                  stop("NO_PINTEREST")
+              targets = [ch for ch in pins.values() if match(ch)]
+              if len(targets) != 1:
+                  stop("VERIFY_PINTEREST_PROFILE")
+              pin = targets[0]
+              if pin["isDisconnected"] or pin["isLocked"]:
+                  stop("CHECK_CHANNEL_CONNECTION")
+              print("PINTEREST_OK")
+              return pin["id"], owners[pin["id"]]
+
+          def get_boards(cid):
+              data = query("""query ReadBoards($cid: ChannelId!) {
+                channel(input: {id: $cid}) {
+                  metadata { ... on PinterestMetadata { boards { serviceId name } } }
+                }
+              }""", cid=cid)
+              rows = data["channel"]["metadata"]["boards"]
+              if not rows or any(not b["serviceId"] or not b["name"].strip() for b in rows):
+                  stop("CHECK_EXISTING_BOARDS")
+              return {b["serviceId"]: b["name"] for b in rows}
+
+          import hashlib
+          import time
+
+          NAME = "Remote Healthcare & Medical Jobs"
+          TARGET = "https://www.tundekozma.com/categories/healthcare-jobs/#jobs"
+          TITLE = "Remote Medical Coder (CCS / CIC) | $50–$70/hr | US Only"
+          TEXT = "Have an active CCS or CIC credential and inpatient coding experience? Review medical records to help train AI systems in this US-only remote contract role. Listed pay: $50–$70 per hour. No prior AI experience required. Tap Visit site and select Medical Coder (CCS / CIC) to view the full listing and apply."
+          IMAGE = "https://raw.githubusercontent.com/tundekozma777/tundekozma777.github.io/" + os.environ["GITHUB_SHA"] + "/assets/pinterest/medical-coder-ccs-cic-us-86623538.png"
+          ALT = "A medical coder reviewing a chart from home. Remote US contract, CCS or CIC, $50–$70 per hour."
+          FIELDS = """id status externalLink"""
+          CREATE = """mutation ShareCoder($input: CreatePostInput!) {
+            createPost(input: $input) {
+              __typename
+              ... on PostActionSuccess { post { id status externalLink } }
+            }
+          }"""
+          LOOKUP = """query ReadPin($input: PostInput!) { post(input: $input) { id status externalLink } }"""
+          RECENT = """query Recent($input: PostsInput!) {
+              posts(input: $input, first: 50) { edges { node { text status } } }
+          }"""
+
+          def check_public_image():
+              url = urlsplit(IMAGE)
+              if url.hostname != "raw.githubusercontent.com":
+                  stop("CHECK_IMAGE_HOST")
+              for wait in (0, 3, 5, 10, 15):
+                  if wait: time.sleep(wait)
+                  ctx = http.client.HTTPSConnection(url.hostname, timeout=14)
+                  try:
+                      ctx.request("GET", url.path, headers={"Accept":"image/png"})
+                      r = ctx.getresponse()
+                      if r.status != 200: continue
+                      data = r.read(6_000_000)
+                      if not data.startswith(b"\x89PNG\r\n\x1a\n") or len(data) != 2128205:
+                          stop("UNEXPECTED_IMAGE")
+                      if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != "866235385751b3974e2d862a784b5c56a2ad58ef":
+                          stop("CHECK_PNG_VERSION")
+                      print("PIN_IMAGE_VERIFIED")
+                      return
+                  finally:
+                      ctx.close()
+              stop("IMAGE_NOT_READY_NO_POST")
+
+          def print_result(post):
+              state = post["status"]
+              if state not in ("sent","sending","scheduled","error","draft","needs_approval"):
+                  stop("UNKNOWN_STATE_DO_NOT_REPOST")
+              print("PIN_STATE=" + state, flush=True)
+              if state == "error":
+                  stop("PIN_FAILED_CHECK_BUFFER")
+              url = post.get("externalLink") or ""
+              if state == "sent" and re.fullmatch(r"https://(?:[a-z0-9-]+\.)?pinterest\.com/pin/[0-9]+/?",url):
+                  print("PIN_LIVE " + url, flush=True)
+                  return True
+              return False
+
+          def run():
+              check_public_image()
+              cid, org = channel_id()
+              boards = get_boards(cid)
+              ids = [bid for bid,bn in boards.items() if bn.strip() == NAME]
+              if len(ids) != 1:
+                  stop("CHECK_HEALTHCARE_BOARD")
+              print("MATCHED_HEALTHCARE_BOARD")
+              recent = query(RECENT, input={"organizationId":org,"filter":{"channelIds":[cid]}})["posts"]["edges"]
+              if any((e["node"].get("text") or "").strip() == TEXT for e in recent):
+                  stop("ALREADY_IN_BUFFER_NO_POST")
+              print("PREFLIGHT_OK", flush=True)
+              payload = {"channelId":cid,"text":TEXT,"schedulingType":"automatic","mode":"shareNow","needsApproval":False,
+                         "assets":[{"image":{"url":IMAGE,"metadata":{"altText":ALT}}}],
+                         "metadata":{"pinterest":{"boardServiceId":ids[0],"title":TITLE,"url":TARGET}}}
+              # Exactly one createPost call. No automatic retry of any mutation.
+              print("SUBMIT_ONCE",flush=True)
+              result = query(CREATE, input=payload)["createPost"]
+              kind = result["__typename"]
+              if kind != "PostActionSuccess":
+                  stop(kind if kind in ("InvalidInputError","NotFoundError","UnauthorizedError","LimitReachedError","UnexpectedError","RestProxyError") else "CHECK_RESULT_DO_NOT_RETRY")
+              post = result["post"]
+              pid = post["id"]
+              print("PIN_ACCEPTED",flush=True)
+              for wait in (0, 4, 6, 10, 15, 20, 25):
+                  if wait:
+                      time.sleep(wait)
+                      post = query(LOOKUP, input={"id":pid})["post"]
+                  if post["id"] != pid:
+                      stop("POST_MISMATCH")
+                  if print_result(post):
+                      return
+              if post["status"] != "sent":
+                  stop("NOT_CONFIRMED_DO_NOT_RETRY")
+              print("PIN_SENT_NO_PUBLIC_LINK")
+
+          key = os.environ.get("BUFFER_API_KEY","").strip()
+          try:
+              run()
+          except Exception:
+              stop("VERIFY_BUFFER_BEFORE_RETRY")
+          PY
