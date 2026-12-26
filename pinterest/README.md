@@ -1,0 +1,48 @@
+# YourNextRole Pinterest agent
+
+The owner authorized exclusively Pinterest. The Dot prepares one candidate from
+the current or prior Athens calendar day before each 15:00, 19:00 and 22:00
+slot, validates the application page (including actual pay, task-based caveats,
+location, and open application form), and generates a new 2:3 purple anime pin
+with clearly readable factual text. Never claim unspecified location or hourly
+pay; no paid services or API credits. Do not copy descriptions or scrape.
+Use the official direct application page interactively, without applying.
+If access or availability cannot be verified, skip the role. No post is better
+than an incorrect or duplicate post.
+
+The Dot submits a new immutable `pinterest/queue/YYYY-MM-DD-HH.json` and
+`assets/pinterest/auto/<job_id>.jpg` in one atomic GitHub main commit. The filename
+is a single-use reservation, with HH = 15, 19, or 22, Europe/Athens. Commit
+between 50 and 4 minutes before the slot, with application verification no
+older than 60 minutes. Never edit/delete old reservations or rerun a mutation.
+Use the current GitHub main tree and expected parent to protect unrelated work.
+
+JSON exactly:
+```json
+{
+  "job_id": "<exact id from data/jobs.json>",
+  "job_title": "<exact title from data/jobs.json>",
+  "pay": "<exact pay from data/jobs.json>",
+  "region": "<verified region, e.g. Global, fully remote>",
+  "verified_at": "<ISO-8601 datetime with timezone>",
+  "title": "<English Pinterest SEO title <=100 chars>",
+  "description": "<English description <=500 chars, exact job title/pay/region, a call to visit YourNextRole and focused hashtags>",
+  "alt": "<accurate English alt text>",
+  "image_sha256": "<sha256 of JPG bytes>"
+}
+```
+
+The runner validates freshness, the live public portal feed, exact pay/title,
+public commit-pinned JPG digest, duplicate history, slot, cap and board.
+It creates a Buffer draft, reads its destination back, then schedules the
+same verified draft for the selected local slot. It does not publish on
+reruns or if any validation fails. A possible failed attempt is not retried:
+inspect the original Buffer result first. For verification, the workflow
+audits at 15:10/19:10/22:10 Athens without changes; check PIN_AUDIT in each run.
+The website's yournextrole.us domain forwards to www.tundekozma.com; category
+deep links use the real canonical domain so visitors land in the relevant
+category rather than the homepage. No modifications to job feed or site layout.
+
+Buffer's documented Pinterest metadata supports board, title, URL, not
+native topic tags. Relevant hashtags may be included in the description.
+Keep all credentials in GitHub Actions Secrets; never retrieve or print them.

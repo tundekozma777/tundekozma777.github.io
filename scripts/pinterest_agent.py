@@ -47,6 +47,7 @@ POSTS = """query AllPins($input: PostsInput!, $after: String) { posts(input: $in
 LOOKUP = "query ReadPin($input: PostInput!) { post(input: $input) { " + POST + " } }"
 CREATE = """mutation NewPin($input: CreatePostInput!) { createPost(input: $input) { __typename ... on PostActionSuccess { post { """ + POST + """ } } } }"""
 EDIT = """mutation EditPin($input: EditPostInput!) { editPost(input: $input) { __typename ... on PostActionSuccess { post { """ + POST + """ } } } }"""
+DELETE = """mutation DeleteTestDraft($input: DeletePostInput!) { deletePost(input: $input) { __typename ... on DeletePostSuccess { id } } }"""
 BOARD_CREATE = """mutation NewBoard($input: CreatePinterestBoardInput!) { createPinterestBoard(input: $input) { __typename ... on CreatePinterestBoardSuccess { board { name serviceId } } } }"""
 
 class Blocked(Exception):
@@ -97,7 +98,7 @@ class Buffer:
         require(bool(key), "MISSING_BUFFER_KEY")
         self.key = key
     def call(self, doc, **variables):
-        require(doc in {ORG, CHANNELS, BOARDS_Q, POSTS, LOOKUP, CREATE, EDIT, BOARD_CREATE}, "UNKNOWN_OPERATION")
+        require(doc in {ORG, CHANNELS, BOARDS_Q, POSTS, LOOKUP, CREATE, EDIT, BOARD_CREATE, DELETE}, "UNKNOWN_OPERATION")
         ctx = http.client.HTTPSConnection("api.buffer.com", timeout=18)
         try:
             ctx.request("POST", "/", json.dumps({"query":doc,"variables":variables}),
@@ -233,10 +234,33 @@ def audit(api,cid,org):
     previous=[p for p in posts if (p.get("externalLink") or "").rstrip("/").endswith("/pin/238761217742110324")]
     if previous:
         target=(previous[0].get("metadata") or {}).get("url") or ""
-        print("PREVIOUS_PIN_DESTINATION="+("OWN_SITE" if urlsplit(target).hostname in {"www.tundekozma.com","tundekozma.com","yournextrole.us","www.yournextrole.us"} else "NOT_VERIFIED"))
+        print("PREVIOUS_PIN_DESTINATION="+("OWN_SITE_EXPECTED_CATEGORY" if urlsplit(target).hostname=="www.tundekozma.com" and urlsplit(target).path=="/categories/healthcare-jobs/" else "OWN_SITE" if urlsplit(target).hostname in {"www.tundekozma.com","tundekozma.com","yournextrole.us","www.yournextrole.us"} else "NOT_VERIFIED"))
     else:
         print("PREVIOUS_PIN_NOT_IN_BUFFER_HISTORY")
-    print("TODAY_BUFFER_POSTS="+str(len(day_posts(posts,dt.datetime.now(TZ).date()))))
+    today=dt.datetime.now(TZ).date()
+    print("TODAY_BUFFER_POSTS="+str(len(day_posts(posts,today))))
+    # Read-only verification after each scheduled slot, including publication URL
+    # and Buffer-recorded outbound destination. The agent additionally checks
+    # the public Pin when available.
+    for path in sorted(QUEUE.glob("*.json")):
+        if not SLOT.fullmatch(path.name):
+            continue
+        slot=dt.datetime.strptime(path.stem,"%Y-%m-%d-%H").replace(tzinfo=TZ)
+        if not 0 <= (today-slot.date()).days <= 1:
+            continue
+        m=json.loads(path.read_text())
+        matching=[p for p in posts if (p.get("metadata") or {}).get("title")==m["title"] and p.get("text")==m["description"]]
+        if len(matching)!=1:
+            print("PIN_AUDIT "+path.stem+" "+m["job_id"]+" status=not_unique_or_missing")
+            continue
+        p=matching[0]
+        dest=(p.get("metadata") or {}).get("url") or ""
+        link=p.get("externalLink") or ""
+        if not re.fullmatch(r"https://(?:[a-z0-9-]+\.)?pinterest\.com/pin/[0-9]+/?",link):
+            link="unverified"
+        ok=urlsplit(dest).hostname=="www.tundekozma.com"
+        print("PIN_AUDIT "+path.stem+" "+m["job_id"]+" status="+p["status"]+" destination="+("own_site" if ok else "unverified")+" link="+link)
+
 
 def run():
     api=Buffer(os.environ.get("BUFFER_API_KEY",""))

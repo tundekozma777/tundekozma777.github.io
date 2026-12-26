@@ -1,0 +1,81 @@
+name: YourNextRole Pinterest - one-time draft integration test
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pinterest-draft-test.yml']
+permissions:
+  contents: read
+concurrency:
+  group: yournextrole-pinterest-publish
+  cancel-in-progress: false
+jobs:
+  test:
+    # Single authorized test, only this exact first deployment, never rerun.
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1 && github.event.before == '0183fb7bad8083d642e5c6a5b53d4c6e8df6a3c4' && github.event.head_commit.message == 'Test verified Pinterest draft flow and enable publication audits'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify actual JPG, create only a private draft, edit it and clean it up
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, importlib.util, json, os, sys
+          spec=importlib.util.spec_from_file_location('agent','scripts/pinterest_agent.py')
+          a=importlib.util.module_from_spec(spec); spec.loader.exec_module(a)
+          api=a.Buffer(os.environ.get("BUFFER_API_KEY",""))
+          pid=None
+          marker="PRIVATE TEST DO NOT PUBLISH | YNR-20261226-ML-ENGINEER"
+          try:
+              cid,org=api.channel()
+              before=api.posts(cid,org)
+              a.require(not any(marker in p.get("text","") for p in before),"TEST_ALREADY_EXISTS")
+              boards=api.boards(cid)
+              a.require(bool(boards),"NO_EXISTING_BOARD")
+              # Preview only: never create a board or public post during this test.
+              try:
+                  bid=a.choose_board(boards,"ai-training-jobs") or a.choose_board(boards,"software-engineering-jobs")
+              except a.Blocked:
+                  bid=None
+              bid=bid or next(iter(boards))
+              url=a.RAW+"/"+os.environ["GITHUB_SHA"]+"/assets/pinterest/auto/cf351411-3ea6-400b-ae57-369d9b2884c5.jpg"
+              data=a.public_get(url,3_000_000)
+              a.require(hashlib.sha256(data).hexdigest()=="b91d526b4f914e5482f2bed169f65a856ba3e5a60eb042196d81fa0a1b1b3a7c","TEST_IMAGE_DIGEST")
+              live=json.loads(a.public_get(a.ORIGIN+"/data/jobs.json",3_000_000))
+              a.require(any(j.get("id")=="cf351411-3ea6-400b-ae57-369d9b2884c5" for j in live["jobs"]),"TEST_ROLE_NOT_ON_LIVE_SITE")
+              dest=a.ORIGIN+"/categories/ai-training-jobs/#jobs"
+              a.public_get(dest.split("#")[0],1_000_000)
+              print("LIVE_SITE_AND_GENERATED_JPG_VERIFIED",flush=True)
+              metadata={"pinterest":{"boardServiceId":bid,"title":"PRIVATE TEST - ML Engineer","url":dest}}
+              p=a.success(api.call(a.CREATE,input={"channelId":cid,"text":marker,"schedulingType":"automatic","mode":"addToQueue","saveToDraft":True,"needsApproval":False,"aiAssisted":True,"assets":[{"image":{"url":url,"metadata":{"altText":"ML engineer in a violet workspace. Global, remote. $60–$120/hr equivalent, paid per task."}}}],"metadata":metadata})["createPost"],"TEST_DRAFT")
+              pid=p["id"]
+              p=api.post(pid)
+              a.require(p["status"]=="draft" and a.verify_saved(p,dest,bid,metadata["pinterest"]["title"]),"TEST_DRAFT_DESTINATION_NOT_VERIFIED")
+              print("DRAFT_CREATE_AND_DESTINATION_VERIFIED",flush=True)
+              metadata["pinterest"]["title"]="PRIVATE TEST VERIFIED - ML Engineer"
+              a.success(api.call(a.EDIT,input={"id":pid,"saveToDraft":True,"metadata":metadata})["editPost"],"TEST_DRAFT_EDIT")
+              p=api.post(pid)
+              a.require(p["status"]=="draft" and a.verify_saved(p,dest,bid,metadata["pinterest"]["title"]),"TEST_EDIT_NOT_VERIFIED")
+              print("DRAFT_EDIT_VERIFIED",flush=True)
+          except a.Blocked as e:
+              print("::error::"+str(e),flush=True); failure=True
+          except Exception:
+              print("::error::TEST_FAILED_VERIFY_NO_RETRY",flush=True); failure=True
+          else:
+              failure=False
+          finally:
+              if pid:
+                  try:
+                      p=api.post(pid)
+                      a.require(p["status"]=="draft" and p["text"]==marker,"DO_NOT_DELETE_UNEXPECTED_POST")
+                      result=api.call(a.DELETE,input={"id":pid})["deletePost"]
+                      a.require(result["__typename"]=="DeletePostSuccess" and result["id"]==pid,"TEST_DRAFT_DELETE_NOT_CONFIRMED")
+                      a.require(not any(x["id"]==pid for x in api.posts(cid,org)),"TEST_DRAFT_STILL_PRESENT")
+                      print("TEST_DRAFT_REMOVED_VERIFIED posts_published=0",flush=True)
+                  except Exception:
+                      print("::error::CHECK_TEST_DRAFT_CLEANUP_DO_NOT_RETRY",flush=True); failure=True
+          if failure: sys.exit(1)
+          PY
