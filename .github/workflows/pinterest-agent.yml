@@ -1,0 +1,37 @@
+name: YourNextRole Pinterest Agent
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pinterest-agent.yml'
+      - 'scripts/pinterest_agent.py'
+      - 'pinterest/queue/*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: yournextrole-pinterest-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test rules (no credentials)
+        run: python3 -m unittest discover -s tests -p test_pinterest_agent.py
+      - name: Audit or schedule only a new immutable slot
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_BOARD_KEY: ${{ secrets.BUFFER_BOARD_KEY }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python3 -I scripts/pinterest_agent.py --push "$PUSH_BEFORE"
+          else
+            python3 -I scripts/pinterest_agent.py --audit
+          fi

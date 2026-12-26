@@ -1,0 +1,315 @@
+"""YourNextRole Pinterest publisher. Secrets are only read in a trusted Actions run.
+Queue entries are permanent single-use reservations: never edit/delete/retry them.
+A normal deployment or manual workflow run can only audit; only a new queue file
+added to main on its first push attempt can schedule one post.
+"""
+import datetime as dt
+import hashlib
+import http.client
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import urllib.request
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+TZ = ZoneInfo("Europe/Athens")
+ORIGIN = "https://www.tundekozma.com"
+RAW = "https://raw.githubusercontent.com/tundekozma777/tundekozma777.github.io"
+QUEUE = ROOT / "pinterest/queue"
+SLOTS = {15, 19, 22}
+LEGACY_IDS = {"9461932b-7cfe-41c8-b7db-4d0b0d599187"}
+LEGACY_TITLES = ["Medical Coder (CCS / CIC)", "Remote Business Analyst, Excel and Forecasting", "FP&A Analyst"]
+UUID = re.compile(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}")
+SLOT = re.compile(r"\d{4}-\d{2}-\d{2}-(15|19|22)\.json")
+BANNED = re.compile(r"micro1|referral|commission", re.I)
+BOARDS = {
+    "ai-training-jobs": ("AI Training & Data Jobs", r"\b(ai|data|machine learning)\b"),
+    "software-engineering-jobs": ("Software Engineering Jobs", r"\b(software|programming|developer|cybersecurity)\b"),
+    "engineering-jobs": ("Engineering & Robotics Jobs", r"\b(engineering|robotics|cad|mechanical)\b"),
+    "healthcare-jobs": ("Remote Healthcare & Medical Jobs", r"\b(healthcare|medical|medicine|clinical|nursing)\b"),
+    "language-audio-jobs": ("Language & Audio Jobs", r"\b(language|transcription|translation|audio)\b"),
+    "business-finance-jobs": ("Business & Finance Jobs", r"\b(business|finance|accounting|analytics)\b"),
+    "legal-jobs": ("Legal & Law Jobs", r"\b(legal|law|attorney)\b"),
+    "education-research-jobs": ("Science & Education Jobs", r"\b(science|research|education|mathematics)\b"),
+    "creative-jobs": ("Arts & Design Jobs", r"\b(art|arts|design|creative)\b"),
+    "other-specialist-jobs": ("Specialist Career Opportunities", r"\b(specialist career|specialist opportunities)\b"),
+}
+POST = """id status externalLink text dueAt sentAt createdAt metadata { ... on PinterestPostMetadata { url title board { serviceId } } }"""
+ORG = "query Organizations { account { organizations { id } } }"
+CHANNELS = """query Connected($org: OrganizationId!) { channels(input: {organizationId: $org}) { id service name displayName externalLink isDisconnected isLocked } }"""
+BOARDS_Q = """query ReadBoards($cid: ChannelId!) { channel(input: {id: $cid}) { metadata { ... on PinterestMetadata { boards { serviceId name } } } } }"""
+POSTS = """query AllPins($input: PostsInput!, $after: String) { posts(input: $input, first: 50, after: $after) { edges { node { """ + POST + """ } } pageInfo { endCursor hasNextPage } } }"""
+LOOKUP = "query ReadPin($input: PostInput!) { post(input: $input) { " + POST + " } }"
+CREATE = """mutation NewPin($input: CreatePostInput!) { createPost(input: $input) { __typename ... on PostActionSuccess { post { """ + POST + """ } } } }"""
+EDIT = """mutation EditPin($input: EditPostInput!) { editPost(input: $input) { __typename ... on PostActionSuccess { post { """ + POST + """ } } } }"""
+BOARD_CREATE = """mutation NewBoard($input: CreatePinterestBoardInput!) { createPinterestBoard(input: $input) { __typename ... on CreatePinterestBoardSuccess { board { name serviceId } } } }"""
+
+class Blocked(Exception):
+    pass
+
+def require(condition, reason):
+    if not condition:
+        raise Blocked(reason)
+
+def normalized(s):
+    return re.sub(r"[^a-z0-9]+", " ", str(s).casefold()).strip()
+
+def instant(value):
+    return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+def fresh(job, day):
+    stamp = job.get("added_at") or job.get("posted_at")
+    try:
+        return 0 <= (day - dt.date.fromisoformat(stamp[:10])).days <= 1
+    except (TypeError, ValueError):
+        return False
+
+def same_job(title, other):
+    a, b = normalized(title), normalized(other)
+    return bool(a and b and (a == b or f" {a} " in f" {b} " or (len(b) > 16 and f" {b} " in f" {a} ")))
+
+def duplicate(title, posts):
+    for p in posts:
+        m = p.get("metadata") or {}
+        if same_job(title, m.get("title") or "") or same_job(title, p.get("text") or ""):
+            return True
+    return False
+
+def day_posts(posts, day):
+    ids = set()
+    for p in posts:
+        if p.get("status") not in {"sent", "sending", "scheduled", "error"}:
+            continue
+        stamps = [p.get("sentAt"), p.get("dueAt")]
+        if not any(stamps):
+            stamps = [p.get("createdAt")]
+        if any(s and instant(s).astimezone(TZ).date() == day for s in stamps):
+            ids.add(p["id"])
+    return ids
+
+class Buffer:
+    def __init__(self, key):
+        require(bool(key), "MISSING_BUFFER_KEY")
+        self.key = key
+    def call(self, doc, **variables):
+        require(doc in {ORG, CHANNELS, BOARDS_Q, POSTS, LOOKUP, CREATE, EDIT, BOARD_CREATE}, "UNKNOWN_OPERATION")
+        ctx = http.client.HTTPSConnection("api.buffer.com", timeout=18)
+        try:
+            ctx.request("POST", "/", json.dumps({"query":doc,"variables":variables}),
+                        {"Authorization":"Bearer "+self.key,"Content-Type":"application/json","Accept":"application/json"})
+            res = ctx.getresponse()
+            require(res.status == 200, "BUFFER_HTTP_"+str(res.status))
+            body = json.loads(res.read(3_000_000))
+        finally:
+            ctx.close()
+        if body.get("errors"):
+            # Never log messages, IDs, response bodies, content or authentication.
+            raise Blocked("BUFFER_GRAPHQL_"+("VALIDATION_FAILED" if any((e.get("extensions") or {}).get("code") == "GRAPHQL_VALIDATION_FAILED" for e in body["errors"]) else "QUERY_FAILED"))
+        require(isinstance(body.get("data"), dict), "BUFFER_MISSING_DATA")
+        return body["data"]
+    def channel(self):
+        hits = {}
+        for org in self.call(ORG)["account"]["organizations"]:
+            for ch in self.call(CHANNELS, org=org["id"])["channels"]:
+                names = [ch.get("name"),ch.get("displayName"),urlsplit(ch.get("externalLink") or "").path.strip("/").split("/")[0]]
+                if ch["service"].lower()=="pinterest" and any(re.sub("[^a-z0-9]","",(n or "").lower()) in {"ynextrole","yournextrole"} for n in names):
+                    hits[ch["id"]] = (org["id"], ch)
+        require(len(hits)==1,"PINTEREST_PROFILE_NOT_UNIQUE")
+        cid, (org, ch) = next(iter(hits.items()))
+        require(not ch["isDisconnected"] and not ch["isLocked"],"PINTEREST_DISCONNECTED")
+        return cid, org
+    def boards(self,cid):
+        rows=self.call(BOARDS_Q,cid=cid)["channel"]["metadata"]["boards"]
+        require(all(r["serviceId"] and r["name"] for r in rows),"BOARD_RESPONSE_INVALID")
+        return {r["serviceId"]:r["name"] for r in rows}
+    def posts(self,cid,org):
+        params={"organizationId":org,"filter":{"channelIds":[cid],"status":["draft","error","needs_approval","scheduled","sending","sent"]}}
+        result, seen, cursor = [], set(), None
+        for _ in range(100):
+            page=self.call(POSTS,input=params,after=cursor)["posts"]
+            for edge in page["edges"]:
+                p=edge["node"]
+                if p["id"] not in seen:
+                    seen.add(p["id"]); result.append(p)
+            if not page["pageInfo"]["hasNextPage"]:
+                return result
+            new=page["pageInfo"]["endCursor"]
+            require(new and new!=cursor,"POST_PAGINATION_STUCK")
+            cursor=new
+        raise Blocked("POST_HISTORY_INCOMPLETE")
+    def post(self,pid):
+        return self.call(LOOKUP,input={"id":pid})["post"]
+
+def public_get(url, limit):
+    req=urllib.request.Request(url,headers={"User-Agent":"YourNextRole-Pinterest/1.0"})
+    with urllib.request.urlopen(req,timeout=20) as r:
+        require(urlsplit(r.geturl()).hostname==urlsplit(url).hostname,"UNEXPECTED_PUBLIC_REDIRECT")
+        data=r.read(limit+1)
+        require(len(data)<=limit,"PUBLIC_FILE_TOO_LARGE")
+        return data
+
+def choose_board(rows, category):
+    name, pat=BOARDS[category]
+    exact=[k for k,v in rows.items() if normalized(v)==normalized(name)]
+    if len(exact)==1:
+        return exact[0]
+    matches=[k for k,v in rows.items() if re.search(pat,normalized(v),re.I)]
+    if len(matches)==1:
+        return matches[0]
+    if len(matches)>1 or len(exact)>1:
+        raise Blocked("BOARD_MATCH_AMBIGUOUS")
+    return None
+
+def board_id(api,cid,cat):
+    rows=api.boards(cid)
+    bid=choose_board(rows,cat)
+    if bid:
+        return bid
+    board_api=Buffer(os.environ.get("BUFFER_BOARD_KEY",""))
+    bc,_=board_api.channel()
+    require(bc==cid,"BOARD_ACCOUNT_MISMATCH")
+    rows=board_api.boards(cid)
+    bid=choose_board(rows,cat)
+    if bid:
+        return bid
+    name=BOARDS[cat][0]
+    # Explicitly approved by the owner; never retry an uncertain create.
+    reply=board_api.call(BOARD_CREATE,input={"channelId":cid,"name":name,
+        "description":"Explore recently listed career opportunities. Check pay, location requirements and application details on YourNextRole."})["createPinterestBoard"]
+    require(reply["__typename"]=="CreatePinterestBoardSuccess","BOARD_CREATE_NOT_CONFIRMED")
+    bid=reply["board"]["serviceId"]
+    require(api.boards(cid).get(bid)==name,"BOARD_NOT_VERIFIED")
+    print("BOARD_CREATED_VERIFIED")
+    return bid
+
+def validate_manifest(path, now, jobs, entries):
+    require(SLOT.fullmatch(path.name),"INVALID_SLOT_FILE")
+    m=json.loads(path.read_text())
+    require(set(m)=={"job_id","job_title","pay","region","verified_at","title","description","alt","image_sha256"},"MANIFEST_FIELDS_INVALID")
+    require(all(isinstance(x,str) and x.strip() for x in m.values()),"EMPTY_MANIFEST_FIELD")
+    jid=m["job_id"]
+    require(UUID.fullmatch(jid) and jid not in LEGACY_IDS,"INVALID_OR_PREVIOUS_JOB")
+    due=dt.datetime.strptime(path.stem,"%Y-%m-%d-%H").replace(tzinfo=TZ)
+    require(due.date()==now.date() and due.hour in SLOTS and dt.timedelta(minutes=4)<=due-now<=dt.timedelta(minutes=50),"SLOT_NOT_CURRENT_OR_TOO_LATE")
+    verified=instant(m["verified_at"])
+    require(verified.tzinfo is not None and dt.timedelta(0)<=now-verified<=dt.timedelta(minutes=60),"VERIFICATION_STALE")
+    require(not any(same_job(m["job_title"],t) for t in LEGACY_TITLES),"LEGACY_TITLE_DUPLICATE")
+    require(all(other.name==path.name or (other_data["job_id"]!=jid and not same_job(m["job_title"],other_data["job_title"])) for other,other_data in entries),"JOB_ALREADY_RESERVED")
+    require(sum(1 for other,_ in entries if other.name.startswith(due.date().isoformat()+"-"))<=3,"DAILY_RESERVATIONS_LIMIT")
+    found=[j for j in jobs if j.get("id")==jid]
+    require(len(found)==1,"JOB_NOT_LIVE_ON_PORTAL")
+    job=found[0]
+    require(fresh(job,due.date()) and job.get("apply_url") and job.get("title")==m["job_title"] and job.get("pay")==m["pay"],"JOB_CHANGED_OR_NOT_FRESH")
+    # Prefer today: the agent performs the actual application check, so inactive/uncertain
+    # candidates may be skipped. All accepted entries have a recorded verification.
+    require(1<=len(m["title"])<=100 and 1<=len(m["description"])<=500 and 1<=len(m["alt"])<=500,"PIN_LENGTH_INVALID")
+    require(not BANNED.search(" ".join([m["title"],m["description"],m["alt"],m["region"]])),"FORBIDDEN_MARKETING_TEXT")
+    require(normalized(m["job_title"]) in normalized(m["title"]+" "+m["description"]),"JOB_TITLE_MISSING")
+    require(m["pay"] in m["description"],"PAY_NOT_EXACT")
+    require(m["region"] in m["description"],"REGION_MISSING")
+    require(re.fullmatch(r"[a-f0-9]{64}",m["image_sha256"]),"IMAGE_HASH_INVALID")
+    cat=subprocess.check_output(["node","-e","const c=require('./assets/category-map.js'); console.log(c.classify(JSON.parse(process.argv[1])));",json.dumps(job)],cwd=ROOT,text=True).strip()
+    require(cat in BOARDS,"CATEGORY_INVALID")
+    target=ORIGIN+"/categories/"+cat+"/#jobs"
+    return m, due, target, cat
+
+def verify_saved(p, target, bid, title):
+    md=p.get("metadata") or {}
+    return md.get("url")==target and md.get("title")==title and (md.get("board") or {}).get("serviceId")==bid
+
+def success(response, operation):
+    require(response["__typename"]=="PostActionSuccess",operation+"_NOT_CONFIRMED")
+    return response["post"]
+
+def audit(api,cid,org):
+    posts=api.posts(cid,org)
+    boards=api.boards(cid)
+    print("AUDIT_OK boards="+str(len(boards))+" history="+str(len(posts))+" mutations=0")
+    previous=[p for p in posts if (p.get("externalLink") or "").rstrip("/").endswith("/pin/238761217742110324")]
+    if previous:
+        target=(previous[0].get("metadata") or {}).get("url") or ""
+        print("PREVIOUS_PIN_DESTINATION="+("OWN_SITE" if urlsplit(target).hostname in {"www.tundekozma.com","tundekozma.com","yournextrole.us","www.yournextrole.us"} else "NOT_VERIFIED"))
+    else:
+        print("PREVIOUS_PIN_NOT_IN_BUFFER_HISTORY")
+    print("TODAY_BUFFER_POSTS="+str(len(day_posts(posts,dt.datetime.now(TZ).date()))))
+
+def run():
+    api=Buffer(os.environ.get("BUFFER_API_KEY",""))
+    cid,org=api.channel()
+    if len(sys.argv)==2 and sys.argv[1]=="--audit":
+        audit(api,cid,org); return
+    require(len(sys.argv)==3 and sys.argv[1]=="--push","INVALID_ARGS")
+    before=sys.argv[2]; sha=os.environ.get("GITHUB_SHA","")
+    require(re.fullmatch(r"[a-f0-9]{40}",before) and re.fullmatch(r"[a-f0-9]{40}",sha),"INVALID_COMMIT")
+    # Only a newly added immutable queue file can create a post. Edits and deletions
+    # are not a retry mechanism. A rerun is read-only.
+    changes=subprocess.check_output(["git","diff","--name-status",before,sha,"--","pinterest/queue/"],cwd=ROOT,text=True).splitlines()
+    if not changes or os.environ.get("GITHUB_RUN_ATTEMPT")!="1":
+        audit(api,cid,org); return
+    require(len(changes)==1 and changes[0].startswith("A\tpinterest/queue/"),"QUEUE_CHANGE_NOT_SINGLE_ADD")
+    name=changes[0].split("\t")[1].removeprefix("pinterest/queue/")
+    require(SLOT.fullmatch(name),"QUEUE_NAME_INVALID")
+    path=QUEUE/name
+    # The queue audit is against main at runtime; another submit cannot replace a slot.
+    entries=[(x,json.loads(x.read_text())) for x in QUEUE.glob("*.json")]
+    jobs=json.loads(public_get(ORIGIN+"/data/jobs.json",3_000_000))["jobs"]
+    now=dt.datetime.now(TZ)
+    m,due,target,cat=validate_manifest(path,now,jobs,entries)
+    public_get(target.split("#")[0],1_000_000)
+    imgpath="assets/pinterest/auto/"+m["job_id"]+".jpg"
+    image=RAW+"/"+sha+"/"+imgpath
+    image_bytes=public_get(image,3_000_000)
+    require(image_bytes[:3]==b"\xff\xd8\xff" and hashlib.sha256(image_bytes).hexdigest()==m["image_sha256"],"IMAGE_NOT_VERIFIED")
+    posts=api.posts(cid,org)
+    require(not duplicate(m["job_title"],posts),"BUFFER_JOB_DUPLICATE")
+    require(len(day_posts(posts,due.date()))<3,"BUFFER_DAILY_CAP")
+    # Refuse a collision with any pre-existing scheduled Pin, including manual ones.
+    require(not any(p.get("dueAt") and p["status"] in {"scheduled","sending","sent"} and abs((instant(p["dueAt"])-due).total_seconds())<60 for p in posts),"BUFFER_SLOT_OCCUPIED")
+    bid=board_id(api,cid,cat)
+    payload={"channelId":cid,"text":m["description"],"schedulingType":"automatic","mode":"addToQueue",
+             "saveToDraft":True,"needsApproval":False,"aiAssisted":True,
+             "assets":[{"image":{"url":image,"metadata":{"altText":m["alt"]}}}],
+             "metadata":{"pinterest":{"boardServiceId":bid,"title":m["title"],"url":target}}}
+    # Draft first: Buffer has historically accepted a URL without retaining it.
+    print("CREATE_ONE_DRAFT",flush=True)
+    p=success(api.call(CREATE,input=payload)["createPost"],"DRAFT")
+    pid=p["id"]
+    p=api.post(pid)
+    require(p["status"]=="draft","DRAFT_STATUS_UNEXPECTED_DO_NOT_RETRY")
+    if not verify_saved(p,target,bid,m["title"]):
+        # Only edit the same draft; never create another.
+        success(api.call(EDIT,input={"id":pid,"saveToDraft":True,"metadata":payload["metadata"]})["editPost"],"DRAFT_METADATA")
+        p=api.post(pid)
+    require(p["status"]=="draft" and verify_saved(p,target,bid,m["title"]),"DRAFT_DESTINATION_NOT_VERIFIED_NO_PUBLICATION")
+    require(due-dt.datetime.now(TZ)>=dt.timedelta(minutes=3),"SLOT_TOO_CLOSE_DRAFT_ONLY")
+    # Re-check all observable posts immediately before scheduling.
+    posts=api.posts(cid,org)
+    require(len(day_posts(posts,due.date()))<3 and not duplicate(m["job_title"],[x for x in posts if x["id"]!=pid]),"FINAL_CAP_OR_DUPLICATE_DRAFT_ONLY")
+    require(not any(p.get("dueAt") and p["status"] in {"scheduled","sending","sent"} and abs((instant(p["dueAt"])-due).total_seconds())<60 for p in posts),"FINAL_SLOT_OCCUPIED")
+    print("SCHEDULE_ONE_VERIFIED_DRAFT",flush=True)
+    try:
+        success(api.call(EDIT,input={"id":pid,"saveToDraft":False,"mode":"customScheduled","dueAt":due.astimezone(dt.timezone.utc).isoformat(),"schedulingType":"automatic","metadata":payload["metadata"]})["editPost"],"SCHEDULE")
+    except Exception:
+        # A timeout may already have scheduled it; read only, do not repeat mutation.
+        print("SCHEDULE_RESPONSE_UNCERTAIN_CHECKING")
+    p=api.post(pid)
+    good=p["status"]=="scheduled" and p.get("dueAt") and abs((instant(p["dueAt"])-due).total_seconds())<60 and verify_saved(p,target,bid,m["title"])
+    if not good and p["status"]=="scheduled":
+        # Prevent a broken destination or wrong schedule from going live.
+        success(api.call(EDIT,input={"id":pid,"saveToDraft":True})["editPost"],"UNSCHEDULE")
+        require(api.post(pid)["status"]=="draft","UNSCHEDULE_NOT_VERIFIED")
+    require(good,"SCHEDULE_NOT_VERIFIED_DO_NOT_RETRY")
+    print("PIN_SCHEDULED_VERIFIED "+due.isoformat()+" "+m["job_id"],flush=True)
+
+if __name__=="__main__":
+    try:
+        run()
+    except Blocked as e:
+        print("::error::"+str(e));sys.exit(1)
+    except Exception:
+        print("::error::UNEXPECTED_FAILURE_DO_NOT_RETRY_MUTATION");sys.exit(1)
