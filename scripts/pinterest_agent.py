@@ -23,12 +23,6 @@ TZ = ZoneInfo("Europe/Athens")
 ORIGIN = "https://www.tundekozma.com"
 RAW = "https://raw.githubusercontent.com/tundekozma777/tundekozma777.github.io"
 QUEUE = ROOT / "pinterest/queue"
-# Owner explicitly authorized one late recovery on Dec 27 at 19:21 Athens.
-# The original run failed before draft creation and subsequent read-only audits found no post.
-RECOVERY_FILE = "pinterest/recovery/2026-12-27-19.json"
-RECOVERY_DUE = dt.datetime(2026,12,27,19,35,tzinfo=TZ)
-RECOVERY_JOB_ID = "b19269e4-c4b6-4bf2-9c66-6176053020e0"
-RECOVERY_IMAGE_COMMIT = "cbf90ab2088db7fc088de008d1a01d980a851e25"
 SLOTS = {15, 19, 22}
 LEGACY_IDS = {"9461932b-7cfe-41c8-b7db-4d0b0d599187"}
 LEGACY_TITLES = ["Medical Coder (CCS / CIC)", "Remote Business Analyst, Excel and Forecasting", "FP&A Analyst"]
@@ -227,14 +221,14 @@ def board_id(api,cid,cat):
     print("BOARD_CREATED_VERIFIED")
     return bid
 
-def validate_manifest(path, now, jobs, entries, due_override=None):
+def validate_manifest(path, now, jobs, entries):
     require(SLOT.fullmatch(path.name),"INVALID_SLOT_FILE")
     m=json.loads(path.read_text())
     require(set(m)=={"job_id","job_title","pay","region","verified_at","title","description","alt","image_sha256"},"MANIFEST_FIELDS_INVALID")
     require(all(isinstance(x,str) and x.strip() for x in m.values()),"EMPTY_MANIFEST_FIELD")
     jid=m["job_id"]
     require(UUID.fullmatch(jid) and jid not in LEGACY_IDS,"INVALID_OR_PREVIOUS_JOB")
-    due=due_override or dt.datetime.strptime(path.stem,"%Y-%m-%d-%H").replace(tzinfo=TZ)
+    due=dt.datetime.strptime(path.stem,"%Y-%m-%d-%H").replace(tzinfo=TZ)
     require(due.date()==now.date() and due.hour in SLOTS and dt.timedelta(minutes=4)<=due-now<=dt.timedelta(minutes=50),"SLOT_NOT_CURRENT_OR_TOO_LATE")
     verified=instant(m["verified_at"])
     require(verified.tzinfo is not None and dt.timedelta(0)<=now-verified<=dt.timedelta(minutes=60),"VERIFICATION_STALE")
@@ -257,20 +251,6 @@ def validate_manifest(path, now, jobs, entries, due_override=None):
     require(cat in BOARDS,"CATEGORY_INVALID")
     target=ORIGIN+"/categories/"+cat+"/#jobs"
     return m, due, target, cat
-
-def recovery_due(path, original, now):
-    require(path.relative_to(ROOT).as_posix()==RECOVERY_FILE,"RECOVERY_PATH_INVALID")
-    require(original.name==path.name and original.is_file(),"RECOVERY_ORIGINAL_MISSING")
-    newer=json.loads(path.read_text())
-    older=json.loads(original.read_text())
-    require(newer.get("job_id")==RECOVERY_JOB_ID and older.get("job_id")==RECOVERY_JOB_ID,"RECOVERY_JOB_INVALID")
-    require({k:v for k,v in newer.items() if k!="verified_at"}=={k:v for k,v in older.items() if k!="verified_at"},"RECOVERY_CONTENT_CHANGED")
-    stamp=instant(newer["verified_at"])
-    require(stamp>instant(older["verified_at"]) and stamp.tzinfo is not None
-            and dt.timedelta(0)<=now-stamp<=dt.timedelta(minutes=30),"RECOVERY_VERIFICATION_STALE")
-    require(now.date()==RECOVERY_DUE.date() and dt.timedelta(minutes=4)<=RECOVERY_DUE-now<=dt.timedelta(minutes=30),"RECOVERY_SLOT_INVALID")
-    return RECOVERY_DUE
-
 
 def verify_saved(p, target, bid, title):
     md=p.get("metadata") or {}
@@ -337,32 +317,24 @@ def run():
     require(re.fullmatch(r"[a-f0-9]{40}",before) and re.fullmatch(r"[a-f0-9]{40}",sha),"INVALID_COMMIT")
     # Only a newly added immutable queue file can create a post. Edits and deletions
     # are not a retry mechanism. A rerun is read-only.
-    changes=subprocess.check_output(["git","diff","--name-status",before,sha,"--","pinterest/queue/","pinterest/recovery/"],cwd=ROOT,text=True).splitlines()
+    changes=subprocess.check_output(["git","diff","--name-status",before,sha,"--","pinterest/queue/"],cwd=ROOT,text=True).splitlines()
     if not changes or os.environ.get("GITHUB_RUN_ATTEMPT")!="1":
         audit(api,cid,org); return
-    require(len(changes)==1 and changes[0].startswith("A\t"),"QUEUE_CHANGE_NOT_SINGLE_ADD")
-    changed=changes[0].split("\t")[1]
-    recovery=changed==RECOVERY_FILE
-    if recovery:
-        path=ROOT/changed
-    else:
-        require(changed.startswith("pinterest/queue/"),"QUEUE_PATH_INVALID")
-        name=changed.removeprefix("pinterest/queue/")
-        require(SLOT.fullmatch(name),"QUEUE_NAME_INVALID")
-        path=QUEUE/name
+    require(len(changes)==1 and changes[0].startswith("A\tpinterest/queue/"),"QUEUE_CHANGE_NOT_SINGLE_ADD")
+    name=changes[0].split("\t")[1].removeprefix("pinterest/queue/")
+    require(SLOT.fullmatch(name),"QUEUE_NAME_INVALID")
+    path=QUEUE/name
     # The queue audit is against main at runtime; another submit cannot replace a slot.
     print("STAGE_QUEUE_AND_FEED",flush=True)
     entries=[(x,json.loads(x.read_text())) for x in QUEUE.glob("*.json")]
     jobs=json.loads(public_get(ORIGIN+"/data/jobs.json",3_000_000))["jobs"]
     now=dt.datetime.now(TZ)
     print("STAGE_MANIFEST",flush=True)
-    due_override=recovery_due(path,QUEUE/path.name,now) if recovery else None
-    m,due,target,cat=validate_manifest(path,now,jobs,entries,due_override=due_override)
-    if recovery: print("OWNER_AUTHORIZED_ONE_TIME_RECOVERY",flush=True)
+    m,due,target,cat=validate_manifest(path,now,jobs,entries)
     print("STAGE_CATEGORY_AND_IMAGE",flush=True)
     public_get(target.split("#")[0],1_000_000)
     imgpath="assets/pinterest/auto/"+m["job_id"]+".jpg"
-    image=RAW+"/"+(RECOVERY_IMAGE_COMMIT if recovery else sha)+"/"+imgpath
+    image=RAW+"/"+sha+"/"+imgpath
     image_bytes=public_get(image,3_000_000)
     require(image_bytes[:3]==b"\xff\xd8\xff" and hashlib.sha256(image_bytes).hexdigest()==m["image_sha256"],"IMAGE_NOT_VERIFIED")
     print("STAGE_HISTORY_AND_CAP",flush=True)
