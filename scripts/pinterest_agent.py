@@ -228,7 +228,9 @@ def success(response, operation):
     return response["post"]
 
 def audit(api,cid,org):
+    print("STAGE_AUDIT_HISTORY",flush=True)
     posts=api.posts(cid,org)
+    print("STAGE_AUDIT_BOARDS",flush=True)
     boards=api.boards(cid)
     print("AUDIT_OK boards="+str(len(boards))+" history="+str(len(posts))+" mutations=0")
     previous=[p for p in posts if (p.get("externalLink") or "").rstrip("/").endswith("/pin/238761217742110324")]
@@ -263,6 +265,7 @@ def audit(api,cid,org):
 
 
 def run():
+    print("STAGE_CHANNEL",flush=True)
     api=Buffer(os.environ.get("BUFFER_API_KEY",""))
     cid,org=api.channel()
     if len(sys.argv)==2 and sys.argv[1]=="--audit":
@@ -280,20 +283,25 @@ def run():
     require(SLOT.fullmatch(name),"QUEUE_NAME_INVALID")
     path=QUEUE/name
     # The queue audit is against main at runtime; another submit cannot replace a slot.
+    print("STAGE_QUEUE_AND_FEED",flush=True)
     entries=[(x,json.loads(x.read_text())) for x in QUEUE.glob("*.json")]
     jobs=json.loads(public_get(ORIGIN+"/data/jobs.json",3_000_000))["jobs"]
     now=dt.datetime.now(TZ)
+    print("STAGE_MANIFEST",flush=True)
     m,due,target,cat=validate_manifest(path,now,jobs,entries)
+    print("STAGE_CATEGORY_AND_IMAGE",flush=True)
     public_get(target.split("#")[0],1_000_000)
     imgpath="assets/pinterest/auto/"+m["job_id"]+".jpg"
     image=RAW+"/"+sha+"/"+imgpath
     image_bytes=public_get(image,3_000_000)
     require(image_bytes[:3]==b"\xff\xd8\xff" and hashlib.sha256(image_bytes).hexdigest()==m["image_sha256"],"IMAGE_NOT_VERIFIED")
+    print("STAGE_HISTORY_AND_CAP",flush=True)
     posts=api.posts(cid,org)
     require(not duplicate(m["job_title"],posts),"BUFFER_JOB_DUPLICATE")
     require(len(day_posts(posts,due.date()))<3,"BUFFER_DAILY_CAP")
     # Refuse a collision with any pre-existing scheduled Pin, including manual ones.
     require(not any(p.get("dueAt") and p["status"] in {"scheduled","sending","sent"} and abs((instant(p["dueAt"])-due).total_seconds())<60 for p in posts),"BUFFER_SLOT_OCCUPIED")
+    print("STAGE_BOARD",flush=True)
     bid=board_id(api,cid,cat)
     payload={"channelId":cid,"text":m["description"],"schedulingType":"automatic","mode":"addToQueue",
              "saveToDraft":True,"needsApproval":False,"aiAssisted":True,
@@ -335,5 +343,9 @@ if __name__=="__main__":
         run()
     except Blocked as e:
         print("::error::"+str(e));sys.exit(1)
-    except Exception:
+    except Exception as e:
+        # Only the standard exception class, never messages, bodies or tracebacks.
+        kind=type(e).__name__
+        if kind in {"HTTPError","URLError","KeyError","TypeError","ValueError","JSONDecodeError","TimeoutError","ConnectionResetError","CalledProcessError","RemoteDisconnected","OSError","AttributeError"}:
+            print("DIAGNOSTIC_EXCEPTION_TYPE "+kind,flush=True)
         print("::error::UNEXPECTED_FAILURE_DO_NOT_RETRY_MUTATION");sys.exit(1)
