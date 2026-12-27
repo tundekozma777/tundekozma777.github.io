@@ -12,6 +12,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
@@ -97,14 +99,34 @@ class Buffer:
     def __init__(self, key):
         require(bool(key), "MISSING_BUFFER_KEY")
         self.key = key
+        self.free_remaining = None
     def call(self, doc, **variables):
         require(doc in {ORG, CHANNELS, BOARDS_Q, POSTS, LOOKUP, CREATE, EDIT, BOARD_CREATE, DELETE}, "UNKNOWN_OPERATION")
+        require(self.free_remaining is None or self.free_remaining>0,"BUFFER_FREE_QUOTA_EXHAUSTED")
         ctx = http.client.HTTPSConnection("api.buffer.com", timeout=18)
         try:
             ctx.request("POST", "/", json.dumps({"query":doc,"variables":variables}),
                         {"Authorization":"Bearer "+self.key,"Content-Type":"application/json","Accept":"application/json"})
             res = ctx.getresponse()
             require(res.status == 200, "BUFFER_HTTP_"+str(res.status))
+            # Parse only numeric counters; never emit headers, keys or credit links.
+            limits = {}
+            for name in ("15m","24h","30d"):
+                status = re.search(r'"'+name+r'"\s*;([^,]+)',res.getheader("RateLimit",""))
+                policy = re.search(r'"'+name+r'"\s*;([^,]+)',res.getheader("RateLimit-Policy",""))
+                if status and policy:
+                    r = re.search(r'\br=(\d+)',status.group(1))
+                    t = re.search(r'\bt=(\d+)',status.group(1))
+                    q = re.search(r'\bq=(\d+)',policy.group(1))
+                    if r and t and q:
+                        limits[name]=(int(q.group(1)),int(r.group(1)),int(t.group(1)))
+            credits_header=res.getheader("Buffer-RateLimit-Credits","0")
+            credits=int(credits_header) if re.fullmatch(r"-?\d+",credits_header) else 0
+            if len(limits)==3:
+                self.free_remaining=min(v[1]-(max(0,credits) if k!="15m" else 0) for k,v in limits.items())
+                if doc==ORG:
+                    q,r,t=limits["30d"]
+                    print(f"BUFFER_30D q={q} r={r} t={t}",flush=True)
             body = json.loads(res.read(3_000_000))
         finally:
             ctx.close()
@@ -148,11 +170,22 @@ class Buffer:
 
 def public_get(url, limit):
     req=urllib.request.Request(url,headers={"User-Agent":"YourNextRole-Pinterest/1.0"})
-    with urllib.request.urlopen(req,timeout=20) as r:
-        require(urlsplit(r.geturl()).hostname==urlsplit(url).hostname,"UNEXPECTED_PUBLIC_REDIRECT")
-        data=r.read(limit+1)
-        require(len(data)<=limit,"PUBLIC_FILE_TOO_LARGE")
-        return data
+    # Only idempotent public-file reads may retry; no Buffer mutation is retried.
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req,timeout=20) as r:
+                require(urlsplit(r.geturl()).hostname==urlsplit(url).hostname,"UNEXPECTED_PUBLIC_REDIRECT")
+                data=r.read(limit+1)
+                require(len(data)<=limit,"PUBLIC_FILE_TOO_LARGE")
+                return data
+        except urllib.error.HTTPError as e:
+            transient=e.code in {500,502,503,504} or (e.code==404 and urlsplit(url).hostname=="raw.githubusercontent.com")
+            if not transient or attempt==2:
+                raise Blocked("PUBLIC_HTTP_"+str(e.code))
+        except (urllib.error.URLError,TimeoutError):
+            if attempt==2:
+                raise Blocked("PUBLIC_READ_UNAVAILABLE")
+        time.sleep(2**attempt)
 
 def choose_board(rows, category):
     name, pat=BOARDS[category]
@@ -239,6 +272,10 @@ def audit(api,cid,org):
         print("PREVIOUS_PIN_DESTINATION="+("OWN_SITE_EXPECTED_CATEGORY" if urlsplit(target).hostname=="www.tundekozma.com" and urlsplit(target).path=="/categories/healthcare-jobs/" else "OWN_SITE" if urlsplit(target).hostname in {"www.tundekozma.com","tundekozma.com","yournextrole.us","www.yournextrole.us"} else "NOT_VERIFIED"))
     else:
         print("PREVIOUS_PIN_NOT_IN_BUFFER_HISTORY")
+    audit_history(posts)
+
+
+def audit_history(posts):
     today=dt.datetime.now(TZ).date()
     print("TODAY_BUFFER_POSTS="+str(len(day_posts(posts,today))))
     # Read-only verification after each scheduled slot, including publication URL
@@ -297,12 +334,16 @@ def run():
     require(image_bytes[:3]==b"\xff\xd8\xff" and hashlib.sha256(image_bytes).hexdigest()==m["image_sha256"],"IMAGE_NOT_VERIFIED")
     print("STAGE_HISTORY_AND_CAP",flush=True)
     posts=api.posts(cid,org)
+    audit_history(posts)  # Reuse pre-mutation history for prior-slot verification.
     require(not duplicate(m["job_title"],posts),"BUFFER_JOB_DUPLICATE")
     require(len(day_posts(posts,due.date()))<3,"BUFFER_DAILY_CAP")
     # Refuse a collision with any pre-existing scheduled Pin, including manual ones.
     require(not any(p.get("dueAt") and p["status"] in {"scheduled","sending","sent"} and abs((instant(p["dueAt"])-due).total_seconds())<60 for p in posts),"BUFFER_SLOT_OCCUPIED")
     print("STAGE_BOARD",flush=True)
+    budget=12+(len(posts)+49)//50
+    require(api.free_remaining is None or api.free_remaining>=budget,"BUFFER_FREE_QUOTA_TOO_LOW_FOR_SAFE_PUBLICATION")
     bid=board_id(api,cid,cat)
+    require(api.free_remaining is None or api.free_remaining>=budget-2,"BUFFER_FREE_QUOTA_TOO_LOW_FOR_SAFE_PUBLICATION")
     payload={"channelId":cid,"text":m["description"],"schedulingType":"automatic","mode":"addToQueue",
              "saveToDraft":True,"needsApproval":False,"aiAssisted":True,
              "assets":[{"image":{"url":image,"metadata":{"altText":m["alt"]}}}],
