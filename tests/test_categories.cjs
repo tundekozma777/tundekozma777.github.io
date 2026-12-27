@@ -17,6 +17,12 @@ for(const j of data.jobs)assert(bySlug[classify(j)]);
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 assert.equal((sitemap.match(/<loc>/g)||[]).length,categories.length+1);
 const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const siteSchema=JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+assert.equal(siteSchema['@type'],'WebSite');
+assert.equal(siteSchema.name,'YourNextRole');
+assert.equal(siteSchema.url,'https://www.tundekozma.com/');
+assert(home.includes('aria-label="YourNextRole home"'));
+assert(home.includes('id="job-alert-button"'));
 for(const cat of categories){
   const href='/categories/'+cat.slug+'/';
   const html=fs.readFileSync(path.join(root,href.slice(1),'index.html'),'utf8');
@@ -25,7 +31,13 @@ for(const cat of categories){
   assert(html.includes('rel="canonical" href="https://www.tundekozma.com'+href+'"'));
   assert(html.includes('data-category="'+cat.slug+'"'));
   assert(html.includes('assets/privacy.js'));
-  assert(!html.includes('application/ld+json'));
+  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  assert.equal(schema['@type'],'CollectionPage');
+  assert.equal(schema.url,'https://www.tundekozma.com'+href);
+  assert.equal(schema.isPartOf.name,'YourNextRole');
+  assert(html.includes('property="og:url" content="'+schema.url+'"'));
+  assert(!html.includes('"@type":"JobPosting"'));
+  assert(html.includes('YourNextRole'));
   assert.equal((html.match(/<article class="job">/g)||[]).length,Math.min(18,data.jobs.filter(j=>matches(j,cat.slug)).length));
 }
 const overrides=JSON.parse(fs.readFileSync(path.join(root,'data/referral-overrides.json'),'utf8'));
@@ -63,4 +75,8 @@ for (const html of rendered) {
 for(const j of data.jobs.filter(j=>directApplyUrl(j))) {
   assert(rendered.some(html=>html.includes(directApplyUrl(j).replace(/&/g,'&amp;'))));
 }
-console.log('Category, compensation, HTML, sitemap and referral checks passed.');
+for(const job of data.jobs.filter(j=>j.location&&j.application_checked_at)) {
+  assert(rendered.some(html=>html.includes(job.location+' · Application page checked '+job.application_checked_at)));
+}
+assert.equal(new Set(rendered.map(h=>h.match(/<title>([^<]+)<\/title>/)[1])).size,rendered.length);
+console.log('Category, compensation, search metadata, HTML, sitemap and referral checks passed.');

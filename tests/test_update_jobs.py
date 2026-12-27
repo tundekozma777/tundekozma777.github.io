@@ -3,10 +3,11 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 import json
 import unittest
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from update_jobs import apply_referral_overrides, clean_title, day, parse_data
+from update_jobs import apply_referral_overrides, clean_title, day, parse_data, add_verified_locations
 
 class TestUpdate(unittest.TestCase):
     def test_title_cleaning(self):
@@ -56,6 +57,24 @@ class TestUpdate(unittest.TestCase):
             row["posted"] = expired_day
         refreshed = parse_data({"counted":expired_day,"roles":rows}, expired_at, overrides)
         self.assertFalse(any(j["id"] == manual["id"] for j in refreshed["jobs"]))
+
+    def test_verified_location_requires_recent_exact_job_match(self):
+        now=datetime(2026,12,27,17,0,tzinfo=timezone.utc)
+        record={"job_id":"test","job_title":"ML Engineer","pay":"$60/hr",
+                "region":"Global, fully remote","verified_at":"2026-12-27T16:30:00Z"}
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)/"2026-12-27-19.json"
+            path.write_text(json.dumps(record))
+            job={"id":"test","title":"ML Engineer","pay":"$60/hr","apply_url":"https://example.com"}
+            data={"jobs":[job]}
+            result=add_verified_locations(data,now,Path(tmp))
+            self.assertEqual(result["jobs"][0]["location"],"Global, fully remote")
+            self.assertEqual(result["jobs"][0]["application_checked_at"],"2026-12-27")
+            job["pay"]="$80/hr"
+            self.assertNotIn("location",add_verified_locations(data,now,Path(tmp))["jobs"][0])
+            job["pay"]="$60/hr"
+            self.assertNotIn("location",add_verified_locations(data,now+timedelta(days=8),Path(tmp))["jobs"][0])
+            self.assertNotIn("location",add_verified_locations(data,now-timedelta(days=1),Path(tmp))["jobs"][0])
 
     def test_invalid_manual_url_is_ignored(self):
         roles = [{"id":"test","apply_url":"https://untrusted.example"}]

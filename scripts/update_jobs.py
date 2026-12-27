@@ -159,6 +159,38 @@ def parse_data(data, now, overrides=None):
     return {"checked_at": today.isoformat(), "source": {"name": "TrainerGigs", "url": SOURCE, "license": "CC BY 4.0", "counted_at": counted.isoformat(), "modified": True}, "jobs": roles}
 
 
+def add_verified_locations(data, now, queue_dir=None):
+    """Reuse recent, exact-match application checks already performed by the owner's agent.
+    The date describes the check, not a guarantee of continued availability.
+    """
+    folder = queue_dir or ROOT / "pinterest" / "queue"
+    latest = {}
+    for path in sorted(folder.glob("*.json")):
+        try:
+            row = json.loads(path.read_text(encoding="utf-8"))
+            stamp = datetime.fromisoformat(row["verified_at"].replace("Z", "+00:00"))
+            region = row["region"].strip()
+            if (stamp.tzinfo is None or not timedelta(0) <= now - stamp <= timedelta(days=7)
+                    or not 1 <= len(region) <= 100 or not re.fullmatch(r"[A-Za-z0-9 ,().&/–-]+", region)):
+                continue
+            jid = row["job_id"]
+            if jid not in latest or stamp > latest[jid][0]:
+                latest[jid] = (stamp, row, region)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            continue
+    for job in data["jobs"]:
+        # Clear earlier observed data rather than letting it become an undated claim.
+        job.pop("location", None)
+        job.pop("application_checked_at", None)
+        found = latest.get(job["id"])
+        if found and job.get("apply_url"):
+            stamp, row, region = found
+            if row.get("job_title") == job["title"] and row.get("pay") == job["pay"]:
+                job["location"] = region
+                job["application_checked_at"] = stamp.astimezone(timezone.utc).date().isoformat()
+    return data
+
+
 def collect(now=None):
     now = now or datetime.now(timezone.utc)
     request = Request(OPEN_DATA, headers={"User-Agent": "TundeKozmaJobsDirectory/1.1 (+https://www.tundekozma.com)", "Accept": "application/json"})
@@ -167,7 +199,7 @@ def collect(now=None):
     if len(body) > MAX_BYTES:
         raise ValueError("Oversized open-data response")
     overrides = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
-    return parse_data(json.loads(body), now, overrides)
+    return add_verified_locations(parse_data(json.loads(body), now, overrides), now)
 
 
 def main():

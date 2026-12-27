@@ -33,6 +33,7 @@
     const info = document.createElement('div');
     info.append(text('div', job.pay || 'Check pay on platform', job.pay ? 'job-pay' : 'job-pay none'));
     if (job.posted_at) info.append(text('div', 'Listed ' + displayDate(job.posted_at), 'job-date'));
+    if (job.location && job.application_checked_at) info.append(text('div', job.location + ' · Application page checked ' + displayDate(job.application_checked_at), 'job-date'));
     footer.append(info);
     const direct = catalog?.directApplyUrl?.(job);
     const a = document.createElement('a'); a.href=direct||REFERRAL_URL; a.target='_blank'; a.rel='noopener noreferrer sponsored';
@@ -45,7 +46,7 @@
   }
   function render() {
     const term = search.value.toLowerCase().trim(), chosen = field.value;
-    selected = all.filter(job => (!chosen || group(job) === chosen) && (!term || [job.title,job.field,label(job),job.pay].join(' ').toLowerCase().includes(term)));
+    selected = all.filter(job => (!chosen || group(job) === chosen) && (!term || [job.title,job.field,label(job),job.pay,job.location].join(' ').toLowerCase().includes(term)));
     list.replaceChildren();
     const subset=selected.slice(0,shown);
     if (!subset.length) {
