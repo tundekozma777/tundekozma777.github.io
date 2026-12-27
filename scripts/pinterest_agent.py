@@ -45,7 +45,7 @@ POST = """id status externalLink text dueAt sentAt createdAt metadata { ... on P
 ORG = "query Organizations { account { organizations { id } } }"
 CHANNELS = """query Connected($org: OrganizationId!) { channels(input: {organizationId: $org}) { id service name displayName externalLink isDisconnected isLocked } }"""
 BOARDS_Q = """query ReadBoards($cid: ChannelId!) { channel(input: {id: $cid}) { metadata { ... on PinterestMetadata { boards { serviceId name } } } } }"""
-POSTS = """query AllPins($input: PostsInput!, $after: String) { posts(input: $input, first: 50, after: $after) { edges { node { """ + POST + """ } } pageInfo { endCursor hasNextPage } } }"""
+POSTS = """query AllPins($input: PostsInput!, $after: String) { posts(input: $input, first: 100, after: $after) { edges { node { """ + POST + """ } } pageInfo { endCursor hasNextPage } } }"""
 LOOKUP = "query ReadPin($input: PostInput!) { post(input: $input) { " + POST + " } }"
 CREATE = """mutation NewPin($input: CreatePostInput!) { createPost(input: $input) { __typename ... on PostActionSuccess { post { """ + POST + """ } } } }"""
 EDIT = """mutation EditPin($input: EditPostInput!) { editPost(input: $input) { __typename ... on PostActionSuccess { post { """ + POST + """ } } } }"""
@@ -302,6 +302,11 @@ def audit_history(posts):
 
 
 def run():
+    if sys.argv[1:]==["--audit"] and os.environ.get("GITHUB_EVENT_NAME")=="schedule":
+        today=dt.datetime.now(TZ).date().isoformat()
+        if not any(x.name.startswith(today+"-") and SLOT.fullmatch(x.name) for x in QUEUE.glob("*.json")):
+            print("AUDIT_SKIPPED_NO_TODAY_RESERVATION")
+            return
     print("STAGE_CHANNEL",flush=True)
     api=Buffer(os.environ.get("BUFFER_API_KEY",""))
     cid,org=api.channel()
@@ -340,7 +345,7 @@ def run():
     # Refuse a collision with any pre-existing scheduled Pin, including manual ones.
     require(not any(p.get("dueAt") and p["status"] in {"scheduled","sending","sent"} and abs((instant(p["dueAt"])-due).total_seconds())<60 for p in posts),"BUFFER_SLOT_OCCUPIED")
     print("STAGE_BOARD",flush=True)
-    budget=12+(len(posts)+49)//50
+    budget=12+(len(posts)+99)//100
     require(api.free_remaining is None or api.free_remaining>=budget,"BUFFER_FREE_QUOTA_TOO_LOW_FOR_SAFE_PUBLICATION")
     bid=board_id(api,cid,cat)
     require(api.free_remaining is None or api.free_remaining>=budget-2,"BUFFER_FREE_QUOTA_TOO_LOW_FOR_SAFE_PUBLICATION")

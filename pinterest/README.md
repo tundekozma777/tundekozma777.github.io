@@ -38,7 +38,7 @@ It creates a Buffer draft, reads its destination back, then schedules the
 same verified draft for the selected local slot. It does not publish on
 reruns or if any validation fails. A possible failed attempt is not retried:
 inspect the original Buffer result first. For verification, the workflow
-audits at 15:10/19:10/22:10 Athens without changes; check PIN_AUDIT in each run.
+audits prior reservations during each new publishing run without more API reads, and performs a final read-only audit at 22:17 Athens if there was a reservation that day. Check PIN_AUDIT in the runs. This reduces calls to honor the verified 1,000-request monthly free quota; it does not change the publication schedule.
 The website's yournextrole.us domain forwards to www.tundekozma.com; category
 deep links use the real canonical domain so visitors land in the relevant
 category rather than the homepage. No modifications to job feed or site layout.
