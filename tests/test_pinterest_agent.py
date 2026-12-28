@@ -6,9 +6,11 @@ spec=importlib.util.spec_from_file_location('agent',pathlib.Path(__file__).resol
 a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
 class Rules(unittest.TestCase):
     def test_dates(self):
-        self.assertTrue(a.fresh({'added_at':'2026-12-26'},dt.date(2026,12,27)))
-        self.assertFalse(a.fresh({'added_at':'2026-12-25'},dt.date(2026,12,27)))
-        self.assertFalse(a.fresh({'added_at':'2026-12-28'},dt.date(2026,12,27)))
+        self.assertTrue(a.listed_by({'added_at':'2026-12-26'},dt.date(2026,12,27)))
+        self.assertTrue(a.listed_by({'added_at':'2026-12-25'},dt.date(2026,12,27)))
+        self.assertFalse(a.listed_by({'added_at':'invalid'},dt.date(2026,12,27)))
+        self.assertFalse(a.listed_by({},dt.date(2026,12,27)))
+        self.assertFalse(a.listed_by({'added_at':'2026-12-28'},dt.date(2026,12,27)))
     def test_dedup(self):
         self.assertTrue(a.duplicate('ML Engineer',[{'metadata':{'title':'Hiring: ML Engineer | $60/hour'}}]))
         self.assertFalse(a.duplicate('ML Engineer',[{'metadata':{'title':'Data Scientist'}}]))
@@ -41,4 +43,10 @@ class Rules(unittest.TestCase):
     def test_scheduled_audit_not_due_or_invalid(self):
         now=dt.datetime(2026,12,28,21,30,tzinfo=a.TZ)
         self.assertFalse(a.recent_due_reservation([pathlib.Path('2026-12-28-22.json'),pathlib.Path('2026-99-99-15.json'),pathlib.Path('2026-12-28-20.json')],now))
+    def test_owner_approved_one_time_slot(self):
+        jid='36e76ca9-8c78-4508-ad3a-817e9a12dfea'
+        self.assertEqual(a.slot_due(pathlib.Path('2026-12-28-15.json'),jid).minute,20)
+        self.assertEqual(a.slot_due(pathlib.Path('2026-12-28-15.json'),'other').minute,0)
+        self.assertEqual(a.slot_due(pathlib.Path('2026-12-29-15.json'),jid).minute,0)
+        self.assertEqual(a.slot_due(pathlib.Path('2026-12-28-19.json'),jid).minute,0)
 if __name__=='__main__':unittest.main()

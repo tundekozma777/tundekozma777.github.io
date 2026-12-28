@@ -1,14 +1,14 @@
 # YourNextRole Pinterest agent
 
-The owner authorized exclusively Pinterest. The Dot prepares one candidate from
-the current or prior Athens calendar day before each 15:00, 19:00 and 22:00
+The owner authorized exclusively Pinterest. The Dot prepares one verified unposted candidate before each 15:00, 19:00 and 22:00
 slot, validates the application page (including actual pay, task-based caveats,
 location, and open application form), and generates a new 2:3 purple anime pin
 with clearly readable factual text. Never claim unspecified location or hourly
 pay; no paid services or API credits. Do not copy descriptions or scrape.
 Use the official direct application page interactively, without applying.
-If access or availability cannot be verified, skip the role. No post is better
-than an incorrect or duplicate post.
+Prefer yesterday's listings, then today's, then the newest older still-active
+unposted listings. If access, pay or availability cannot be verified, try a
+different candidate. No post is better than an incorrect or duplicate post.
 
 The Dot submits a new immutable `pinterest/queue/YYYY-MM-DD-HH.json` and
 `assets/pinterest/auto/<job_id>.jpg` in one atomic GitHub main commit. The filename
@@ -16,6 +16,9 @@ is a single-use reservation, with HH = 15, 19, or 22, Europe/Athens. Commit
 between 50 and 4 minutes before the slot, with application verification no
 older than 60 minutes. Never edit/delete old reservations or rerun a mutation.
 Use the current GitHub main tree and expected parent to protect unrelated work.
+The owner approved a one-time catch-up for December 28, 2026 at 15:20 Athens,
+reserved under the ordinary 15:00 filename for one exact job; all other slots
+retain their usual times.
 
 JSON exactly:
 ```json
@@ -32,7 +35,7 @@ JSON exactly:
 }
 ```
 
-The runner validates freshness, the live public portal feed, exact pay/title,
+The runner validates fresh application verification, the live public portal feed, exact pay/title,
 public commit-pinned JPG digest, duplicate history, slot, cap and board.
 It creates a Buffer draft, reads its destination back, then schedules the
 same verified draft for the selected local slot. It does not publish on

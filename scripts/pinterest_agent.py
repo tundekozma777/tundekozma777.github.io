@@ -65,12 +65,21 @@ def normalized(s):
 def instant(value):
     return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
 
-def fresh(job, day):
+def listed_by(job, day):
+    """The owner prefers yesterday, then today, then older active listings.
+    An older listing is eligible only with the same fresh verification as any other."""
     stamp = job.get("added_at") or job.get("posted_at")
     try:
-        return 0 <= (day - dt.date.fromisoformat(stamp[:10])).days <= 1
+        return dt.date.fromisoformat(stamp[:10]) <= day
     except (TypeError, ValueError):
         return False
+
+def slot_due(path, job_id):
+    due=dt.datetime.strptime(path.stem,"%Y-%m-%d-%H").replace(tzinfo=TZ)
+    # Owner explicitly approved this one missed slot, on December 28 only.
+    if path.name=="2026-12-28-15.json" and job_id=="36e76ca9-8c78-4508-ad3a-817e9a12dfea":
+        return due.replace(minute=20)
+    return due
 
 def same_job(title, other):
     a, b = normalized(title), normalized(other)
@@ -228,7 +237,7 @@ def validate_manifest(path, now, jobs, entries):
     require(all(isinstance(x,str) and x.strip() for x in m.values()),"EMPTY_MANIFEST_FIELD")
     jid=m["job_id"]
     require(UUID.fullmatch(jid) and jid not in LEGACY_IDS,"INVALID_OR_PREVIOUS_JOB")
-    due=dt.datetime.strptime(path.stem,"%Y-%m-%d-%H").replace(tzinfo=TZ)
+    due=slot_due(path,jid)
     require(due.date()==now.date() and due.hour in SLOTS and dt.timedelta(minutes=4)<=due-now<=dt.timedelta(minutes=50),"SLOT_NOT_CURRENT_OR_TOO_LATE")
     verified=instant(m["verified_at"])
     require(verified.tzinfo is not None and dt.timedelta(0)<=now-verified<=dt.timedelta(minutes=60),"VERIFICATION_STALE")
@@ -238,8 +247,8 @@ def validate_manifest(path, now, jobs, entries):
     found=[j for j in jobs if j.get("id")==jid]
     require(len(found)==1,"JOB_NOT_LIVE_ON_PORTAL")
     job=found[0]
-    require(fresh(job,due.date()) and job.get("apply_url") and job.get("title")==m["job_title"] and job.get("pay")==m["pay"],"JOB_CHANGED_OR_NOT_FRESH")
-    # Prefer today: the agent performs the actual application check, so inactive/uncertain
+    require(listed_by(job,due.date()) and job.get("apply_url") and job.get("title")==m["job_title"] and job.get("pay")==m["pay"],"JOB_CHANGED_OR_DATE_INVALID")
+    # Prefer yesterday, then today, then the newest older available job. Inactive/uncertain
     # candidates may be skipped. All accepted entries have a recorded verification.
     require(1<=len(m["title"])<=100 and 1<=len(m["description"])<=500 and 1<=len(m["alt"])<=500,"PIN_LENGTH_INVALID")
     require(not BANNED.search(" ".join([m["title"],m["description"],m["alt"],m["region"]])),"FORBIDDEN_MARKETING_TEXT")
