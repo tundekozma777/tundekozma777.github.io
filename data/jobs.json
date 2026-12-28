@@ -9,6 +9,13 @@
   },
   "jobs": [
     {
+      "id": "ffd98004-ff80-4c36-9cf5-0b225fb46f2b",
+      "title": "General Counsel",
+      "field": "Law",
+      "pay": "$90–$110/hr",
+      "posted_at": "2026-12-28"
+    },
+    {
       "id": "daac54d5-b42f-4cc5-ae82-5a0da117e3e4",
       "title": "5-Axis & Mill-Turn CAM Expert",
       "field": "Applied Engineering",
@@ -24,8 +31,8 @@
       "field": "Law",
       "pay": "$70–$95/hr",
       "posted_at": "2026-12-28",
-      "added_at": "2026-12-28",
       "manual": true,
+      "added_at": "2026-12-28",
       "apply_url": "https://jobs.micro1.ai/post/a8a0b814-85d6-413e-9da9-1efc8a4f9576?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
@@ -34,9 +41,16 @@
       "field": "Law",
       "pay": "$75–$110/hr",
       "posted_at": "2026-12-28",
-      "added_at": "2026-12-28",
       "manual": true,
+      "added_at": "2026-12-28",
       "apply_url": "https://jobs.micro1.ai/post/396c070a-ef59-40a1-a540-267475b605f3?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "02dcb4aa-20c7-42c1-9f15-275f34d97520",
+      "title": "Engineering PhD",
+      "field": "Applied Engineering",
+      "pay": "$80–$95/hr",
+      "posted_at": "2026-12-28"
     },
     {
       "id": "cf351411-3ea6-400b-ae57-369d9b2884c5",
@@ -112,7 +126,9 @@
       "posted_at": "2026-12-26",
       "manual": true,
       "added_at": "2026-12-26",
-      "apply_url": "https://jobs.micro1.ai/post/36e76ca9-8c78-4508-ad3a-817e9a12dfea?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+      "apply_url": "https://jobs.micro1.ai/post/36e76ca9-8c78-4508-ad3a-817e9a12dfea?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+      "location": "Global, fully remote",
+      "application_checked_at": "2026-12-28"
     },
     {
       "id": "363c7c09-6789-45a5-b902-fa20fdad54ad",
@@ -629,14 +645,6 @@
       "apply_url": "https://jobs.micro1.ai/post/82a6e637-08cb-400e-ae95-f1b9f17c5d4b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
-      "id": "68933ca6-9136-46b7-b415-6c228a45a7a8",
-      "title": "US Taxpayer - Paid Data Opportunity",
-      "field": "Finance",
-      "pay": "",
-      "posted_at": "2026-12-15",
-      "apply_url": "https://jobs.micro1.ai/post/68933ca6-9136-46b7-b415-6c228a45a7a8?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
       "id": "508bf01c-cac7-4900-bb99-1d7d7fdd1d4f",
       "title": "Musician (South Africa)",
       "field": "Language & Audio",
@@ -802,13 +810,6 @@
       "apply_url": "https://jobs.micro1.ai/post/0694bce2-f061-46f5-926c-71cd98618224?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
-      "id": "d3772eed-33ab-404e-b149-772de1d21bf3",
-      "title": "US Taxpayer - Paid Data Sourcing Opportunity",
-      "field": "Finance",
-      "pay": "",
-      "posted_at": "2026-12-13"
-    },
-    {
       "id": "9c08e66a-800a-45e1-9a82-20744fc33a6a",
       "title": "Legal Expert (Patent Litigation)",
       "field": "Other",
@@ -879,13 +880,6 @@
       "posted_at": "2026-12-11"
     },
     {
-      "id": "cd6bb76e-d0e4-46ac-a015-ad49a06211c9",
-      "title": "Legal Expert (Bankruptcy Law)",
-      "field": "Law",
-      "pay": "$80–$180/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
       "id": "b197f7bc-5840-405b-955e-84a96d681e4c",
       "title": "Aerospace Design Lead - Machined Parts and GD&T",
       "field": "Applied Engineering",
@@ -921,13 +915,6 @@
       "posted_at": "2026-12-11"
     },
     {
-      "id": "6961efd0-741d-404f-ba51-f89adadcfdc4",
-      "title": "Legal Expert (Capital Markets Law)",
-      "field": "Law",
-      "pay": "$80–$180/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
       "id": "6636ac1f-eae3-472d-827a-aaf8ac136413",
       "title": "Senior Mechanical Design Engineer - Consumer Electronics",
       "field": "Applied Engineering",
@@ -937,13 +924,6 @@
     {
       "id": "62979b65-0cd5-4478-89c3-46079e0d81fe",
       "title": "Legal Expert (Public International Law)",
-      "field": "Law",
-      "pay": "$80–$180/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
-      "id": "61a60978-c3f9-4330-a4b3-85b0f1ec8432",
-      "title": "Legal Expert (Derivatives)",
       "field": "Law",
       "pay": "$80–$180/hr",
       "posted_at": "2026-12-11"
@@ -960,20 +940,6 @@
       "title": "Go-to-Market Specialist (GTM)",
       "field": "Business & Operations",
       "pay": "$100–$300/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
-      "id": "44744a55-c5df-4bfe-b7ab-1ac951282b56",
-      "title": "Legal Expert (Securities Law)",
-      "field": "Law",
-      "pay": "$80–$180/hr",
-      "posted_at": "2026-12-11"
-    },
-    {
-      "id": "30823a3e-16c1-4f18-8f48-038aa2625505",
-      "title": "Legal Expert (Commodities Trading Law)",
-      "field": "Law",
-      "pay": "$80–$180/hr",
       "posted_at": "2026-12-11"
     },
     {
@@ -1049,13 +1015,6 @@
       "posted_at": "2026-12-10"
     },
     {
-      "id": "f6a86c2f-7f2e-4dc4-af3e-544bdf67cbee",
-      "title": "Generalist( US Tax Payer)",
-      "field": "Finance",
-      "pay": "$45–$70/hr",
-      "posted_at": "2026-12-10"
-    },
-    {
       "id": "f3d577e9-90ea-49a1-8a01-1b455ea447ce",
       "title": "Paid Video Recording Opportunity (India)",
       "field": "Language & Audio",
@@ -1067,6 +1026,13 @@
       "title": "Video Data Collector (Insta360 X-series)",
       "field": "Robotics",
       "pay": "$10–$25/hr",
+      "posted_at": "2026-12-10"
+    },
+    {
+      "id": "e034e94a-68ee-4022-a54a-278f25b5b880",
+      "title": "Paid Data Sourcing Opportunity for US Taxpayers",
+      "field": "Finance",
+      "pay": "",
       "posted_at": "2026-12-10"
     },
     {
@@ -1109,6 +1075,13 @@
       "title": "Paid Video Recording Opportunity (US)",
       "field": "Language & Audio",
       "pay": "$24–$165/hr",
+      "posted_at": "2026-12-10"
+    },
+    {
+      "id": "8c03d07d-8be8-4d8b-aa2d-e79e9be6ae53",
+      "title": "AI Project Associate - Graduate",
+      "field": "Other",
+      "pay": "",
       "posted_at": "2026-12-10"
     },
     {
@@ -1221,13 +1194,6 @@
       "title": "Military Intelligence Expert - German Speaking",
       "field": "Other",
       "pay": "$80–$170/hr",
-      "posted_at": "2026-12-09"
-    },
-    {
-      "id": "43b499bf-0047-4a67-ac37-a305c8646db7",
-      "title": "Paid Data Sourcing Opportunity for US Taxpayers",
-      "field": "Finance",
-      "pay": "",
       "posted_at": "2026-12-09"
     },
     {
@@ -1607,6 +1573,41 @@
       "field": "Software Engineering",
       "pay": "$60–$120/hr",
       "posted_at": "2026-12-03"
+    },
+    {
+      "id": "915f8f0e-567a-49c0-aa3a-f2f37f325644",
+      "title": "Senior Book Editor",
+      "field": "Other",
+      "pay": "$80–$120/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "3d7c88d3-4730-42a8-9f40-a1bdf3803318",
+      "title": "Elevator and Escalator Adjuster",
+      "field": "Other",
+      "pay": "$40–$60/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "15583619-1c91-4492-9a18-3fc0f8d1d654",
+      "title": "Freight Damage Claims Examiner",
+      "field": "Other",
+      "pay": "$40–$60/hr",
+      "posted_at": "2026-12-03"
+    },
+    {
+      "id": "f1270ccc-62d3-44eb-ad12-9a346a7fb83b",
+      "title": "Marketing Director",
+      "field": "Business & Operations",
+      "pay": "$30–$60/hr",
+      "posted_at": "2026-12-02"
+    },
+    {
+      "id": "f07843d1-7aee-48a7-be5b-b0300a1a4fb6",
+      "title": "Military Operations Expert - EU Related Matters",
+      "field": "Other",
+      "pay": "$90–$170/hr",
+      "posted_at": "2026-12-02"
     }
   ]
 }
