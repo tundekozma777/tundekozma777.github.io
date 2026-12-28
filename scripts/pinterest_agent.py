@@ -301,11 +301,25 @@ def audit_history(posts):
         print("PIN_AUDIT "+path.stem+" "+m["job_id"]+" status="+p["status"]+" destination="+("own_site" if ok else "unverified")+" link="+link)
 
 
+def recent_due_reservation(paths, now):
+    """Allow a delayed read-only audit across Athens midnight, without extra
+    Buffer calls on an empty day. Compare absolute instants across DST."""
+    now = now.astimezone(dt.timezone.utc)
+    for path in paths:
+        if not SLOT.fullmatch(path.name):
+            continue
+        try:
+            due = dt.datetime.strptime(path.stem, "%Y-%m-%d-%H").replace(tzinfo=TZ)
+        except ValueError:
+            continue
+        if dt.timedelta(0) <= now - due.astimezone(dt.timezone.utc) <= dt.timedelta(hours=12):
+            return True
+    return False
+
 def run():
     if sys.argv[1:]==["--audit"] and os.environ.get("GITHUB_EVENT_NAME")=="schedule":
-        today=dt.datetime.now(TZ).date().isoformat()
-        if not any(x.name.startswith(today+"-") and SLOT.fullmatch(x.name) for x in QUEUE.glob("*.json")):
-            print("AUDIT_SKIPPED_NO_TODAY_RESERVATION")
+        if not recent_due_reservation(QUEUE.glob("*.json"), dt.datetime.now(TZ)):
+            print("AUDIT_SKIPPED_NO_RECENT_DUE_RESERVATION")
             return
     print("STAGE_CHANNEL",flush=True)
     api=Buffer(os.environ.get("BUFFER_API_KEY",""))

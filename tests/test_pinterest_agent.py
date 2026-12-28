@@ -30,4 +30,15 @@ class Rules(unittest.TestCase):
         self.assertTrue(a.SLOT.fullmatch('2026-12-27-15.json'))
         self.assertFalse(a.SLOT.fullmatch('2026-12-27-16.json'))
         self.assertFalse(a.SLOT.fullmatch('../2026-12-27-15.json'))
+    def test_scheduled_audit_after_midnight(self):
+        paths=[pathlib.Path('2026-12-27-22.json')]
+        self.assertTrue(a.recent_due_reservation(paths,dt.datetime(2026,12,28,1,54,tzinfo=a.TZ)))
+    def test_scheduled_audit_normal_day(self):
+        now=dt.datetime(2026,12,28,22,17,tzinfo=a.TZ)
+        self.assertTrue(a.recent_due_reservation([pathlib.Path('2026-12-28-15.json')],now))
+        self.assertFalse(a.recent_due_reservation([pathlib.Path('2026-12-27-22.json')],now))
+        self.assertFalse(a.recent_due_reservation([],now))
+    def test_scheduled_audit_not_due_or_invalid(self):
+        now=dt.datetime(2026,12,28,21,30,tzinfo=a.TZ)
+        self.assertFalse(a.recent_due_reservation([pathlib.Path('2026-12-28-22.json'),pathlib.Path('2026-99-99-15.json'),pathlib.Path('2026-12-28-20.json')],now))
 if __name__=='__main__':unittest.main()
