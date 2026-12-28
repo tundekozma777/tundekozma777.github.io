@@ -9,6 +9,26 @@
   },
   "jobs": [
     {
+      "id": "a8a0b814-85d6-413e-9da9-1efc8a4f9576",
+      "title": "Transactional Attorney",
+      "field": "Law",
+      "pay": "$70–$95/hr",
+      "posted_at": "2026-12-28",
+      "added_at": "2026-12-28",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/a8a0b814-85d6-413e-9da9-1efc8a4f9576?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "396c070a-ef59-40a1-a540-267475b605f3",
+      "title": "General Counsel",
+      "field": "Law",
+      "pay": "$75–$110/hr",
+      "posted_at": "2026-12-28",
+      "added_at": "2026-12-28",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/396c070a-ef59-40a1-a540-267475b605f3?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
       "id": "cf351411-3ea6-400b-ae57-369d9b2884c5",
       "title": "ML Engineer",
       "field": "AI & Data",

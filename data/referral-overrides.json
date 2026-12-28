@@ -79,7 +79,9 @@
     "210d9d7c-bf43-466a-a401-56a4675bb2b2": "https://jobs.micro1.ai/post/210d9d7c-bf43-466a-a401-56a4675bb2b2?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "16a30c0f-7cb0-4587-82e1-0de5c2762cd7": "https://jobs.micro1.ai/post/16a30c0f-7cb0-4587-82e1-0de5c2762cd7?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "237e0716-42fe-4e88-b998-f29ff8a6e768": "https://jobs.micro1.ai/post/237e0716-42fe-4e88-b998-f29ff8a6e768?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-    "7a5153bb-963c-4da6-82a8-a5f20253bf14": "https://jobs.micro1.ai/post/7a5153bb-963c-4da6-82a8-a5f20253bf14?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    "7a5153bb-963c-4da6-82a8-a5f20253bf14": "https://jobs.micro1.ai/post/7a5153bb-963c-4da6-82a8-a5f20253bf14?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "a8a0b814-85d6-413e-9da9-1efc8a4f9576": "https://jobs.micro1.ai/post/a8a0b814-85d6-413e-9da9-1efc8a4f9576?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "396c070a-ef59-40a1-a540-267475b605f3": "https://jobs.micro1.ai/post/396c070a-ef59-40a1-a540-267475b605f3?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
   },
   "excluded_ids": [
     "d353632a-dbc3-4b44-b868-902c4b14bd41",
@@ -90,6 +92,22 @@
     "b9988089-beea-4a4f-b6b8-9b3d849cc52e"
   ],
   "manual_jobs": [
+    {
+      "id": "a8a0b814-85d6-413e-9da9-1efc8a4f9576",
+      "title": "Transactional Attorney",
+      "field": "Law",
+      "pay": "$70–$95/hr",
+      "posted_at": "2026-12-28",
+      "added_at": "2026-12-28"
+    },
+    {
+      "id": "396c070a-ef59-40a1-a540-267475b605f3",
+      "title": "General Counsel",
+      "field": "Law",
+      "pay": "$75–$110/hr",
+      "posted_at": "2026-12-28",
+      "added_at": "2026-12-28"
+    },
     {
       "id": "7bb29087-0c94-4f52-a89f-a8932e4894eb",
       "title": "Math Programmer (Lean 4)",
