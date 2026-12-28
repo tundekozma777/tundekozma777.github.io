@@ -56,7 +56,7 @@ function featuredCard(){
     throw new Error('Configured featured job image missing or invalid; refusing to replace published pages');
   }
   const details=[config.work_arrangement,config.commitment].filter(x=>typeof x==='string'&&x.trim()).map(esc).join(' · ');
-  return '<a class="featured-job" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer sponsored" aria-label="Apply for featured job: '+esc(j.title)+' on the external platform"><span class="featured-label">Featured job</span><img class="featured-image" src="'+esc(config.image)+'" alt="'+esc(j.title)+' — '+esc(j.pay||'Check pay on platform')+'" width="1200" height="800" fetchpriority="high"><span class="featured-info"><span><span class="featured-pay">'+esc(j.pay||'Check pay on platform')+'</span><span class="featured-details">'+details+'</span></span><span class="button featured-cta">Apply Now ↗</span></span></a>';
+  return '<a class="featured-job" data-job-id="'+esc(j.id)+'" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer sponsored" aria-label="Apply for featured job: '+esc(j.title)+' on the external platform"><span class="featured-label">Featured job</span><img class="featured-image" src="'+esc(config.image)+'" alt="'+esc(j.title)+' — '+esc(j.pay||'Check pay on platform')+'" width="1200" height="800" fetchpriority="high"><span class="featured-info"><span><span class="featured-pay">'+esc(j.pay||'Check pay on platform')+'</span><span class="featured-details">'+details+'</span></span><span class="button featured-cta">Apply Now ↗</span></span></a>';
 }
 function jobCard(j){
   const location=(j.location&&j.application_checked_at)?'<div class="job-date">'+esc(j.location)+' · Application page checked '+esc(j.application_checked_at)+'</div>':'';
@@ -79,6 +79,10 @@ function source(){
 }
 function listPage(html,c){
   const selected=jobs.filter(j=>matches(j,c?.slug));
+  if(!c && config?.id) {
+    const index=selected.findIndex(j=>j.id===config.id);
+    if(index>0) selected.unshift(...selected.splice(index,1));
+  }
   html=region(html,'CATEGORY_LINKS',links(c?.slug));
   html=region(html,'JOBS',selected.length?selected.slice(0,18).map(jobCard).join('\n'):'<div class="message"><h3>No matching opportunities at the moment</h3><p>Browse another category or return to all opportunities.</p></div>');
   html=region(html,'SOURCE',source());
