@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-28",
+  "checked_at": "2026-12-29",
   "source": {
     "name": "TrainerGigs",
     "url": "https://trainergigs.com",
     "license": "CC BY 4.0",
-    "counted_at": "2026-12-28",
+    "counted_at": "2026-12-29",
     "modified": true
   },
   "jobs": [
@@ -34,6 +34,20 @@
       "manual": true,
       "added_at": "2026-12-28",
       "apply_url": "https://jobs.micro1.ai/post/a8a0b814-85d6-413e-9da9-1efc8a4f9576?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "522b2d9c-c511-4e01-a15a-862a055620f8",
+      "title": "Senior Mechanical Design Engineer, Humanoid, Industrial & Home Robotics (Machined Components)",
+      "field": "Applied Engineering",
+      "pay": "$100–$200/hr",
+      "posted_at": "2026-12-28"
+    },
+    {
+      "id": "412f709b-b2aa-40e3-9bdc-d026657c0e83",
+      "title": "Video Data Collector (France-based)",
+      "field": "Robotics",
+      "pay": "$19–$20/hr",
+      "posted_at": "2026-12-28"
     },
     {
       "id": "396c070a-ef59-40a1-a540-267475b605f3",
@@ -1595,20 +1609,6 @@
       "field": "Other",
       "pay": "$40–$60/hr",
       "posted_at": "2026-12-03"
-    },
-    {
-      "id": "f1270ccc-62d3-44eb-ad12-9a346a7fb83b",
-      "title": "Marketing Director",
-      "field": "Business & Operations",
-      "pay": "$30–$60/hr",
-      "posted_at": "2026-12-02"
-    },
-    {
-      "id": "f07843d1-7aee-48a7-be5b-b0300a1a4fb6",
-      "title": "Military Operations Expert - EU Related Matters",
-      "field": "Other",
-      "pay": "$90–$170/hr",
-      "posted_at": "2026-12-02"
     }
   ]
 }
