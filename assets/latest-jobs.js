@@ -28,7 +28,17 @@
     const top = document.createElement('div');
     top.append(text('span', label(job), 'job-type'));
     top.append(text('h3', job.title || 'Untitled role'));
-    article.append(top);
+    const header = document.createElement('div'); header.className = 'job-header';
+    const src = catalog?.jobImage?.(job);
+    if (src) {
+      const portrait = document.createElement('img');
+      portrait.className = 'job-portrait';
+      portrait.alt = ''; portrait.width = portrait.height = 76;
+      portrait.loading = 'lazy'; portrait.decoding = 'async'; portrait.src = src;
+      header.append(portrait);
+    }
+    header.append(top);
+    article.append(header);
     const footer = document.createElement('div'); footer.className='job-footer';
     const info = document.createElement('div');
     info.append(text('div', job.pay || 'Check pay on platform', job.pay ? 'job-pay' : 'job-pay none'));

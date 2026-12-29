@@ -57,5 +57,61 @@
     const value = j?.apply_url;
     return typeof value === 'string' && /^https:\/\/jobs\.micro1\.ai\/post\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral$/.test(value) ? value : '';
   }
-  return {categories,bySlug,classify,matches,highPay,directApplyUrl};
+
+  // Both the static pages and the live list use the same local, decorative artwork.
+  // Match specific occupations before falling back to the listing's broader field.
+  const categoryArt = {
+    'software-engineering-jobs':['software','developer','platform'],
+    'engineering-jobs':['cad','research-engineer','machining','robot'],
+    'legal-jobs':['law','contracts','counsel','justice','attorney','legal-advisor','paralegal'],
+    'healthcare-jobs':['doctor','physician','clinic','hospital'],
+    'language-audio-jobs':['literature','communications','studio'],
+    'business-finance-jobs':['business','markets','analysis'],
+    'education-research-jobs':['teacher','theorem','lab','statistics'],
+    'creative-jobs':['design','camera','musician'],
+    'ai-training-jobs':['ai','software','developer'],
+    'other-specialist-jobs':['business','analysis','teacher','operations']
+  };
+  const roleArt = [
+    [/platform engineering/i, ['platform']],
+    [/engineering phd/i, ['research-engineer']],
+    [/transactional attorney/i, ['contracts']],
+    [/general counsel/i, ['counsel','legal-advisor','justice']],
+    [/\b(lawyer|legal expert|attorney|counsel|paralegal)\b/i, categoryArt['legal-jobs']],
+    [/video data collector \(france/i, ['video-france']],
+    [/video data collector|video recording|grava(?:dor|ção)|videographer/i, ['film','phone','action-camera','studio']],
+    [/photograph/i, ['camera']],
+    [/singer|vocalist/i, ['singer']],
+    [/musician|band member|musical|guitarist/i, ['musician','singer']],
+    [/math programmer|mathlib|math.*statis/i, ['statistics']],
+    [/computational mathematician/i, ['theorem']],
+    [/mathemati|math\b|lean 4|statistic|problem setter/i, ['theorem','statistics']],
+    [/military|defen[cs]e|intelligence analyst|ordnance|ammunition|afsim|radar/i, ['analysis','intelligence','communications','radar','operations']],
+    [/aviation|aerospace|aircraft|pilot/i, ['aviation']],
+    [/robot|humanoid/i, ['robot','research-engineer']],
+    [/\bcad\b|freecad|mechanical design|solidworks/i, ['cad','machining']],
+    [/machin|mill-turn|\bcam\b|manufacturing|\bcnc\b/i, ['machining']],
+    [/architect(?!ure)|coating|construction|elevator/i, ['construction']],
+    [/electronics|sensors|circuits/i, ['chip']],
+    [/medical cod|inpatient cod|outpatient cod|cdi specialist|medical writ|clinical publication|clinical document|regulatory affairs|medical communication/i, ['records']],
+    [/psycholog|therapist|mental health|social work/i, ['psychology']],
+    [/materials science|natural sciences|life sciences|pathologist|chemist|laboratory|pharmaco/i, ['lab']],
+    [/ui\/ux|graphic design|animator|illustrator/i, ['design']],
+    [/editor|literature|translation|language reviewer/i, ['literature','teacher']],
+    [/teacher|educat|professor|tutor/i, ['teacher','literature']],
+    [/ml engineer/i, ['ai']],
+    [/data scientist|ai trainer|machine learning|\bml\b|data manager|ai evaluator/i, ['ai','statistics','software']],
+    [/finance|accounting|trader|financial|taxpayer|audit|fp&a/i, ['markets','business']],
+    [/software|developer|programmer|cybersecurity|cryptanalysis|\bswe\b|backend|frontend/i, ['developer','software','chip']]
+  ];
+  function jobImage(job) {
+    const title = String(job.title || '');
+    const choices = roleArt.find(([pattern]) => pattern.test(title))?.[1]
+      || categoryArt[classify(job)] || categoryArt['other-specialist-jobs'];
+    // Keep each illustration stable across sorting, pagination and feed refreshes.
+    let hash = 0;
+    for (const ch of String(job.id || title)) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    return '/assets/roles/' + choices[hash % choices.length] + '.webp';
+  }
+  return {categories,bySlug,classify,matches,highPay,directApplyUrl,jobImage};
 });
