@@ -28,6 +28,9 @@ class Rules(unittest.TestCase):
         self.assertEqual(a.choose_board({'1':'Remote Healthcare & Medical Jobs','2':'Medical careers'},'healthcare-jobs'),'1')
         self.assertIsNone(a.choose_board({'2':'Legal Jobs'},'healthcare-jobs'))
         with self.assertRaises(a.Blocked):a.choose_board({'1':'Med & medical','2':'Healthcare'},'healthcare-jobs')
+    def test_remote_board_exact_alias(self):
+        rows={'a':'Remote Engineering & Robotics Jobs','b':'Remote Software Engineering & AI Jobs'}
+        self.assertEqual(a.choose_board(rows,'engineering-jobs'),'a')
     def test_destination(self):
         self.assertFalse(a.verify_saved({'metadata':{'title':'T','url':None,'board':{'serviceId':'B'}}},'https://example.com','B','T'))
         self.assertTrue(a.verify_saved({'metadata':{'title':'T','url':'https://example.com','board':{'serviceId':'B'}}},'https://example.com','B','T'))

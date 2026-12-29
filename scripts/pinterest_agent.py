@@ -200,6 +200,8 @@ def public_get(url, limit):
 def choose_board(rows, category):
     name, pat=BOARDS[category]
     exact=[k for k,v in rows.items() if normalized(v)==normalized(name)]
+    if not exact:
+        exact=[k for k,v in rows.items() if normalized(v)==normalized("Remote "+name)]
     if len(exact)==1:
         return exact[0]
     matches=[k for k,v in rows.items() if re.search(pat,normalized(v),re.I)]
