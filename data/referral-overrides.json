@@ -88,7 +88,8 @@
     "412f709b-b2aa-40e3-9bdc-d026657c0e83": "https://jobs.micro1.ai/post/412f709b-b2aa-40e3-9bdc-d026657c0e83?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "d08ea0b4-d88b-4655-b041-5a41f8211a05": "https://jobs.micro1.ai/post/d08ea0b4-d88b-4655-b041-5a41f8211a05?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "84c0959f-ea1b-4bf3-8783-4d74373bb4b7": "https://jobs.micro1.ai/post/84c0959f-ea1b-4bf3-8783-4d74373bb4b7?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-    "1321c0ca-8187-4ac0-9393-66582395a6aa": "https://jobs.micro1.ai/post/1321c0ca-8187-4ac0-9393-66582395a6aa?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    "1321c0ca-8187-4ac0-9393-66582395a6aa": "https://jobs.micro1.ai/post/1321c0ca-8187-4ac0-9393-66582395a6aa?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe": "https://jobs.micro1.ai/post/dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
   },
   "excluded_ids": [
     "d353632a-dbc3-4b44-b868-902c4b14bd41",
@@ -99,6 +100,16 @@
     "b9988089-beea-4a4f-b6b8-9b3d849cc52e"
   ],
   "manual_jobs": [
+    {
+      "id": "dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe",
+      "title": "Family Medicine Physician (MD)",
+      "field": "Medicine",
+      "pay": "$100–$120/hr",
+      "posted_at": "2026-12-29",
+      "added_at": "2026-12-29",
+      "location": "United States, Remote",
+      "application_checked_at": "2026-12-29"
+    },
     {
       "id": "d08ea0b4-d88b-4655-b041-5a41f8211a05",
       "title": "Computational Mathematician (Lean 4)",

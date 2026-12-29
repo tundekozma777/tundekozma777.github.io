@@ -9,6 +9,18 @@
   },
   "jobs": [
     {
+      "id": "dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe",
+      "title": "Family Medicine Physician (MD)",
+      "field": "Medicine",
+      "pay": "$100–$120/hr",
+      "posted_at": "2026-12-29",
+      "added_at": "2026-12-29",
+      "location": "United States, Remote",
+      "application_checked_at": "2026-12-29",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
       "id": "d08ea0b4-d88b-4655-b041-5a41f8211a05",
       "title": "Computational Mathematician (Lean 4)",
       "field": "Science & Research",
