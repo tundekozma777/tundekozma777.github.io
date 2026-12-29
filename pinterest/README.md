@@ -1,6 +1,6 @@
 # YourNextRole Pinterest agent
 
-The owner authorized exclusively Pinterest. The Dot prepares one verified unposted candidate before each 15:00, 19:00 and 22:00
+The owner authorized exclusively Pinterest. The Dot prepares one verified unposted candidate before each 09:00, 12:00, 15:00, 19:00 and 22:00
 slot, validates the application page (including actual pay, task-based caveats,
 location, and open application form), and generates a new 2:3 purple anime pin
 with clearly readable factual text. Never claim unspecified location or hourly
@@ -12,7 +12,7 @@ different candidate. No post is better than an incorrect or duplicate post.
 
 The Dot submits a new immutable `pinterest/queue/YYYY-MM-DD-HH.json` and
 `assets/pinterest/auto/<job_id>.jpg` in one atomic GitHub main commit. The filename
-is a single-use reservation, with HH = 15, 19, or 22, Europe/Athens. Commit
+is a single-use reservation, with HH = 09, 12, 15, 19, or 22, Europe/Athens. The maximum is five Pins per Athens date. Commit
 between 50 and 4 minutes before the slot, with application verification no
 older than 60 minutes. Never edit/delete old reservations or rerun a mutation.
 Use the current GitHub main tree and expected parent to protect unrelated work.

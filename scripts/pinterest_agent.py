@@ -23,11 +23,12 @@ TZ = ZoneInfo("Europe/Athens")
 ORIGIN = "https://www.tundekozma.com"
 RAW = "https://raw.githubusercontent.com/tundekozma777/tundekozma777.github.io"
 QUEUE = ROOT / "pinterest/queue"
-SLOTS = {15, 19, 22}
+SLOTS = {9, 12, 15, 19, 22}
+DAILY_CAP = len(SLOTS)
 LEGACY_IDS = {"9461932b-7cfe-41c8-b7db-4d0b0d599187"}
 LEGACY_TITLES = ["Medical Coder (CCS / CIC)", "Remote Business Analyst, Excel and Forecasting", "FP&A Analyst"]
 UUID = re.compile(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}")
-SLOT = re.compile(r"\d{4}-\d{2}-\d{2}-(15|19|22)\.json")
+SLOT = re.compile(r"\d{4}-\d{2}-\d{2}-(?:" + "|".join(f"{h:02d}" for h in sorted(SLOTS)) + r")\.json")
 BANNED = re.compile(r"micro1|referral|commission", re.I)
 BOARDS = {
     "ai-training-jobs": ("AI Training & Data Jobs", r"\b(ai|data|machine learning)\b"),
@@ -243,7 +244,7 @@ def validate_manifest(path, now, jobs, entries):
     require(verified.tzinfo is not None and dt.timedelta(0)<=now-verified<=dt.timedelta(minutes=60),"VERIFICATION_STALE")
     require(not any(same_job(m["job_title"],t) for t in LEGACY_TITLES),"LEGACY_TITLE_DUPLICATE")
     require(all(other.name==path.name or (other_data["job_id"]!=jid and not same_job(m["job_title"],other_data["job_title"])) for other,other_data in entries),"JOB_ALREADY_RESERVED")
-    require(sum(1 for other,_ in entries if other.name.startswith(due.date().isoformat()+"-"))<=3,"DAILY_RESERVATIONS_LIMIT")
+    require(sum(1 for other,_ in entries if other.name.startswith(due.date().isoformat()+"-"))<=DAILY_CAP,"DAILY_RESERVATIONS_LIMIT")
     found=[j for j in jobs if j.get("id")==jid]
     require(len(found)==1,"JOB_NOT_LIVE_ON_PORTAL")
     job=found[0]
@@ -364,7 +365,7 @@ def run():
     posts=api.posts(cid,org)
     audit_history(posts)  # Reuse pre-mutation history for prior-slot verification.
     require(not duplicate(m["job_title"],posts),"BUFFER_JOB_DUPLICATE")
-    require(len(day_posts(posts,due.date()))<3,"BUFFER_DAILY_CAP")
+    require(len(day_posts(posts,due.date()))<DAILY_CAP,"BUFFER_DAILY_CAP")
     # Refuse a collision with any pre-existing scheduled Pin, including manual ones.
     require(not any(p.get("dueAt") and p["status"] in {"scheduled","sending","sent"} and abs((instant(p["dueAt"])-due).total_seconds())<60 for p in posts),"BUFFER_SLOT_OCCUPIED")
     print("STAGE_BOARD",flush=True)
@@ -390,7 +391,7 @@ def run():
     require(due-dt.datetime.now(TZ)>=dt.timedelta(minutes=3),"SLOT_TOO_CLOSE_DRAFT_ONLY")
     # Re-check all observable posts immediately before scheduling.
     posts=api.posts(cid,org)
-    require(len(day_posts(posts,due.date()))<3 and not duplicate(m["job_title"],[x for x in posts if x["id"]!=pid]),"FINAL_CAP_OR_DUPLICATE_DRAFT_ONLY")
+    require(len(day_posts(posts,due.date()))<DAILY_CAP and not duplicate(m["job_title"],[x for x in posts if x["id"]!=pid]),"FINAL_CAP_OR_DUPLICATE_DRAFT_ONLY")
     require(not any(p.get("dueAt") and p["status"] in {"scheduled","sending","sent"} and abs((instant(p["dueAt"])-due).total_seconds())<60 for p in posts),"FINAL_SLOT_OCCUPIED")
     print("SCHEDULE_ONE_VERIFIED_DRAFT",flush=True)
     try:

@@ -1,6 +1,9 @@
 import datetime as dt
 import importlib.util
 import pathlib
+import json
+import tempfile
+from unittest.mock import patch
 import unittest
 spec=importlib.util.spec_from_file_location('agent',pathlib.Path(__file__).resolve().parents[1]/'scripts/pinterest_agent.py')
 a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
@@ -29,9 +32,29 @@ class Rules(unittest.TestCase):
         self.assertFalse(a.verify_saved({'metadata':{'title':'T','url':None,'board':{'serviceId':'B'}}},'https://example.com','B','T'))
         self.assertTrue(a.verify_saved({'metadata':{'title':'T','url':'https://example.com','board':{'serviceId':'B'}}},'https://example.com','B','T'))
     def test_slots(self):
-        self.assertTrue(a.SLOT.fullmatch('2026-12-27-15.json'))
+        self.assertEqual(a.SLOTS,{9,12,15,19,22})
+        self.assertEqual(a.DAILY_CAP,5)
+        for hour in a.SLOTS:
+            self.assertTrue(a.SLOT.fullmatch(f'2026-12-29-{hour:02d}.json'))
+        self.assertFalse(a.SLOT.fullmatch('2026-12-29-9.json'))
         self.assertFalse(a.SLOT.fullmatch('2026-12-27-16.json'))
         self.assertFalse(a.SLOT.fullmatch('../2026-12-27-15.json'))
+    def test_five_slot_reservation_limit(self):
+        jid='00000000-0000-0000-0000-000000000001'
+        now=dt.datetime(2026,12,29,8,30,tzinfo=a.TZ)
+        job={'id':jid,'title':'Test Role','pay':'$20/hr','added_at':'2026-12-28','apply_url':'https://example.com/post/'+jid}
+        m={'job_id':jid,'job_title':'Test Role','pay':'$20/hr','region':'Remote',
+           'verified_at':now.isoformat(),'title':'Test Role','description':'Test Role $20/hr Remote',
+           'alt':'Test Role','image_sha256':'a'*64}
+        with tempfile.TemporaryDirectory() as tmp:
+            path=pathlib.Path(tmp)/'2026-12-29-09.json'
+            path.write_text(json.dumps(m))
+            entries=[(path,m)]+[(pathlib.Path(tmp)/f'2026-12-29-{hour:02d}.json',
+                      {'job_id':str(hour),'job_title':f'Other role {hour}'}) for hour in (12,15,19,22)]
+            with patch.object(a.subprocess,'check_output',return_value='engineering-jobs'):
+                self.assertEqual(a.validate_manifest(path,now,[job],entries)[1].hour,9)
+                with self.assertRaisesRegex(a.Blocked,'DAILY_RESERVATIONS_LIMIT'):
+                    a.validate_manifest(path,now,[job],entries+[(pathlib.Path(tmp)/'2026-12-29-23.json',{'job_id':'23','job_title':'Another role'})])
     def test_scheduled_audit_after_midnight(self):
         paths=[pathlib.Path('2026-12-27-22.json')]
         self.assertTrue(a.recent_due_reservation(paths,dt.datetime(2026,12,28,1,54,tzinfo=a.TZ)))
