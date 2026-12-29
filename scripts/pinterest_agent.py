@@ -80,6 +80,11 @@ def slot_due(path, job_id):
     # Owner explicitly approved this one missed slot, on December 28 only.
     if path.name=="2026-12-28-15.json" and job_id=="36e76ca9-8c78-4508-ad3a-817e9a12dfea":
         return due.replace(minute=20)
+    # Owner explicitly approved both Dec 29 catch-ups at 15:23 Athens.
+    if path.name=="2026-12-29-12.json" and job_id=="522b2d9c-c511-4e01-a15a-862a055620f8":
+        return due.replace(hour=15,minute=55)
+    if path.name=="2026-12-29-15.json" and job_id=="ffd98004-ff80-4c36-9cf5-0b225fb46f2b":
+        return due.replace(hour=16,minute=15)
     return due
 
 def same_job(title, other):
@@ -241,7 +246,7 @@ def validate_manifest(path, now, jobs, entries):
     jid=m["job_id"]
     require(UUID.fullmatch(jid) and jid not in LEGACY_IDS,"INVALID_OR_PREVIOUS_JOB")
     due=slot_due(path,jid)
-    require(due.date()==now.date() and due.hour in SLOTS and dt.timedelta(minutes=4)<=due-now<=dt.timedelta(minutes=50),"SLOT_NOT_CURRENT_OR_TOO_LATE")
+    require(due.date()==now.date() and int(path.stem[-2:]) in SLOTS and dt.timedelta(minutes=4)<=due-now<=dt.timedelta(minutes=50),"SLOT_NOT_CURRENT_OR_TOO_LATE")
     verified=instant(m["verified_at"])
     require(verified.tzinfo is not None and dt.timedelta(0)<=now-verified<=dt.timedelta(minutes=60),"VERIFICATION_STALE")
     require(not any(same_job(m["job_title"],t) for t in LEGACY_TITLES),"LEGACY_TITLE_DUPLICATE")
@@ -344,12 +349,24 @@ def run():
     # Only a newly added immutable queue file can create a post. Edits and deletions
     # are not a retry mechanism. A rerun is read-only.
     changes=subprocess.check_output(["git","diff","--name-status",before,sha,"--","pinterest/queue/"],cwd=ROOT,text=True).splitlines()
-    if not changes or os.environ.get("GITHUB_RUN_ATTEMPT")!="1":
+    if os.environ.get("GITHUB_RUN_ATTEMPT")!="1":
         audit(api,cid,org); return
-    require(len(changes)==1 and changes[0].startswith("A\tpinterest/queue/"),"QUEUE_CHANGE_NOT_SINGLE_ADD")
-    name=changes[0].split("\t")[1].removeprefix("pinterest/queue/")
-    require(SLOT.fullmatch(name),"QUEUE_NAME_INVALID")
-    path=QUEUE/name
+    recovery_changes=subprocess.check_output(["git","diff","--name-status",before,sha,"--","pinterest/recovery/"],cwd=ROOT,text=True).splitlines()
+    if not changes and recovery_changes==["A\tpinterest/recovery/2026-12-29-12.json"]:
+        # Explicit one-time owner-approved recovery. Original run failed before any Buffer mutation.
+        path=ROOT/"pinterest/recovery/2026-12-29-12.json"
+        original=json.loads((QUEUE/path.name).read_text())
+        replacement=json.loads(path.read_text())
+        require(original.get("job_id")=="522b2d9c-c511-4e01-a15a-862a055620f8","RECOVERY_WRONG_JOB")
+        require({k:v for k,v in original.items() if k!="verified_at"}=={k:v for k,v in replacement.items() if k!="verified_at"},"RECOVERY_CHANGED_MANIFEST")
+        print("OWNER_APPROVED_RECOVERY",flush=True)
+    elif not changes:
+        audit(api,cid,org); return
+    else:
+        require(not recovery_changes and len(changes)==1 and changes[0].startswith("A\tpinterest/queue/"),"QUEUE_CHANGE_NOT_SINGLE_ADD")
+        name=changes[0].split("\t")[1].removeprefix("pinterest/queue/")
+        require(SLOT.fullmatch(name),"QUEUE_NAME_INVALID")
+        path=QUEUE/name
     # The queue audit is against main at runtime; another submit cannot replace a slot.
     print("STAGE_QUEUE_AND_FEED",flush=True)
     entries=[(x,json.loads(x.read_text())) for x in QUEUE.glob("*.json")]

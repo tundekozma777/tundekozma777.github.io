@@ -69,6 +69,13 @@ class Rules(unittest.TestCase):
     def test_scheduled_audit_not_due_or_invalid(self):
         now=dt.datetime(2026,12,28,21,30,tzinfo=a.TZ)
         self.assertFalse(a.recent_due_reservation([pathlib.Path('2026-12-28-22.json'),pathlib.Path('2026-99-99-15.json'),pathlib.Path('2026-12-28-20.json')],now))
+    def test_owner_approved_dec29_recovery_slots(self):
+        jid='522b2d9c-c511-4e01-a15a-862a055620f8'
+        legal='ffd98004-ff80-4c36-9cf5-0b225fb46f2b'
+        self.assertEqual(a.slot_due(pathlib.Path('2026-12-29-12.json'),jid).strftime('%H:%M'),'15:55')
+        self.assertEqual(a.slot_due(pathlib.Path('2026-12-29-15.json'),legal).strftime('%H:%M'),'16:15')
+        self.assertEqual(a.slot_due(pathlib.Path('2026-12-30-12.json'),jid).strftime('%H:%M'),'12:00')
+        self.assertEqual(a.slot_due(pathlib.Path('2026-12-29-12.json'),'other').strftime('%H:%M'),'12:00')
     def test_owner_approved_one_time_slot(self):
         jid='36e76ca9-8c78-4508-ad3a-817e9a12dfea'
         self.assertEqual(a.slot_due(pathlib.Path('2026-12-28-15.json'),jid).minute,20)
