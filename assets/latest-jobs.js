@@ -33,7 +33,7 @@
     const info = document.createElement('div');
     info.append(text('div', job.pay || 'Check pay on platform', job.pay ? 'job-pay' : 'job-pay none'));
     if (job.posted_at) info.append(text('div', 'Listed ' + displayDate(job.posted_at), 'job-date'));
-    if (job.location && job.application_checked_at) info.append(text('div', job.location + ' · Application page checked ' + displayDate(job.application_checked_at), 'job-date'));
+    if (job.location) info.append(text('div', job.location, 'job-date'));
     footer.append(info);
     const direct = catalog?.directApplyUrl?.(job);
     const a = document.createElement('a'); a.href=direct||REFERRAL_URL; a.target='_blank'; a.rel='noopener noreferrer sponsored';

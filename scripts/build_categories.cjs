@@ -59,7 +59,7 @@ function featuredCard(){
   return '<a class="featured-job" data-job-id="'+esc(j.id)+'" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer sponsored" aria-label="Apply for featured job: '+esc(j.title)+' on the external platform"><span class="featured-label">Featured job</span><img class="featured-image" src="'+esc(config.image)+'" alt="'+esc(j.title)+' — '+esc(j.pay||'Check pay on platform')+'" width="1200" height="800" fetchpriority="high"><span class="featured-info"><span><span class="featured-pay">'+esc(j.pay||'Check pay on platform')+'</span><span class="featured-details">'+details+'</span></span><span class="button featured-cta">Apply Now ↗</span></span></a>';
 }
 function jobCard(j){
-  const location=(j.location&&j.application_checked_at)?'<div class="job-date">'+esc(j.location)+' · Application page checked '+esc(j.application_checked_at)+'</div>':'';
+  const location=j.location?'<div class="job-date">'+esc(j.location)+'</div>':'';
   const title=esc(j.title), group=esc(bySlug[classify(j)]?.label||j.field||'Specialist opportunity');
   const direct=directApplyUrl(j), target=direct?esc(direct):referral;
   const aria=direct?'Apply for '+title+' on the external platform':'Browse all opportunities on external platform; search for '+title;
