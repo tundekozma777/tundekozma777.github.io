@@ -9,15 +9,20 @@
   },
   "jobs": [
     {
+      "id": "efa0949b-dd67-448b-933a-1c1ab3b5038d",
+      "title": "Paid Photo Contributor Opportunity (Siblings)",
+      "field": "Generalist",
+      "pay": "",
+      "posted_at": "2026-12-29"
+    },
+    {
       "id": "dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe",
       "title": "Family Medicine Physician (MD)",
       "field": "Medicine",
       "pay": "$100–$120/hr",
       "posted_at": "2026-12-29",
-      "added_at": "2026-12-29",
-      "location": "United States, Remote",
-      "application_checked_at": "2026-12-29",
       "manual": true,
+      "added_at": "2026-12-29",
       "apply_url": "https://jobs.micro1.ai/post/dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
     },
     {
@@ -56,7 +61,9 @@
       "field": "Law",
       "pay": "$90–$110/hr",
       "posted_at": "2026-12-28",
-      "apply_url": "https://jobs.micro1.ai/post/ffd98004-ff80-4c36-9cf5-0b225fb46f2b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+      "apply_url": "https://jobs.micro1.ai/post/ffd98004-ff80-4c36-9cf5-0b225fb46f2b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+      "location": "Remote, United States only",
+      "application_checked_at": "2026-12-29"
     },
     {
       "id": "daac54d5-b42f-4cc5-ae82-5a0da117e3e4",
@@ -84,7 +91,9 @@
       "field": "Applied Engineering",
       "pay": "$100–$200/hr",
       "posted_at": "2026-12-28",
-      "apply_url": "https://jobs.micro1.ai/post/522b2d9c-c511-4e01-a15a-862a055620f8?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+      "apply_url": "https://jobs.micro1.ai/post/522b2d9c-c511-4e01-a15a-862a055620f8?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+      "location": "Fully remote, outside the European Union",
+      "application_checked_at": "2026-12-29"
     },
     {
       "id": "412f709b-b2aa-40e3-9bdc-d026657c0e83",
@@ -113,6 +122,20 @@
       "pay": "$80–$95/hr",
       "posted_at": "2026-12-28",
       "apply_url": "https://jobs.micro1.ai/post/02dcb4aa-20c7-42c1-9f15-275f34d97520?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    },
+    {
+      "id": "f7d162ed-30cb-4ce9-94ea-ce8e24d575ca",
+      "title": "Robotics Data Collection Specialist (California)",
+      "field": "Robotics",
+      "pay": "$20–$35/hr",
+      "posted_at": "2026-12-26"
+    },
+    {
+      "id": "e7371cd3-4fb3-457d-9593-5cdb698a211f",
+      "title": "Robotics Data Collection Specialist (CA, U.S)",
+      "field": "Robotics",
+      "pay": "$20–$40/hr (paid per task)",
+      "posted_at": "2026-12-26"
     },
     {
       "id": "cf351411-3ea6-400b-ae57-369d9b2884c5",
@@ -1634,27 +1657,6 @@
       "title": "Large Codebases and Frameworks (SWE)",
       "field": "Software Engineering",
       "pay": "$60–$120/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "915f8f0e-567a-49c0-aa3a-f2f37f325644",
-      "title": "Senior Book Editor",
-      "field": "Other",
-      "pay": "$80–$120/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "3d7c88d3-4730-42a8-9f40-a1bdf3803318",
-      "title": "Elevator and Escalator Adjuster",
-      "field": "Other",
-      "pay": "$40–$60/hr",
-      "posted_at": "2026-12-03"
-    },
-    {
-      "id": "15583619-1c91-4492-9a18-3fc0f8d1d654",
-      "title": "Freight Damage Claims Examiner",
-      "field": "Other",
-      "pay": "$40–$60/hr",
       "posted_at": "2026-12-03"
     }
   ]
