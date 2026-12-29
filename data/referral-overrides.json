@@ -82,7 +82,13 @@
     "7a5153bb-963c-4da6-82a8-a5f20253bf14": "https://jobs.micro1.ai/post/7a5153bb-963c-4da6-82a8-a5f20253bf14?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "a8a0b814-85d6-413e-9da9-1efc8a4f9576": "https://jobs.micro1.ai/post/a8a0b814-85d6-413e-9da9-1efc8a4f9576?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "396c070a-ef59-40a1-a540-267475b605f3": "https://jobs.micro1.ai/post/396c070a-ef59-40a1-a540-267475b605f3?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-    "02dcb4aa-20c7-42c1-9f15-275f34d97520": "https://jobs.micro1.ai/post/02dcb4aa-20c7-42c1-9f15-275f34d97520?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    "02dcb4aa-20c7-42c1-9f15-275f34d97520": "https://jobs.micro1.ai/post/02dcb4aa-20c7-42c1-9f15-275f34d97520?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "ffd98004-ff80-4c36-9cf5-0b225fb46f2b": "https://jobs.micro1.ai/post/ffd98004-ff80-4c36-9cf5-0b225fb46f2b?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "522b2d9c-c511-4e01-a15a-862a055620f8": "https://jobs.micro1.ai/post/522b2d9c-c511-4e01-a15a-862a055620f8?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "412f709b-b2aa-40e3-9bdc-d026657c0e83": "https://jobs.micro1.ai/post/412f709b-b2aa-40e3-9bdc-d026657c0e83?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "d08ea0b4-d88b-4655-b041-5a41f8211a05": "https://jobs.micro1.ai/post/d08ea0b4-d88b-4655-b041-5a41f8211a05?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "84c0959f-ea1b-4bf3-8783-4d74373bb4b7": "https://jobs.micro1.ai/post/84c0959f-ea1b-4bf3-8783-4d74373bb4b7?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "1321c0ca-8187-4ac0-9393-66582395a6aa": "https://jobs.micro1.ai/post/1321c0ca-8187-4ac0-9393-66582395a6aa?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
   },
   "excluded_ids": [
     "d353632a-dbc3-4b44-b868-902c4b14bd41",
@@ -93,6 +99,36 @@
     "b9988089-beea-4a4f-b6b8-9b3d849cc52e"
   ],
   "manual_jobs": [
+    {
+      "id": "d08ea0b4-d88b-4655-b041-5a41f8211a05",
+      "title": "Computational Mathematician (Lean 4)",
+      "field": "Science & Research",
+      "pay": "$60–$120/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-29",
+      "added_at": "2026-12-29",
+      "location": "Global, fully remote",
+      "application_checked_at": "2026-12-29"
+    },
+    {
+      "id": "84c0959f-ea1b-4bf3-8783-4d74373bb4b7",
+      "title": "Software Engineer, Platform Engineering",
+      "field": "Software Engineering",
+      "pay": "$300,000–$700,000/year total compensation",
+      "posted_at": "2026-12-29",
+      "added_at": "2026-12-29",
+      "location": "Remote · Full-time",
+      "application_checked_at": "2026-12-29"
+    },
+    {
+      "id": "1321c0ca-8187-4ac0-9393-66582395a6aa",
+      "title": "Forward Deployed Engineer",
+      "field": "Software Engineering",
+      "pay": "$150,000–$250,000/year",
+      "posted_at": "2026-12-29",
+      "added_at": "2026-12-29",
+      "location": "Greater Washington, D.C. area · On-site 3–4 days/week · Active TS/SCI clearance required",
+      "application_checked_at": "2026-12-29"
+    },
     {
       "id": "daac54d5-b42f-4cc5-ae82-5a0da117e3e4",
       "title": "5-Axis & Mill-Turn CAM Expert",
