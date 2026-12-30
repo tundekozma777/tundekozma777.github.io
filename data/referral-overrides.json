@@ -92,7 +92,8 @@
     "dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe": "https://jobs.micro1.ai/post/dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "b50510f6-633a-445a-aa53-e52080793f6c": "https://jobs.micro1.ai/post/b50510f6-633a-445a-aa53-e52080793f6c?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "e907f607-30db-415a-9d0a-7cb7eac15cdd": "https://jobs.micro1.ai/post/e907f607-30db-415a-9d0a-7cb7eac15cdd?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-    "bdeb1240-b3ea-46b8-b190-423e1390333e": "https://jobs.micro1.ai/post/bdeb1240-b3ea-46b8-b190-423e1390333e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    "bdeb1240-b3ea-46b8-b190-423e1390333e": "https://jobs.micro1.ai/post/bdeb1240-b3ea-46b8-b190-423e1390333e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "226c173d-5c47-48ae-9fe2-5c5d65261f95": "https://jobs.micro1.ai/post/226c173d-5c47-48ae-9fe2-5c5d65261f95?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
   },
   "excluded_ids": [
     "d353632a-dbc3-4b44-b868-902c4b14bd41",
@@ -231,6 +232,16 @@
     "d3577355-f4c1-4efa-853e-a87063455423"
   ],
   "manual_jobs": [
+    {
+      "id": "226c173d-5c47-48ae-9fe2-5c5d65261f95",
+      "title": "Dermatologist",
+      "field": "Medicine",
+      "pay": "$100–$150/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-30",
+      "added_at": "2026-12-30",
+      "location": "Remote · Flexible hours · Contractor",
+      "application_checked_at": "2026-12-30"
+    },
     {
       "id": "b50510f6-633a-445a-aa53-e52080793f6c",
       "title": "Enterprise Client Partner, Enterprise AI",
