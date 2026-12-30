@@ -1,5 +1,5 @@
 /* Generate crawlable category pages and sitemap from the current title/pay-only feed.
- * Run after scripts/update_jobs.py, or independently when categories change.
+ * Build from the saved data/jobs.json only; do not import external listings.
  * No individual job pages or JobPosting schema; collection metadata only; owner-supplied links can target individual roles.
  */
 'use strict';
@@ -72,11 +72,7 @@ function links(active){
   return '<a href="/#latest"'+(!active?' aria-current="page"':'')+'>All opportunities</a>'+categories.map(c=>'<a href="'+url(c)+'"'+(active===c.slug?' aria-current="page"':'')+'>'+esc(c.label)+'</a>').join('');
 }
 function source(){
-  let s='Job data: <a href="https://trainergigs.com/" target="_blank" rel="noopener noreferrer">TrainerGigs</a>';
-  if(data.source?.license==='CC BY 4.0')s+=' · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Selected and formatted from public data';
-  if(data.source?.counted_at)s+=' · Source date: '+esc(data.source.counted_at);
-  if(jobs.some(j=>j.manual))s+=' · Also includes individually supplied listings';
-  return s+' · Last updated: '+esc(data.checked_at||'date unavailable');
+  return '<a href="https://github.com/tundekozma777/tundekozma777.github.io/blob/main/.github/JOB_DATA_CREDITS.md" target="_blank" rel="noopener noreferrer">Job data credits</a> · Last updated: '+esc(data.checked_at||'date unavailable');
 }
 function listPage(html,c){
   const selected=jobs.filter(j=>matches(j,c?.slug));

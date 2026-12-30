@@ -84,33 +84,17 @@
     fields.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=catalog?.bySlug[name]?.label||name;field.append(option);});
     if(category && category!=='high-paying-jobs') field.hidden=true;
     ready=true;
-    const when=asDate(data.checked_at), age=when ? (Date.now()-when.getTime())/86400000 : Infinity;
-    el('last-checked').textContent = when ? ((age>3 ? 'Last available check: ' : 'Source checked: ') + displayDate(data.checked_at)) : 'Date not available';
-    if(age>3) el('last-checked').style.background = '#fff3df';
+    const when=asDate(data.checked_at);
+    const updated=when ? displayDate(data.checked_at) : 'date unavailable';
+    el('last-checked').textContent = 'Last updated: ' + updated;
     const sc=el('source-credit');
-    const sourceUrl=(data.source && data.source.url) || '';
-    let sourceLabel='Public listings';
-    let sourceHref='';
-    if(/^https:\/\/trainergigs\.com(?:\/|$)/.test(sourceUrl)){
-      sourceLabel='TrainerGigs'; sourceHref=sourceUrl;
-    } else if(/^https:\/\/datalicensingnews\.com\//.test(sourceUrl)){
-      sourceLabel='Data Licensing News'; sourceHref=sourceUrl;
+    if(sc) {
+      const link=document.createElement('a');
+      link.href='https://github.com/tundekozma777/tundekozma777.github.io/blob/main/.github/JOB_DATA_CREDITS.md';
+      link.target='_blank'; link.rel='noopener noreferrer';
+      link.textContent='Job data credits';
+      sc.replaceChildren(link,' · Last updated: '+updated);
     }
-    sc.replaceChildren(); sc.append('Job data: ');
-    if(sourceHref){
-      const a=document.createElement('a'); a.href=sourceHref; a.textContent=sourceLabel; a.target='_blank'; a.rel='noopener noreferrer'; sc.append(a);
-    } else {
-      sc.append(sourceLabel);
-    }
-    if(data.source && data.source.license === 'CC BY 4.0'){
-      const license = document.createElement('a');
-      license.href='https://creativecommons.org/licenses/by/4.0/';
-      license.textContent='CC BY 4.0'; license.target='_blank'; license.rel='noopener noreferrer';
-      sc.append(' · ',license,' · Selected and formatted from public data');
-      if(data.source.counted_at) sc.append(' · Source date: '+displayDate(data.source.counted_at));
-    }
-    if(all.some(j=>j.manual)) sc.append(' · Also includes individually supplied listings');
-    sc.append(' · Last updated: ' + (when ? displayDate(data.checked_at) : 'date unavailable'));
     render();
   }).catch(()=>{
     el('last-checked').textContent='Live listings temporarily unavailable';

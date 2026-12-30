@@ -1,9 +1,7 @@
-name: Refresh recently listed opportunities
+name: Build saved listings manually and send the evening digest
 on:
   schedule:
-    - cron: '17 2,6,10,14,18 * * *'  # Five refreshes, Athens time.
-      timezone: 'Europe/Athens'
-    - cron: '17 22 * * *'  # Daily evening refresh and ONE push digest, Athens time.
+    - cron: '17 22 * * *'  # Evening notifications only; never import jobs.
       timezone: 'Europe/Athens'
   workflow_dispatch:
 permissions:
@@ -12,7 +10,7 @@ concurrency:
   group: refresh-latest-jobs
   cancel-in-progress: false
 jobs:
-  refresh:
+  publish:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -24,9 +22,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Refresh titles from licensed public open data
-        run: python scripts/update_jobs.py
-      - name: Build current category pages and sitemap
+      - name: Rebuild pages only from the saved list on manual request
+        if: github.event_name == 'workflow_dispatch'
         run: node scripts/build_categories.cjs
       - name: Notify opted-in readers if new roles were discovered
         if: github.event_name == 'schedule' && github.event.schedule == '17 22 * * *'
@@ -34,16 +31,16 @@ jobs:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: python scripts/send_job_alerts.py
         continue-on-error: true
-      - name: Publish new list if changed
+      - name: Publish page or notification-state changes only
         run: |
-          if git diff --quiet -- data/jobs.json data/notification-state.json index.html categories sitemap.xml && [ -z "$(git ls-files --others --exclude-standard -- categories)" ]; then
+          if git diff --quiet -- data/notification-state.json index.html categories sitemap.xml && [ -z "$(git ls-files --others --exclude-standard -- categories)" ]; then
             echo 'No changes to publish.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/jobs.json data/notification-state.json index.html categories sitemap.xml
-          git commit -m 'Refresh recently listed job titles'
+          git add data/notification-state.json index.html categories sitemap.xml
+          git commit -m 'Save notification state or rebuild manually curated pages'
           if ! git push; then
             echo 'Main branch changed during refresh; retrying safely.'
             git fetch origin main
