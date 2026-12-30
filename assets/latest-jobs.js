@@ -70,6 +70,8 @@
   [search,field].forEach(input=>input.addEventListener('input',()=>{if(ready){shown=18;render();}}));
   fetch('/data/jobs.json?v=' + Date.now(), { cache:'no-store' }).then(response=>{if(!response.ok) throw new Error('HTTP '+response.status);return response.json();}).then(data=>{
     if (!Array.isArray(data.jobs)) throw new Error('Unexpected job list');
+    // Use the entire list before filtering, including on category pages.
+    catalog?.assignPortraits?.(data.jobs.filter(Boolean));
     all = data.jobs.filter(j=>j && typeof j.title==='string' && j.title.trim() && j.title.length<220 && catalog?.directApplyUrl?.(j) && (!category || catalog?.matches(j,category)));
     all.sort((a,b)=>(b.added_at || b.posted_at || '').localeCompare(a.added_at || a.posted_at || ''));
     // Match the static homepage's featured listing, without bypassing filters.

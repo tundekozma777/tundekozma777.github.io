@@ -5,7 +5,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const {categories,bySlug,classify,matches,directApplyUrl,jobImage}=require('../assets/category-map.js');
+const {categories,bySlug,classify,matches,directApplyUrl,jobImage,assignPortraits}=require('../assets/category-map.js');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const write=(p,s)=>{const dest=path.join(root,p);fs.mkdirSync(path.dirname(dest),{recursive:true});if(!fs.existsSync(dest)||fs.readFileSync(dest,'utf8')!==s)fs.writeFileSync(dest,s);};
 const domain='https://www.tundekozma.com';
@@ -19,6 +19,16 @@ const data=JSON.parse(read('data/jobs.json'));
 if(!Array.isArray(data.jobs))throw new Error('Missing current job list');
 const jobs=data.jobs.filter(j=>j&&typeof j.title==='string'&&j.title.trim()&&j.title.length<220&&directApplyUrl(j)).sort((a,b)=>(b.posted_at||'').localeCompare(a.posted_at||'')||a.title.localeCompare(b.title));
 if(!jobs.length)throw new Error('Empty feed; refusing to replace published pages');
+// Allocate before creating category subsets. Never publish duplicate or missing art.
+const assigned = assignPortraits(jobs);
+const images = new Set();
+for (const job of jobs) {
+  const src=jobImage(job);
+  if (!src || images.has(src) || !fs.existsSync(path.join(root,src.slice(1)))) {
+    throw new Error('Add a new, unused local WebP portrait for '+job.title+' before publishing.');
+  }
+  images.add(src);
+}
 const config=JSON.parse(read('data/referral-overrides.json')).featured_job;
 function region(s,marker,html){
   const start='<!-- '+marker+'_START -->',end='<!-- '+marker+'_END -->';
@@ -84,6 +94,7 @@ function listPage(html,c){
   return html;
 }
 const home=searchMetadata(listPage(region(base,'FEATURED',featuredCard())));
+if (assigned) write('data/jobs.json',JSON.stringify(data,null,2)+'\n');
 write('index.html',home);
 for(const c of categories){
   let html=home.replace('<body>','<body data-category="'+c.slug+'">')
