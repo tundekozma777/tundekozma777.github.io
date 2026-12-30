@@ -89,7 +89,10 @@
     "d08ea0b4-d88b-4655-b041-5a41f8211a05": "https://jobs.micro1.ai/post/d08ea0b4-d88b-4655-b041-5a41f8211a05?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "84c0959f-ea1b-4bf3-8783-4d74373bb4b7": "https://jobs.micro1.ai/post/84c0959f-ea1b-4bf3-8783-4d74373bb4b7?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "1321c0ca-8187-4ac0-9393-66582395a6aa": "https://jobs.micro1.ai/post/1321c0ca-8187-4ac0-9393-66582395a6aa?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-    "dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe": "https://jobs.micro1.ai/post/dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    "dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe": "https://jobs.micro1.ai/post/dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "b50510f6-633a-445a-aa53-e52080793f6c": "https://jobs.micro1.ai/post/b50510f6-633a-445a-aa53-e52080793f6c?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "e907f607-30db-415a-9d0a-7cb7eac15cdd": "https://jobs.micro1.ai/post/e907f607-30db-415a-9d0a-7cb7eac15cdd?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "bdeb1240-b3ea-46b8-b190-423e1390333e": "https://jobs.micro1.ai/post/bdeb1240-b3ea-46b8-b190-423e1390333e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
   },
   "excluded_ids": [
     "d353632a-dbc3-4b44-b868-902c4b14bd41",
@@ -106,6 +109,36 @@
     "e7371cd3-4fb3-457d-9593-5cdb698a211f"
   ],
   "manual_jobs": [
+    {
+      "id": "b50510f6-633a-445a-aa53-e52080793f6c",
+      "title": "Enterprise Client Partner, Enterprise AI",
+      "field": "Business & Operations",
+      "pay": "$275,000–$400,000/year total compensation ($140,000–$200,000 base)",
+      "posted_at": "2026-12-30",
+      "added_at": "2026-12-30",
+      "location": "Remote, United States · Full-time",
+      "application_checked_at": "2026-12-30"
+    },
+    {
+      "id": "e907f607-30db-415a-9d0a-7cb7eac15cdd",
+      "title": "Distinguished Researcher, Research Program",
+      "field": "Science & Research",
+      "pay": "$200–$400/hr",
+      "posted_at": "2026-12-30",
+      "added_at": "2026-12-30",
+      "location": "Remote · Contract · Flexible schedule",
+      "application_checked_at": "2026-12-30"
+    },
+    {
+      "id": "bdeb1240-b3ea-46b8-b190-423e1390333e",
+      "title": "Psychiatrist",
+      "field": "Medicine",
+      "pay": "$80–$100/hr equivalent (paid per accepted task)",
+      "posted_at": "2026-12-30",
+      "added_at": "2026-12-30",
+      "location": "Remote, United States only · Part-time, asynchronous",
+      "application_checked_at": "2026-12-30"
+    },
     {
       "id": "dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe",
       "title": "Family Medicine Physician (MD)",
