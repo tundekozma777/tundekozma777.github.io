@@ -9,13 +9,6 @@
   },
   "jobs": [
     {
-      "id": "efa0949b-dd67-448b-933a-1c1ab3b5038d",
-      "title": "Paid Photo Contributor Opportunity (Siblings)",
-      "field": "Generalist",
-      "pay": "",
-      "posted_at": "2026-12-29"
-    },
-    {
       "id": "dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe",
       "title": "Family Medicine Physician (MD)",
       "field": "Medicine",
@@ -40,13 +33,6 @@
       "application_checked_at": "2026-12-29"
     },
     {
-      "id": "9cef3530-59e6-48d3-ac17-eed0f52a75e7",
-      "title": "Research Scientist (PhD) - AI Research Task Reviewer",
-      "field": "Other",
-      "pay": "$80–$110/hr",
-      "posted_at": "2026-12-29"
-    },
-    {
       "id": "84c0959f-ea1b-4bf3-8783-4d74373bb4b7",
       "title": "Software Engineer, Platform Engineering",
       "field": "Software Engineering",
@@ -55,20 +41,6 @@
       "manual": true,
       "added_at": "2026-12-29",
       "apply_url": "https://jobs.micro1.ai/post/84c0959f-ea1b-4bf3-8783-4d74373bb4b7?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "5bb2dc4b-a2c8-470c-95e2-662884daea6b",
-      "title": "Offensive Security SME",
-      "field": "Cybersecurity",
-      "pay": "$50–$200/hr",
-      "posted_at": "2026-12-29"
-    },
-    {
-      "id": "32d31941-fdf6-40c2-8a43-c83c866d75e9",
-      "title": "At-Home Video Recorder",
-      "field": "Generalist",
-      "pay": "$15–$16/hr",
-      "posted_at": "2026-12-29"
     },
     {
       "id": "1321c0ca-8187-4ac0-9393-66582395a6aa",
@@ -147,20 +119,6 @@
       "pay": "$80–$95/hr",
       "posted_at": "2026-12-28",
       "apply_url": "https://jobs.micro1.ai/post/02dcb4aa-20c7-42c1-9f15-275f34d97520?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
-    },
-    {
-      "id": "f7d162ed-30cb-4ce9-94ea-ce8e24d575ca",
-      "title": "Robotics Data Collection Specialist (California)",
-      "field": "Robotics",
-      "pay": "$20–$35/hr",
-      "posted_at": "2026-12-26"
-    },
-    {
-      "id": "e7371cd3-4fb3-457d-9593-5cdb698a211f",
-      "title": "Robotics Data Collection Specialist (CA, U.S)",
-      "field": "Robotics",
-      "pay": "$20–$40/hr (paid per task)",
-      "posted_at": "2026-12-26"
     },
     {
       "id": "cf351411-3ea6-400b-ae57-369d9b2884c5",
