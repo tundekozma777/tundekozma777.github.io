@@ -1,6 +1,5 @@
 'use strict';
 (() => {
-  const REFERRAL_URL = 'https://refer.micro1.ai/referral/jobs?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral';
   const el = (id) => document.getElementById(id);
   const list = el('jobs'), count = el('result-count'), search = el('search'), field = el('field'), more = el('more');
   el('year').textContent = String(new Date().getFullYear());
@@ -46,12 +45,11 @@
     if (job.location) info.append(text('div', job.location, 'job-date'));
     footer.append(info);
     const direct = catalog?.directApplyUrl?.(job);
-    const a = document.createElement('a'); a.href=direct||REFERRAL_URL; a.target='_blank'; a.rel='noopener noreferrer sponsored';
-    a.className='button small-button'; a.textContent=direct?'Apply Now ↗':'Browse opportunities ↗';
-    a.setAttribute('aria-label', direct ? 'Apply for ' + job.title + ' on the external platform' : 'Browse all opportunities on external platform; search for ' + job.title);
+    const a = document.createElement('a'); a.href=direct; a.target='_blank'; a.rel='noopener noreferrer sponsored';
+    a.className='button small-button'; a.textContent='Apply Now ↗';
+    a.setAttribute('aria-label', 'Apply for ' + job.title + ' on the external platform');
     const action = document.createElement('div'); action.className='job-action';
     action.append(a);
-    if (!direct) action.append(text('span', 'Search for this job title on the next page.', 'job-search-tip'));
     footer.append(action); article.append(footer); return article;
   }
   function render() {
@@ -72,7 +70,7 @@
   [search,field].forEach(input=>input.addEventListener('input',()=>{if(ready){shown=18;render();}}));
   fetch('/data/jobs.json?v=' + Date.now(), { cache:'no-store' }).then(response=>{if(!response.ok) throw new Error('HTTP '+response.status);return response.json();}).then(data=>{
     if (!Array.isArray(data.jobs)) throw new Error('Unexpected job list');
-    all = data.jobs.filter(j=>j && typeof j.title==='string' && j.title.trim() && j.title.length<220 && (!category || catalog?.matches(j,category)));
+    all = data.jobs.filter(j=>j && typeof j.title==='string' && j.title.trim() && j.title.length<220 && catalog?.directApplyUrl?.(j) && (!category || catalog?.matches(j,category)));
     all.sort((a,b)=>(b.added_at || b.posted_at || '').localeCompare(a.added_at || a.posted_at || ''));
     // Match the static homepage's featured listing, without bypassing filters.
     const featuredId = document.querySelector('.featured-job')?.dataset.jobId;

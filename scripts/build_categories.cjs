@@ -17,11 +17,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'
 const base=read('index.html');
 const data=JSON.parse(read('data/jobs.json'));
 if(!Array.isArray(data.jobs))throw new Error('Missing current job list');
-const jobs=data.jobs.filter(j=>j&&typeof j.title==='string'&&j.title.trim()&&j.title.length<220).sort((a,b)=>(b.posted_at||'').localeCompare(a.posted_at||'')||a.title.localeCompare(b.title));
+const jobs=data.jobs.filter(j=>j&&typeof j.title==='string'&&j.title.trim()&&j.title.length<220&&directApplyUrl(j)).sort((a,b)=>(b.posted_at||'').localeCompare(a.posted_at||'')||a.title.localeCompare(b.title));
 if(!jobs.length)throw new Error('Empty feed; refusing to replace published pages');
-const referral=base.match(/id="hero-referral-link" href="([^"]+)"/)?.[1];
 const config=JSON.parse(read('data/referral-overrides.json')).featured_job;
-if(!referral)throw new Error('Referral link not found in homepage');
 function region(s,marker,html){
   const start='<!-- '+marker+'_START -->',end='<!-- '+marker+'_END -->';
   const a=s.indexOf(start),b=s.indexOf(end);
@@ -61,12 +59,11 @@ function featuredCard(){
 function jobCard(j){
   const location=j.location?'<div class="job-date">'+esc(j.location)+'</div>':'';
   const title=esc(j.title), group=esc(bySlug[classify(j)]?.label||j.field||'Specialist opportunity');
-  const direct=directApplyUrl(j), target=direct?esc(direct):referral;
-  const aria=direct?'Apply for '+title+' on the external platform':'Browse all opportunities on external platform; search for '+title;
-  const actionText=direct?'Apply Now ↗':'Browse opportunities ↗';
-  const tip=direct?'':'<span class="job-search-tip">Search for this job title on the next page.</span>';
+  const target=esc(directApplyUrl(j));
+  const aria='Apply for '+title+' on the external platform';
+  const actionText='Apply Now ↗';
   const portrait='<img class="job-portrait" src="'+esc(jobImage(j))+'" alt="" width="76" height="76" loading="lazy" decoding="async">';
-  return '<article class="job"><div class="job-header">'+portrait+'<div><span class="job-type">'+group+'</span><h3>'+title+'</h3></div></div><div class="job-footer"><div><div class="job-pay'+(j.pay?'':' none')+'">'+esc(j.pay||'Check pay on platform')+'</div>'+(j.posted_at?'<div class="job-date">Listed '+esc(j.posted_at)+'</div>':'')+location+'</div><div class="job-action"><a href="'+target+'" target="_blank" rel="noopener noreferrer sponsored" class="button small-button" aria-label="'+aria+'">'+actionText+'</a>'+tip+'</div></div></article>';
+  return '<article class="job"><div class="job-header">'+portrait+'<div><span class="job-type">'+group+'</span><h3>'+title+'</h3></div></div><div class="job-footer"><div><div class="job-pay'+(j.pay?'':' none')+'">'+esc(j.pay||'Check pay on platform')+'</div>'+(j.posted_at?'<div class="job-date">Listed '+esc(j.posted_at)+'</div>':'')+location+'</div><div class="job-action"><a href="'+target+'" target="_blank" rel="noopener noreferrer sponsored" class="button small-button" aria-label="'+aria+'">'+actionText+'</a></div></div></article>';
 }
 function links(active){
   return '<a href="/#latest"'+(!active?' aria-current="page"':'')+'>All opportunities</a>'+categories.map(c=>'<a href="'+url(c)+'"'+(active===c.slug?' aria-current="page"':'')+'>'+esc(c.label)+'</a>').join('');
