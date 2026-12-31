@@ -88,7 +88,9 @@
     "b50510f6-633a-445a-aa53-e52080793f6c": "https://jobs.micro1.ai/post/b50510f6-633a-445a-aa53-e52080793f6c?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "e907f607-30db-415a-9d0a-7cb7eac15cdd": "https://jobs.micro1.ai/post/e907f607-30db-415a-9d0a-7cb7eac15cdd?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "bdeb1240-b3ea-46b8-b190-423e1390333e": "https://jobs.micro1.ai/post/bdeb1240-b3ea-46b8-b190-423e1390333e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-    "226c173d-5c47-48ae-9fe2-5c5d65261f95": "https://jobs.micro1.ai/post/226c173d-5c47-48ae-9fe2-5c5d65261f95?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    "226c173d-5c47-48ae-9fe2-5c5d65261f95": "https://jobs.micro1.ai/post/226c173d-5c47-48ae-9fe2-5c5d65261f95?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "cb1cf4fb-caee-4367-973d-863823c3415c": "https://jobs.micro1.ai/post/cb1cf4fb-caee-4367-973d-863823c3415c?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "9ca50ecf-c07e-4634-bc24-871df24907c3": "https://jobs.micro1.ai/post/9ca50ecf-c07e-4634-bc24-871df24907c3?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
   },
   "excluded_ids": [
     "d353632a-dbc3-4b44-b868-902c4b14bd41",
@@ -232,6 +234,26 @@
     "2be2c6aa-c90f-4308-85ce-9c1d04e03c30"
   ],
   "manual_jobs": [
+    {
+      "id": "cb1cf4fb-caee-4367-973d-863823c3415c",
+      "title": "U.S. Lawyer",
+      "field": "Law",
+      "pay": "$50–$100/hr",
+      "posted_at": "2026-12-31",
+      "added_at": "2026-12-31",
+      "location": "Remote · U.S. bar admission required · 3+ years in legal practice · 30+ hrs/week",
+      "application_checked_at": "2026-12-31"
+    },
+    {
+      "id": "9ca50ecf-c07e-4634-bc24-871df24907c3",
+      "title": "Senior U.S. Lawyer",
+      "field": "Law",
+      "pay": "$80–$150/hr",
+      "posted_at": "2026-12-31",
+      "added_at": "2026-12-31",
+      "location": "Remote · U.S. bar admission required · 5+ years at a law firm · 30+ hrs/week",
+      "application_checked_at": "2026-12-31"
+    },
     {
       "id": "226c173d-5c47-48ae-9fe2-5c5d65261f95",
       "title": "Dermatologist",
