@@ -2,8 +2,12 @@
 
 The owner authorized exclusively Pinterest. The Dot prepares one verified unposted candidate before each 09:00, 12:00, 15:00, 19:00 and 22:00
 slot, validates the application page (including actual pay, task-based caveats,
-location, and open application form), and generates a new 2:3 purple anime pin
-with clearly readable factual text. Never claim unspecified location or hourly
+location, and open application form), and generates an original 2:3 photorealistic
+editorial Pinterest Pin with natural colors and design-forward, role-appropriate
+remote-work settings. Rotate posture, framing, setting and action across recent
+Pins; avoid the repetitive hand-on-chin desk pose. Purple is optional. Keep the
+English job title, exact pay/basis, verified eligibility, YourNextRole and
+website address clearly readable at thumbnail size. Never claim unspecified location or hourly
 pay; no paid services or API credits. Do not copy descriptions or scrape.
 Use the official direct application page interactively, without applying.
 Prefer yesterday's listings, then today's, then the newest older still-active
