@@ -90,7 +90,8 @@
     "bdeb1240-b3ea-46b8-b190-423e1390333e": "https://jobs.micro1.ai/post/bdeb1240-b3ea-46b8-b190-423e1390333e?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "226c173d-5c47-48ae-9fe2-5c5d65261f95": "https://jobs.micro1.ai/post/226c173d-5c47-48ae-9fe2-5c5d65261f95?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "cb1cf4fb-caee-4367-973d-863823c3415c": "https://jobs.micro1.ai/post/cb1cf4fb-caee-4367-973d-863823c3415c?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-    "9ca50ecf-c07e-4634-bc24-871df24907c3": "https://jobs.micro1.ai/post/9ca50ecf-c07e-4634-bc24-871df24907c3?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+    "9ca50ecf-c07e-4634-bc24-871df24907c3": "https://jobs.micro1.ai/post/9ca50ecf-c07e-4634-bc24-871df24907c3?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    "9b685494-3b59-493b-9182-0a11777f1233": "https://jobs.micro1.ai/post/9b685494-3b59-493b-9182-0a11777f1233?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
   },
   "excluded_ids": [
     "d353632a-dbc3-4b44-b868-902c4b14bd41",
@@ -234,6 +235,16 @@
     "2be2c6aa-c90f-4308-85ce-9c1d04e03c30"
   ],
   "manual_jobs": [
+    {
+      "id": "9b685494-3b59-493b-9182-0a11777f1233",
+      "title": "Senior Fraud Prevention Engineer",
+      "field": "Software Engineering",
+      "pay": "$150,000–$200,000/year base salary",
+      "posted_at": "2027-01-01",
+      "added_at": "2027-01-01",
+      "location": "Remote · Full-time",
+      "application_checked_at": "2027-01-01"
+    },
     {
       "id": "cb1cf4fb-caee-4367-973d-863823c3415c",
       "title": "U.S. Lawyer",

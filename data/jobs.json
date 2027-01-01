@@ -1,7 +1,20 @@
 {
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-01",
   "credits_url": "https://github.com/tundekozma777/tundekozma777.github.io/blob/main/.github/JOB_DATA_CREDITS.md",
   "jobs": [
+    {
+      "id": "9b685494-3b59-493b-9182-0a11777f1233",
+      "title": "Senior Fraud Prevention Engineer",
+      "field": "Software Engineering",
+      "pay": "$150,000–$200,000/year base salary",
+      "posted_at": "2027-01-01",
+      "added_at": "2027-01-01",
+      "location": "Remote · Full-time",
+      "application_checked_at": "2027-01-01",
+      "manual": true,
+      "apply_url": "https://jobs.micro1.ai/post/9b685494-3b59-493b-9182-0a11777f1233?referralCode=32f58213-550e-4fb6-969f-ede20a0aa82d&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+      "portrait": "portrait-14"
+    },
     {
       "id": "cb1cf4fb-caee-4367-973d-863823c3415c",
       "title": "U.S. Lawyer",
