@@ -85,6 +85,9 @@ def slot_due(path, job_id):
         return due.replace(hour=15,minute=55)
     if path.name=="2026-12-29-15.json" and job_id=="ffd98004-ff80-4c36-9cf5-0b225fb46f2b":
         return due.replace(hour=16,minute=15)
+    # Explicit owner approval on Jan 1 at 11:58 Athens for one different job.
+    if path.name=="2027-01-01-12.json" and job_id=="56f60576-cc05-4348-8a6c-58b7f2b3f995":
+        return due.replace(minute=15)
     return due
 
 def same_job(title, other):
@@ -262,7 +265,7 @@ def validate_manifest(path, now, jobs, entries):
     require(verified.tzinfo is not None and dt.timedelta(0)<=now-verified<=dt.timedelta(minutes=60),"VERIFICATION_STALE")
     require(not any(same_job(m["job_title"],t) for t in LEGACY_TITLES),"LEGACY_TITLE_DUPLICATE")
     require(all(other.name==path.name or (other_data["job_id"]!=jid and not same_job(m["job_title"],other_data["job_title"])) for other,other_data in entries),"JOB_ALREADY_RESERVED")
-    require(sum(1 for other,_ in entries if other.name.startswith(due.date().isoformat()+"-"))<=DAILY_CAP,"DAILY_RESERVATIONS_LIMIT")
+    require(len({other.name for other,_ in entries if other.name.startswith(due.date().isoformat()+"-")})<=DAILY_CAP,"DAILY_RESERVATIONS_LIMIT")
     found=[j for j in jobs if j.get("id")==jid]
     require(len(found)==1,"JOB_NOT_LIVE_ON_PORTAL")
     job=found[0]
@@ -314,7 +317,9 @@ def audit_history(posts):
     # Read-only verification after each scheduled slot, including publication URL
     # and Buffer-recorded outbound destination. The agent additionally checks
     # the public Pin when available.
-    for path in sorted(QUEUE.glob("*.json")):
+    recovery=ROOT/"pinterest/recovery/2027-01-01-12.json"
+    reservations=list(QUEUE.glob("*.json"))+([recovery] if recovery.is_file() else [])
+    for path in sorted(reservations):
         if not SLOT.fullmatch(path.name):
             continue
         slot=dt.datetime.strptime(path.stem,"%Y-%m-%d-%H").replace(tzinfo=TZ)
@@ -376,6 +381,14 @@ def run():
         require(original.get("job_id")=="522b2d9c-c511-4e01-a15a-862a055620f8","RECOVERY_WRONG_JOB")
         require({k:v for k,v in original.items() if k!="verified_at"}=={k:v for k,v in replacement.items() if k!="verified_at"},"RECOVERY_CHANGED_MANIFEST")
         print("OWNER_APPROVED_RECOVERY",flush=True)
+    elif not changes and recovery_changes==["A\tpinterest/recovery/2027-01-01-12.json"]:
+        # Explicit owner-approved replacement after a verified pre-mutation duplicate block.
+        path=ROOT/"pinterest/recovery/2027-01-01-12.json"
+        original=json.loads((QUEUE/path.name).read_text())
+        replacement=json.loads(path.read_text())
+        require(original.get("job_id")=="7c7f7361-b824-4201-82b6-db147f9d140e","RECOVERY_WRONG_ORIGINAL_JOB")
+        require(replacement.get("job_id")=="56f60576-cc05-4348-8a6c-58b7f2b3f995","RECOVERY_WRONG_REPLACEMENT_JOB")
+        print("OWNER_APPROVED_JAN1_RECOVERY",flush=True)
     elif not changes:
         audit(api,cid,org); return
     else:
@@ -386,6 +399,9 @@ def run():
     # The queue audit is against main at runtime; another submit cannot replace a slot.
     print("STAGE_QUEUE_AND_FEED",flush=True)
     entries=[(x,json.loads(x.read_text())) for x in QUEUE.glob("*.json")]
+    recovery=ROOT/"pinterest/recovery/2027-01-01-12.json"
+    if recovery.is_file():
+        entries.append((recovery,json.loads(recovery.read_text())))
     jobs=json.loads(public_get(ORIGIN+"/data/jobs.json",3_000_000))["jobs"]
     now=dt.datetime.now(TZ)
     print("STAGE_MANIFEST",flush=True)
@@ -400,6 +416,10 @@ def run():
     posts=api.posts(cid,org)
     audit_history(posts)  # Reuse pre-mutation history for prior-slot verification.
     report_candidate_duplicates(jobs,posts)
+    if path==ROOT/"pinterest/recovery/2027-01-01-12.json":
+        original=json.loads((QUEUE/path.name).read_text())
+        require(duplicate(original["job_title"],posts),"RECOVERY_ORIGINAL_DUPLICATE_NOT_CONFIRMED")
+        require(not any((p.get("metadata") or {}).get("title")==original["title"] and p.get("text")==original["description"] for p in posts),"RECOVERY_ORIGINAL_ATTEMPT_EXISTS")
     require(not duplicate(m["job_title"],posts),"BUFFER_JOB_DUPLICATE")
     require(len(day_posts(posts,due.date()))<DAILY_CAP,"BUFFER_DAILY_CAP")
     # Refuse a collision with any pre-existing scheduled Pin, including manual ones.
@@ -455,4 +475,5 @@ if __name__=="__main__":
         if kind in {"HTTPError","URLError","KeyError","TypeError","ValueError","JSONDecodeError","TimeoutError","ConnectionResetError","CalledProcessError","RemoteDisconnected","OSError","AttributeError"}:
             print("DIAGNOSTIC_EXCEPTION_TYPE "+kind,flush=True)
         print("::error::UNEXPECTED_FAILURE_DO_NOT_RETRY_MUTATION");sys.exit(1)
+
 

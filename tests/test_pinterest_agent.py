@@ -91,5 +91,11 @@ class Rules(unittest.TestCase):
         self.assertEqual(a.slot_due(pathlib.Path('2026-12-28-15.json'),'other').minute,0)
         self.assertEqual(a.slot_due(pathlib.Path('2026-12-29-15.json'),jid).minute,0)
         self.assertEqual(a.slot_due(pathlib.Path('2026-12-28-19.json'),jid).minute,0)
+    def test_jan1_one_time_replacement(self):
+        jid='56f60576-cc05-4348-8a6c-58b7f2b3f995'
+        self.assertEqual(a.slot_due(pathlib.Path('2027-01-01-12.json'),jid).strftime('%H:%M'),'12:15')
+        self.assertEqual(a.slot_due(pathlib.Path('2027-01-01-12.json'),'other').strftime('%H:%M'),'12:00')
+        self.assertEqual(a.slot_due(pathlib.Path('2027-01-02-12.json'),jid).strftime('%H:%M'),'12:00')
 if __name__=='__main__':unittest.main()
+
 
