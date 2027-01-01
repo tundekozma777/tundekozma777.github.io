@@ -14,7 +14,8 @@ private library alcoves, lounges, studios and desks away from windows. Vary
 wide shots, overhead framing, close-up details and occasional no-person scenes.
 Use off-camera or lamp lighting. Respect privacy and location eligibility.
 Occasionally feature iconic destinations such as Paris, Dubai, London or New
-York in varied outdoor or private-workspace scenes only when the verified role
+York's Central Park, and beautiful beaches or coastal terraces in varied
+outdoor or private-workspace scenes only when the verified role
 permits work there. If eligible countries are unspecified, use non-identifiable
 settings. Do not equate illustrative locations with actual employer workplaces
 or promise that an applicant can work from anywhere.
