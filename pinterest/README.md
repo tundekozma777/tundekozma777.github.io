@@ -4,8 +4,16 @@ The owner authorized exclusively Pinterest. The Dot prepares one verified unpost
 slot, validates the application page (including actual pay, task-based caveats,
 location, and open application form), and generates an original 2:3 photorealistic
 editorial Pinterest Pin with natural colors and design-forward, role-appropriate
-remote-work settings. Rotate posture, framing, setting and action across recent
-Pins; avoid the repetitive hand-on-chin desk pose. Purple is optional. Keep the
+remote-work settings. Compare the last five Pins; rotate posture, framing,
+location, visual motif and layout. Avoid the repetitive hand-on-chin desk pose.
+Per the owner's Jan 1 feedback, the next five new Pins must not show visible
+windows or people working beside them. Afterwards use window-side scenes no
+more than once per rolling five Pins, never consecutively. Alternate beautiful
+courtyards, garden terraces, cafés and coworking settings when appropriate, or
+private library alcoves, lounges, studios and desks away from windows. Vary
+wide shots, overhead framing, close-up details and occasional no-person scenes.
+Use off-camera or lamp lighting. Respect privacy and location eligibility.
+Purple is optional. Keep the
 English job title, exact pay/basis, verified eligibility, YourNextRole and
 website address clearly readable at thumbnail size. Never claim unspecified location or hourly
 pay; no paid services or API credits. Do not copy descriptions or scrape.
