@@ -17,6 +17,15 @@ class Rules(unittest.TestCase):
     def test_dedup(self):
         self.assertTrue(a.duplicate('ML Engineer',[{'metadata':{'title':'Hiring: ML Engineer | $60/hour'}}]))
         self.assertFalse(a.duplicate('ML Engineer',[{'metadata':{'title':'Data Scientist'}}]))
+    def test_duplicate_candidate_ids(self):
+        one='00000000-0000-0000-0000-000000000001'
+        two='00000000-0000-0000-0000-000000000002'
+        jobs=[{'id':one,'title':'Senior Accounting Expert (CPA/EA)'},
+              {'id':two,'title':'Pediatric Clinician'},
+              {'id':'not-a-public-uuid','title':'Senior Accounting Expert (CPA/EA)'},
+              {'id':one,'title':'Senior Accounting Expert (CPA/EA)'}]
+        posts=[{'metadata':{'title':'Hiring: Senior Accounting Expert (CPA/EA) | Remote'},'text':'not logged'}]
+        self.assertEqual(a.duplicate_candidate_ids(jobs,posts),[one])
     def test_daily_cap(self):
         d=dt.date(2026,12,27)
         rows=[{'id':'1','status':'sent','sentAt':'2026-12-26T23:00:00Z'},{'id':'2','status':'scheduled','dueAt':'2026-12-27T17:00:00Z'},{'id':'3','status':'draft','createdAt':'2026-12-27T17:00:00Z'}]
@@ -83,3 +92,4 @@ class Rules(unittest.TestCase):
         self.assertEqual(a.slot_due(pathlib.Path('2026-12-29-15.json'),jid).minute,0)
         self.assertEqual(a.slot_due(pathlib.Path('2026-12-28-19.json'),jid).minute,0)
 if __name__=='__main__':unittest.main()
+

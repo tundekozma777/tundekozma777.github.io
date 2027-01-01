@@ -98,6 +98,17 @@ def duplicate(title, posts):
             return True
     return False
 
+def duplicate_candidate_ids(jobs, posts):
+    """Expose only public feed UUIDs that would fail the existing duplicate
+    guard. Never output private Buffer post text, metadata or credentials."""
+    return sorted({j["id"] for j in jobs
+                   if isinstance(j, dict) and isinstance(j.get("id"), str)
+                   and UUID.fullmatch(j["id"]) and isinstance(j.get("title"), str)
+                   and duplicate(j["title"], posts)})
+
+def report_candidate_duplicates(jobs, posts):
+    print("PREFLIGHT_DUPLICATE_JOB_IDS "+json.dumps(duplicate_candidate_ids(jobs,posts)),flush=True)
+
 def day_posts(posts, day):
     ids = set()
     for p in posts:
@@ -290,6 +301,11 @@ def audit(api,cid,org):
     else:
         print("PREVIOUS_PIN_NOT_IN_BUFFER_HISTORY")
     audit_history(posts)
+    try:
+        jobs=json.loads(public_get(ORIGIN+"/data/jobs.json",3_000_000))["jobs"]
+        report_candidate_duplicates(jobs,posts)
+    except Exception:
+        print("PREFLIGHT_DUPLICATES_UNAVAILABLE",flush=True)
 
 
 def audit_history(posts):
@@ -383,6 +399,7 @@ def run():
     print("STAGE_HISTORY_AND_CAP",flush=True)
     posts=api.posts(cid,org)
     audit_history(posts)  # Reuse pre-mutation history for prior-slot verification.
+    report_candidate_duplicates(jobs,posts)
     require(not duplicate(m["job_title"],posts),"BUFFER_JOB_DUPLICATE")
     require(len(day_posts(posts,due.date()))<DAILY_CAP,"BUFFER_DAILY_CAP")
     # Refuse a collision with any pre-existing scheduled Pin, including manual ones.
@@ -438,3 +455,4 @@ if __name__=="__main__":
         if kind in {"HTTPError","URLError","KeyError","TypeError","ValueError","JSONDecodeError","TimeoutError","ConnectionResetError","CalledProcessError","RemoteDisconnected","OSError","AttributeError"}:
             print("DIAGNOSTIC_EXCEPTION_TYPE "+kind,flush=True)
         print("::error::UNEXPECTED_FAILURE_DO_NOT_RETRY_MUTATION");sys.exit(1)
+
