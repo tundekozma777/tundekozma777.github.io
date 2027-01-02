@@ -96,6 +96,63 @@ class Rules(unittest.TestCase):
         self.assertEqual(a.slot_due(pathlib.Path('2027-01-01-12.json'),jid).strftime('%H:%M'),'12:15')
         self.assertEqual(a.slot_due(pathlib.Path('2027-01-01-12.json'),'other').strftime('%H:%M'),'12:00')
         self.assertEqual(a.slot_due(pathlib.Path('2027-01-02-12.json'),jid).strftime('%H:%M'),'12:00')
+class BlogRules(unittest.TestCase):
+    def setUp(self):
+        self.now=dt.datetime(2027,1,2,11,30,tzinfo=a.TZ)
+        self.m={"kind":"blog","blog_slug":"prepare-for-an-ai-interview",
+                "blog_title":"Preparing for an AI interview",
+                "verified_at":self.now.isoformat(),"title":"How to Prepare for an AI Interview",
+                "description":"Practical rehearsal tips. Read the guide on YourNextRole.",
+                "alt":"A professional practices an interview.","image_sha256":"a"*64}
+        self.url=a.ORIGIN+"/blog/prepare-for-an-ai-interview/"
+    def test_blog_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=pathlib.Path(tmp)/"2027-01-02-12.json"; p.write_text(json.dumps(self.m))
+            self.assertEqual(a.validate_manifest(p,self.now,[],[(p,self.m)])[2:],(self.url,"career-blog"))
+            with self.assertRaisesRegex(a.Blocked,"BLOG_ALREADY_RESERVED_TODAY"):
+                a.validate_manifest(p,self.now,[],[(p,self.m),(p.with_name("2027-01-02-09.json"),self.m)])
+            with self.assertRaisesRegex(a.Blocked,"BLOG_RECENTLY_RESERVED"):
+                a.validate_manifest(p,self.now,[],[(p,self.m),(p.with_name("2027-01-01-09.json"),self.m)])
+            self.m["blog_slug"]="../jobs"
+            p.write_text(json.dumps(self.m))
+            with self.assertRaisesRegex(a.Blocked,"BLOG_SLUG_INVALID"):
+                a.validate_manifest(p,self.now,[],[(p,self.m)])
+    def test_live_blog_verification(self):
+        good=f'<link rel="canonical" href="{self.url}"><h1>{self.m["blog_title"]}</h1><script>{{"@type":"BlogPosting"}}</script>'.encode()
+        a.verify_blog_page(good,self.url,self.m["blog_title"])
+        with self.assertRaisesRegex(a.Blocked,"BLOG_PAGE_NOT_VERIFIED"):
+            a.verify_blog_page(good,self.url,"different")
+        with self.assertRaisesRegex(a.Blocked,"BLOG_PAGE_NOT_VERIFIED"):
+            a.verify_blog_page(good,a.ORIGIN+"/blog/wrong/",self.m["blog_title"])
+    def test_mix_and_board(self):
+        rows=[{"id":str(i),"status":"sent","dueAt":"2027-01-02T10:00:00+02:00","metadata":{"url":a.ORIGIN+"/categories/creative-jobs/"}} for i in range(4)]
+        self.assertFalse(a.safe_mix({"job_id":"test"},rows,self.now.date()))
+        self.assertTrue(a.safe_mix(self.m,rows,self.now.date()))
+        blog={"id":"b","status":"sent","dueAt":"2027-01-02T09:00:00+02:00","metadata":{"url":self.url}}
+        self.assertFalse(a.safe_mix(self.m,[blog],self.now.date()))
+        self.assertTrue(a.safe_mix({"job_id":"test"},[blog]+rows[:3],self.now.date()))
+        self.assertFalse(a.safe_mix({"job_id":"test"},[blog]+rows,self.now.date()))
+        self.assertEqual(a.choose_board({"1":"Career Advice","2":"Legal Jobs"},"career-blog"),"1")
+    def test_blog_duplicate_cooldown(self):
+        p={"id":"1","status":"sent","sentAt":"2026-12-26T09:00:00+02:00","metadata":{"url":self.url,"title":"Previous angle"},"text":"Different description"}
+        self.assertFalse(a.blog_duplicate(self.m,[p],self.now.date()))
+        p["sentAt"]="2027-01-01T09:00:00+02:00"
+        self.assertTrue(a.blog_duplicate(self.m,[p],self.now.date()))
+        p["sentAt"]="2026-12-26T09:00:00+02:00"; p["status"]="draft"
+        self.assertTrue(a.blog_duplicate(self.m,[p],self.now.date()))
+        self.assertFalse(a.post_duplicate({"job_title":"AI Interview"},[p],self.now.date()))
+    def test_blog_reservation_does_not_break_job(self):
+        jid="00000000-0000-0000-0000-000000000001"
+        job={"id":jid,"title":"Test Role","pay":"$20/hr","added_at":"2027-01-01","apply_url":"https://example.com/post/"+jid}
+        m={"job_id":jid,"job_title":"Test Role","pay":"$20/hr","region":"Remote",
+           "verified_at":self.now.isoformat(),"title":"Test Role","description":"Test Role $20/hr Remote",
+           "alt":"Test Role","image_sha256":"a"*64}
+        with tempfile.TemporaryDirectory() as tmp:
+            p=pathlib.Path(tmp)/"2027-01-02-12.json";p.write_text(json.dumps(m))
+            entries=[(p,m),(p.with_name("2027-01-02-09.json"),self.m)]
+            with patch.object(a.subprocess,"check_output",return_value="engineering-jobs"):
+                self.assertEqual(a.validate_manifest(p,self.now,[job],entries)[3],"engineering-jobs")
 if __name__=='__main__':unittest.main()
+
 
 

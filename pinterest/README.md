@@ -67,3 +67,41 @@ category rather than the homepage. No modifications to job feed or site layout.
 Buffer's documented Pinterest metadata supports board, title, URL, not
 native topic tags. Relevant hashtags may be included in the description.
 Keep all credentials in GitHub Actions Secrets; never retrieve or print them.
+
+
+## Career Blog Pins (owner request, Jan 2, 2027)
+
+Starting Jan 3, the first (09:00 Athens) slot promotes an article in the
+Career Blog, followed by up to four job Pins at 12:00, 15:00, 19:00 and
+22:00. Jan 2's 09:00 job was already scheduled, so the first blog Pin
+can take the next free ordinary slot after the owner approves the preview.
+Do not reserve any blog Pin before that initial image approval. Use the
+same five-slot publisher, cap and immutable queue; no extra posts.
+The combined Buffer history and queue enforce at most four jobs and one
+blog Pin per Athens day. A failed or uncertain reservation is not retried.
+
+Blog manifests have a separate exact schema:
+```json
+{
+  "kind": "blog",
+  "blog_slug": "prepare-for-an-ai-interview",
+  "blog_title": "<exact live article H1>",
+  "verified_at": "<actual ISO-8601 datetime with timezone>",
+  "title": "<English Pinterest SEO title <=100 chars>",
+  "description": "<English truthful article summary, Read the guide CTA and focused hashtags <=500 chars>",
+  "alt": "<accurate English alt text <=500 chars>",
+  "image_sha256": "<sha256 of JPG bytes>"
+}
+```
+Blog-specific JPG path: `assets/pinterest/auto/blog-YYYY-MM-DD-HH.jpg`.
+Commit in the same atomic reservation as for job Pins. Verify the article's
+public canonical URL, exact H1 and BlogPosting markup; links go straight
+to the exact article. The Career Blog & Advice board uses the existing
+safe board-matching/creation flow. Audit logs identify blog reservations
+as `blog:<slug>`; job preflight should ignore blog manifests in job ID and
+title matching, but count them in the overall daily cap. Prefer articles
+never promoted before; only reuse an article after at least six days,
+with a truly distinct Pin and new angle/copy, never on a questionable
+or unsent prior reservation. Modern photorealistic magazine-style imagery
+with readable English headline and Read the guide CTA, no pay or location
+claim, no source marketplace branding. Keep the varied visual direction.

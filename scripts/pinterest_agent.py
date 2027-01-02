@@ -5,6 +5,7 @@ added to main on its first push attempt can schedule one post.
 """
 import datetime as dt
 import hashlib
+import html
 import http.client
 import json
 import os
@@ -30,7 +31,11 @@ LEGACY_TITLES = ["Medical Coder (CCS / CIC)", "Remote Business Analyst, Excel an
 UUID = re.compile(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}")
 SLOT = re.compile(r"\d{4}-\d{2}-\d{2}-(?:" + "|".join(f"{h:02d}" for h in sorted(SLOTS)) + r")\.json")
 BANNED = re.compile(r"micro1|referral|commission", re.I)
+BLOG_SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+BLOG_START = dt.date(2027,1,2)
+BLOG_REPEAT_DAYS = 6
 BOARDS = {
+    "career-blog": ("Career Blog & Advice", r"\b(career blog|career advice|career tips|interview tips)\b"),
     "ai-training-jobs": ("AI Training & Data Jobs", r"\b(ai|data|machine learning)\b"),
     "software-engineering-jobs": ("Software Engineering Jobs", r"\b(software|programming|developer|cybersecurity)\b"),
     "engineering-jobs": ("Engineering & Robotics Jobs", r"\b(engineering|robotics|cad|mechanical)\b"),
@@ -107,7 +112,7 @@ def duplicate_candidate_ids(jobs, posts):
     return sorted({j["id"] for j in jobs
                    if isinstance(j, dict) and isinstance(j.get("id"), str)
                    and UUID.fullmatch(j["id"]) and isinstance(j.get("title"), str)
-                   and duplicate(j["title"], posts)})
+                   and duplicate(j["title"], [p for p in posts if not is_blog_destination((p.get("metadata") or {}).get("url"))])})
 
 def report_candidate_duplicates(jobs, posts):
     print("PREFLIGHT_DUPLICATE_JOB_IDS "+json.dumps(duplicate_candidate_ids(jobs,posts)),flush=True)
@@ -245,16 +250,90 @@ def board_id(api,cid,cat):
     name=BOARDS[cat][0]
     # Explicitly approved by the owner; never retry an uncertain create.
     reply=board_api.call(BOARD_CREATE,input={"channelId":cid,"name":name,
-        "description":"Explore recently listed career opportunities. Check pay, location requirements and application details on YourNextRole."})["createPinterestBoard"]
+        "description":("Career advice, interview preparation and remote-work guides from YourNextRole." if cat=="career-blog" else "Explore recently listed career opportunities. Check pay, location requirements and application details on YourNextRole.")})["createPinterestBoard"]
     require(reply["__typename"]=="CreatePinterestBoardSuccess","BOARD_CREATE_NOT_CONFIRMED")
     bid=reply["board"]["serviceId"]
     require(api.boards(cid).get(bid)==name,"BOARD_NOT_VERIFIED")
     print("BOARD_CREATED_VERIFIED")
     return bid
 
+def is_blog(m):
+    return m.get("kind") == "blog"
+
+def entry_id(m):
+    return "blog:"+m["blog_slug"] if is_blog(m) else m["job_id"]
+
+def blog_url(slug):
+    require(isinstance(slug,str) and BLOG_SLUG.fullmatch(slug) and len(slug)<=100,"BLOG_SLUG_INVALID")
+    return ORIGIN+"/blog/"+slug+"/"
+
+def is_blog_destination(url):
+    u=urlsplit(url or "")
+    return u.hostname in {"www.tundekozma.com","tundekozma.com","yournextrole.us","www.yournextrole.us"} and bool(re.fullmatch(r"/blog/[a-z0-9]+(?:-[a-z0-9]+)*/?",u.path))
+
+def blog_duplicate(m, posts, day):
+    path=urlsplit(blog_url(m["blog_slug"])).path.rstrip("/")
+    for p in posts:
+        md=p.get("metadata") or {}
+        u=md.get("url") or ""
+        if not is_blog_destination(u) or urlsplit(u).path.rstrip("/")!=path:
+            continue
+        if normalized(md.get("title",""))==normalized(m["title"]) or normalized(p.get("text",""))==normalized(m["description"]):
+            return True
+        stamp=p.get("sentAt") or p.get("dueAt")
+        if p.get("status")!="sent" or not stamp or (day-instant(stamp).astimezone(TZ).date()).days<BLOG_REPEAT_DAYS:
+            return True
+    return False
+
+def post_duplicate(m, posts, day):
+    # Blog advice is not a job advertisement; keep the existing job title
+    # matching on actual job posts, but never treat a blog as a job duplicate.
+    if is_blog(m):
+        return blog_duplicate(m,posts,day)
+    return duplicate(m["job_title"],[p for p in posts if not is_blog_destination((p.get("metadata") or {}).get("url"))])
+
+def blog_posts_today(posts, day):
+    return day_posts([p for p in posts if is_blog_destination((p.get("metadata") or {}).get("url"))],day)
+
+def safe_mix(m, posts, day):
+    posted=day_posts(posts,day)
+    blogs=blog_posts_today(posts,day)
+    return len(posted)<DAILY_CAP and (not blogs if is_blog(m) else len(posted-blogs)<4 if day>=BLOG_START else True)
+
+def validate_blog_manifest(path, now, entries, m):
+    require(set(m)=={"kind","blog_slug","blog_title","verified_at","title","description","alt","image_sha256"},"BLOG_MANIFEST_FIELDS_INVALID")
+    require(all(isinstance(x,str) and x.strip() for x in m.values()),"EMPTY_MANIFEST_FIELD")
+    target=blog_url(m["blog_slug"])
+    due=slot_due(path,entry_id(m))
+    require(due.date()==now.date() and due.date()>=BLOG_START and dt.timedelta(minutes=4)<=due-now<=dt.timedelta(minutes=50),"SLOT_NOT_CURRENT_OR_TOO_LATE")
+    verified=instant(m["verified_at"])
+    require(verified.tzinfo is not None and dt.timedelta(0)<=now-verified<=dt.timedelta(minutes=60),"VERIFICATION_STALE")
+    require(len({other.name for other,_ in entries if other.name.startswith(due.date().isoformat()+"-")})<=DAILY_CAP,"DAILY_RESERVATIONS_LIMIT")
+    for other,data in entries:
+        if other.name==path.name or not is_blog(data):
+            continue
+        prev=dt.date.fromisoformat(other.stem[:10])
+        require(prev!=due.date(),"BLOG_ALREADY_RESERVED_TODAY")
+        if data.get("blog_slug")==m["blog_slug"]:
+            require((due.date()-prev).days>=BLOG_REPEAT_DAYS,"BLOG_RECENTLY_RESERVED")
+            require(normalized(data.get("title",""))!=normalized(m["title"]) and normalized(data.get("description",""))!=normalized(m["description"]),"BLOG_COPY_DUPLICATE")
+    require(1<=len(m["title"])<=100 and 1<=len(m["description"])<=500 and 1<=len(m["alt"])<=500,"PIN_LENGTH_INVALID")
+    require(not BANNED.search(" ".join([m["title"],m["description"],m["alt"]])),"FORBIDDEN_MARKETING_TEXT")
+    require(re.fullmatch(r"[a-f0-9]{64}",m["image_sha256"]),"IMAGE_HASH_INVALID")
+    return m,due,target,"career-blog"
+
+def verify_blog_page(data, target, title):
+    source=data.decode("utf-8")
+    headings=re.findall(r"<h1(?:\s[^>]*)?>(.*?)</h1>",source,re.I|re.S)
+    h1=[html.unescape(re.sub(r"<[^>]*>","",x)).strip() for x in headings]
+    canon=re.findall(r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)["\']',source,re.I)
+    require(len(h1)==1 and h1[0]==title and canon==[target] and re.search(r'"@type"\s*:\s*"BlogPosting"',source),"BLOG_PAGE_NOT_VERIFIED")
+
 def validate_manifest(path, now, jobs, entries):
     require(SLOT.fullmatch(path.name),"INVALID_SLOT_FILE")
     m=json.loads(path.read_text())
+    if is_blog(m):
+        return validate_blog_manifest(path,now,entries,m)
     require(set(m)=={"job_id","job_title","pay","region","verified_at","title","description","alt","image_sha256"},"MANIFEST_FIELDS_INVALID")
     require(all(isinstance(x,str) and x.strip() for x in m.values()),"EMPTY_MANIFEST_FIELD")
     jid=m["job_id"]
@@ -264,8 +343,10 @@ def validate_manifest(path, now, jobs, entries):
     verified=instant(m["verified_at"])
     require(verified.tzinfo is not None and dt.timedelta(0)<=now-verified<=dt.timedelta(minutes=60),"VERIFICATION_STALE")
     require(not any(same_job(m["job_title"],t) for t in LEGACY_TITLES),"LEGACY_TITLE_DUPLICATE")
-    require(all(other.name==path.name or (other_data["job_id"]!=jid and not same_job(m["job_title"],other_data["job_title"])) for other,other_data in entries),"JOB_ALREADY_RESERVED")
+    require(all(other.name==path.name or is_blog(other_data) or (other_data["job_id"]!=jid and not same_job(m["job_title"],other_data["job_title"])) for other,other_data in entries),"JOB_ALREADY_RESERVED")
     require(len({other.name for other,_ in entries if other.name.startswith(due.date().isoformat()+"-")})<=DAILY_CAP,"DAILY_RESERVATIONS_LIMIT")
+    if due.date()>=BLOG_START:
+        require(len({other.name for other,data in entries if other.name.startswith(due.date().isoformat()+"-") and not is_blog(data)})<=4,"DAILY_JOB_RESERVATIONS_LIMIT")
     found=[j for j in jobs if j.get("id")==jid]
     require(len(found)==1,"JOB_NOT_LIVE_ON_PORTAL")
     job=found[0]
@@ -328,15 +409,15 @@ def audit_history(posts):
         m=json.loads(path.read_text())
         matching=[p for p in posts if (p.get("metadata") or {}).get("title")==m["title"] and p.get("text")==m["description"]]
         if len(matching)!=1:
-            print("PIN_AUDIT "+path.stem+" "+m["job_id"]+" status=not_unique_or_missing")
+            print("PIN_AUDIT "+path.stem+" "+entry_id(m)+" status=not_unique_or_missing")
             continue
         p=matching[0]
         dest=(p.get("metadata") or {}).get("url") or ""
         link=p.get("externalLink") or ""
         if not re.fullmatch(r"https://(?:[a-z0-9-]+\.)?pinterest\.com/pin/[0-9]+/?",link):
             link="unverified"
-        ok=urlsplit(dest).hostname=="www.tundekozma.com"
-        print("PIN_AUDIT "+path.stem+" "+m["job_id"]+" status="+p["status"]+" destination="+("own_site" if ok else "unverified")+" link="+link)
+        ok=(dest==blog_url(m["blog_slug"]) if is_blog(m) else urlsplit(dest).hostname=="www.tundekozma.com")
+        print("PIN_AUDIT "+path.stem+" "+entry_id(m)+" status="+p["status"]+" destination="+("own_site" if ok else "unverified")+" link="+link)
 
 
 def recent_due_reservation(paths, now):
@@ -407,8 +488,10 @@ def run():
     print("STAGE_MANIFEST",flush=True)
     m,due,target,cat=validate_manifest(path,now,jobs,entries)
     print("STAGE_CATEGORY_AND_IMAGE",flush=True)
-    public_get(target.split("#")[0],1_000_000)
-    imgpath="assets/pinterest/auto/"+m["job_id"]+".jpg"
+    data=public_get(target.split("#")[0],1_000_000)
+    if is_blog(m):
+        verify_blog_page(data,target,m["blog_title"])
+    imgpath="assets/pinterest/auto/"+("blog-"+path.stem if is_blog(m) else m["job_id"])+".jpg"
     image=RAW+"/"+sha+"/"+imgpath
     image_bytes=public_get(image,3_000_000)
     require(image_bytes[:3]==b"\xff\xd8\xff" and hashlib.sha256(image_bytes).hexdigest()==m["image_sha256"],"IMAGE_NOT_VERIFIED")
@@ -420,8 +503,8 @@ def run():
         original=json.loads((QUEUE/path.name).read_text())
         require(duplicate(original["job_title"],posts),"RECOVERY_ORIGINAL_DUPLICATE_NOT_CONFIRMED")
         require(not any((p.get("metadata") or {}).get("title")==original["title"] and p.get("text")==original["description"] for p in posts),"RECOVERY_ORIGINAL_ATTEMPT_EXISTS")
-    require(not duplicate(m["job_title"],posts),"BUFFER_JOB_DUPLICATE")
-    require(len(day_posts(posts,due.date()))<DAILY_CAP,"BUFFER_DAILY_CAP")
+    require(not post_duplicate(m,posts,due.date()),"BUFFER_BLOG_DUPLICATE" if is_blog(m) else "BUFFER_JOB_DUPLICATE")
+    require(safe_mix(m,posts,due.date()),"BUFFER_DAILY_CAP_OR_MIX")
     # Refuse a collision with any pre-existing scheduled Pin, including manual ones.
     require(not any(p.get("dueAt") and p["status"] in {"scheduled","sending","sent"} and abs((instant(p["dueAt"])-due).total_seconds())<60 for p in posts),"BUFFER_SLOT_OCCUPIED")
     print("STAGE_BOARD",flush=True)
@@ -447,7 +530,7 @@ def run():
     require(due-dt.datetime.now(TZ)>=dt.timedelta(minutes=3),"SLOT_TOO_CLOSE_DRAFT_ONLY")
     # Re-check all observable posts immediately before scheduling.
     posts=api.posts(cid,org)
-    require(len(day_posts(posts,due.date()))<DAILY_CAP and not duplicate(m["job_title"],[x for x in posts if x["id"]!=pid]),"FINAL_CAP_OR_DUPLICATE_DRAFT_ONLY")
+    require(safe_mix(m,posts,due.date()) and not post_duplicate(m,[x for x in posts if x["id"]!=pid],due.date()),"FINAL_CAP_OR_DUPLICATE_DRAFT_ONLY")
     require(not any(p.get("dueAt") and p["status"] in {"scheduled","sending","sent"} and abs((instant(p["dueAt"])-due).total_seconds())<60 for p in posts),"FINAL_SLOT_OCCUPIED")
     print("SCHEDULE_ONE_VERIFIED_DRAFT",flush=True)
     try:
@@ -462,7 +545,7 @@ def run():
         success(api.call(EDIT,input={"id":pid,"saveToDraft":True})["editPost"],"UNSCHEDULE")
         require(api.post(pid)["status"]=="draft","UNSCHEDULE_NOT_VERIFIED")
     require(good,"SCHEDULE_NOT_VERIFIED_DO_NOT_RETRY")
-    print("PIN_SCHEDULED_VERIFIED "+due.isoformat()+" "+m["job_id"],flush=True)
+    print("PIN_SCHEDULED_VERIFIED "+due.isoformat()+" "+entry_id(m),flush=True)
 
 if __name__=="__main__":
     try:
@@ -475,5 +558,6 @@ if __name__=="__main__":
         if kind in {"HTTPError","URLError","KeyError","TypeError","ValueError","JSONDecodeError","TimeoutError","ConnectionResetError","CalledProcessError","RemoteDisconnected","OSError","AttributeError"}:
             print("DIAGNOSTIC_EXCEPTION_TYPE "+kind,flush=True)
         print("::error::UNEXPECTED_FAILURE_DO_NOT_RETRY_MUTATION");sys.exit(1)
+
 
 
