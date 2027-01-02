@@ -1,7 +1,3 @@
-/* Generate crawlable category pages and sitemap from the current title/pay-only feed.
- * Build from the saved data/jobs.json only; do not import external listings.
- * No individual job pages or JobPosting schema; collection metadata only; owner-supplied links can target individual roles.
- */
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
@@ -11,10 +7,12 @@ const write=(p,s)=>{const dest=path.join(root,p);fs.mkdirSync(path.dirname(dest)
 const domain='https://www.tundekozma.com';
 const brand='YourNextRole';
 const homeTitle='Remote Jobs & AI Training Opportunities | '+brand;
-const homeDescription='YourNextRole is an independent job directory. Browse recently listed AI training, software, healthcare and other opportunities with published pay and links to apply.';
+const homeDescription='Compare remote jobs by location, pay and qualifications. Read independent role summaries and practical career articles before you apply.';
 const url=c=>'/categories/'+c.slug+'/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const base=read('index.html');
+const notes=JSON.parse(read('data/role-notes.json'));
+const rolePath=j=>'/jobs/'+notes[j.id].slug+'/';
 const data=JSON.parse(read('data/jobs.json'));
 if(!Array.isArray(data.jobs))throw new Error('Missing current job list');
 const jobs=data.jobs.filter(j=>j&&typeof j.title==='string'&&j.title.trim()&&j.title.length<220&&directApplyUrl(j)).sort((a,b)=>(b.posted_at||'').localeCompare(a.posted_at||'')||a.title.localeCompare(b.title));
@@ -29,6 +27,12 @@ for (const job of jobs) {
   }
   images.add(src);
 }
+for(const j of jobs){
+ const note=notes[j.id];
+ if(!note || !/^[a-z0-9-]+$/.test(note.slug) || !note.summary || !note.fit || !note.tip) throw Error('A reviewed entry is required in data/role-notes.json for '+j.title);
+ j.detail_path=rolePath(j);
+ j.location=note.setting||j.location;
+}
 const config=JSON.parse(read('data/referral-overrides.json')).featured_job;
 function region(s,marker,html){
   const start='<!-- '+marker+'_START -->',end='<!-- '+marker+'_END -->';
@@ -36,7 +40,7 @@ function region(s,marker,html){
   if(a<0||b<a)throw new Error('Missing '+marker+' markers');
   return s.slice(0,a+start.length)+html+s.slice(b);
 }
-// The site contains a directory, not the full original job advertisements.
+// Directory metadata; each posting has an independent editorial summary.
 function searchMetadata(html,c){
   const href=domain+(c?url(c):'/');
   const title=c?c.heading+' | '+brand:homeTitle;
@@ -63,17 +67,17 @@ function featuredCard(){
   if(!/^\/assets\/[a-z0-9-]+\.webp$/.test(config.image||'') || !fs.existsSync(path.join(root,config.image.slice(1)))) {
     throw new Error('Configured featured job image missing or invalid; refusing to replace published pages');
   }
-  const details=[config.work_arrangement,config.commitment].filter(x=>typeof x==='string'&&x.trim()).map(esc).join(' · ');
-  return '<a class="featured-job" data-job-id="'+esc(j.id)+'" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer sponsored" aria-label="Apply for featured job: '+esc(j.title)+' on the external platform"><span class="featured-label">Featured job</span><img class="featured-image" src="'+esc(config.image)+'" alt="'+esc(j.title)+' — '+esc(j.pay||'Check pay on platform')+'" width="1200" height="800" fetchpriority="high"><span class="featured-info"><span><span class="featured-pay">'+esc(j.pay||'Check pay on platform')+'</span><span class="featured-details">'+details+'</span></span><span class="button featured-cta">Apply Now ↗</span></span></a>';
+  const featuredMeta=[config.work_arrangement,config.commitment].filter(x=>typeof x==='string'&&x.trim()).map(esc).join(' · ');
+  return '<a class="featured-job" data-job-id="'+esc(j.id)+'" href="'+esc(rolePath(j))+'" aria-label="View featured job: '+esc(j.title)+'"><span class="featured-label">Featured job</span><img class="featured-image" src="'+esc(config.image)+'" alt="'+esc(j.title)+' — '+esc(j.pay||'Check pay on platform')+'" width="1200" height="800" fetchpriority="high"><span class="featured-info"><span><span class="featured-pay">'+esc(j.pay||'Check pay on platform')+'</span><span class="featured-details">'+featuredMeta+'</span></span><span class="button featured-cta">View Job Details</span></span></a>';
 }
 function jobCard(j){
   const location=j.location?'<div class="job-date">'+esc(j.location)+'</div>':'';
   const title=esc(j.title), group=esc(bySlug[classify(j)]?.label||j.field||'Specialist opportunity');
-  const target=esc(directApplyUrl(j));
-  const aria='Apply for '+title+' on the external platform';
-  const actionText='Apply Now ↗';
+  const target=esc(rolePath(j));
+  const aria='View job details for '+title+'';
+  const actionText='View Job Details';
   const portrait='<img class="job-portrait" src="'+esc(jobImage(j))+'" alt="" width="76" height="76" loading="lazy" decoding="async">';
-  return '<article class="job"><div class="job-header">'+portrait+'<div><span class="job-type">'+group+'</span><h3>'+title+'</h3></div></div><div class="job-footer"><div><div class="job-pay'+(j.pay?'':' none')+'">'+esc(j.pay||'Check pay on platform')+'</div>'+(j.posted_at?'<div class="job-date">Listed '+esc(j.posted_at)+'</div>':'')+location+'</div><div class="job-action"><a href="'+target+'" target="_blank" rel="noopener noreferrer sponsored" class="button small-button" aria-label="'+aria+'">'+actionText+'</a></div></div></article>';
+  return '<article class="job"><div class="job-header">'+portrait+'<div><span class="job-type">'+group+'</span><h3>'+title+'</h3></div></div><div class="job-footer"><div><div class="job-pay'+(j.pay?'':' none')+'">'+esc(j.pay||'Check pay on platform')+'</div>'+(j.posted_at?'<div class="job-date">Listed '+esc(j.posted_at)+'</div>':'')+location+'</div><div class="job-action"><a href="'+target+'" class="button small-button" aria-label="'+aria+'">'+actionText+'</a></div></div></article>';
 }
 function links(active){
   return '<a href="/#latest"'+(!active?' aria-current="page"':'')+'>All opportunities</a>'+categories.map(c=>'<a href="'+url(c)+'"'+(active===c.slug?' aria-current="page"':'')+'>'+esc(c.label)+'</a>').join('');
@@ -88,24 +92,32 @@ function listPage(html,c){
     if(index>0) selected.unshift(...selected.splice(index,1));
   }
   html=region(html,'CATEGORY_LINKS',links(c?.slug));
-  html=region(html,'JOBS',selected.length?selected.slice(0,18).map(jobCard).join('\n'):'<div class="message"><h3>No matching opportunities at the moment</h3><p>Browse another category or return to all opportunities.</p></div>');
+  html=region(html,'JOBS',selected.length?selected.map(jobCard).join('\n'):'<div class="message"><h3>No matching opportunities at the moment</h3><p>Browse another category or return to all opportunities.</p></div>');
   html=region(html,'SOURCE',source());
-  html=html.replace(/(<p class="results" id="result-count"[^>]*>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+selected.length+' '+(selected.length===1?'opportunity':'opportunities')+' in this view'+(selected.length>18?' · Showing the first 18; enable JavaScript to filter or show more.':'')+b);
+  html=html.replace(/(<p class="results" id="result-count"[^>]*>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+selected.length+' '+(selected.length===1?'opportunity':'opportunities')+' in this view'+b);
   return html;
 }
-const home=searchMetadata(listPage(region(base,'FEATURED',featuredCard())));
-if (assigned) write('data/jobs.json',JSON.stringify(data,null,2)+'\n');
+const pages=require('./editorial.cjs')({domain,brand,base,data,jobs,read,write,esc,url,bySlug,classify,directApplyUrl,jobImage,root});
+const home=searchMetadata(listPage(region(region(base,'GUIDES',pages.latest),'FEATURED',featuredCard())));
+write('data/jobs.json',JSON.stringify(data,null,2)+'\n');
 write('index.html',home);
 for(const c of categories){
   let html=home.replace('<body>','<body data-category="'+c.slug+'">')
     .replace(/<section class="hero">[\s\S]*?<\/section>\s*<main id="latest"/,
-      '<section class="hero category-hero"><div class="container hero-grid"><a href="/" class="breadcrumb">All opportunities</a><h1>'+esc(c.heading)+'</h1><p>'+esc(c.description)+'</p><p>'+esc(c.guide)+'</p><p class="hero-note">This directory lists recently published roles; confirm remote, hybrid or on-site status, location eligibility and current availability on the external platform. We may receive a referral bonus.</p><div class="hero-actions"><a class="button" href="#latest">Browse listings</a><a class="button ghost" href="/#latest">All opportunities</a></div></div></section>\n  <main id="latest"')
+      '<section class="hero category-hero"><div class="container hero-grid"><a href="/" class="breadcrumb">All opportunities</a><h1>'+esc(c.heading)+'</h1><p>'+esc(c.description)+'</p><p>'+esc(c.guide)+'</p><p class="hero-note">This directory lists recently published roles; confirm remote, hybrid or on-site status, location eligibility and current availability. We may receive a referral bonus.</p><div class="hero-actions"><a class="button" href="#latest">Browse listings</a><a class="button ghost" href="/#latest">All opportunities</a></div></div></section>\n  <main id="latest"')
     .replace('<h2>Recently listed opportunities</h2>','<h2>Recently listed '+esc(c.label.toLowerCase())+' opportunities</h2>');
   if(c.slug!=='high-paying-jobs')html=html.replace('<select id="field" aria-label="Filter jobs by field">','<select id="field" aria-label="Filter jobs by field" hidden>');
-  html=searchMetadata(listPage(html,c),c);
+  html=searchMetadata(listPage(region(html,'GUIDES',''),c),c);
   if(!html.includes('class="hero category-hero"'))throw new Error('Category hero generation failed');
   write('categories/'+c.slug+'/index.html',html);
 }
-const canonical=['/',...categories.map(url)];
+// Only remove generated, previously known pages when a listing leaves the curated feed.
+const active=new Set(pages.paths);
+for(const {slug} of Object.values(notes)){
+ if(!/^[a-z0-9-]+$/.test(slug))continue;
+ const old='/jobs/'+slug+'/';
+ if(!active.has(old))fs.rmSync(path.join(root,old.slice(1),'index.html'),{force:true});
+}
+const canonical=['/',...categories.map(url),...pages.paths];
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+canonical.map(u=>'  <url><loc>'+domain+u+'</loc></url>').join('\n')+'\n</urlset>\n');
 console.log('Generated '+categories.length+' category pages and a sitemap with '+canonical.length+' canonical URLs; '+jobs.length+' recently listed roles classified.');

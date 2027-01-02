@@ -1,0 +1,694 @@
+{
+  "ca43d8de-7ded-4a6d-a8e1-bfc294d42914": {
+    "slug": "derivatives-counsel-isda-specialist-ca43d8de",
+    "summary": "Review edits to ISDA Master Agreements and judge whether an AI response recognises the commercial effect of a change. The work includes mock negotiations and writing criteria another reviewer can apply.",
+    "fit": "At least three years working with derivatives documentation, including direct experience negotiating ISDA agreements and collateral terms.",
+    "tip": "Prepare a fictional example of a clause where a small wording change matters. Explain how you would score two different reviews of it.",
+    "setting": "Remote · Part-time contractor",
+    "note": "The advertised range is an hourly equivalent. Payment is for accepted work, with about 3.5 hours estimated per task. Check the fee and revision policy before starting."
+  },
+  "cdedef83-de80-4201-a659-7a88496f1212": {
+    "slug": "investment-funds-attorney-cdedef83",
+    "summary": "Test how well an AI reviewer understands fund formation documents. Compare proposed edits, assess simulated negotiations and explain which risks a model overlooked.",
+    "fit": "A US law degree from an ABA-accredited school, active US bar admission and at least two years in a law firm’s funds practice. Familiarity with partnership and subscription documents matters.",
+    "tip": "Pick a fictional side letter. Explain how you would spot a conflict with the main agreement and document it for a reviewer.",
+    "setting": "Remote · Part-time contractor · U.S. bar admission · 2+ years in funds",
+    "note": "The headline quotes $90–$110/hour and the description quotes $90–$130/hour. Confirm the applicable range before committing."
+  },
+  "f350c584-3826-4835-986f-9bca48ed208a": {
+    "slug": "junior-transactional-attorney-f350c584",
+    "summary": "Use common commercial agreements to assess whether AI-generated edits are accurate and practical. You would review suggested changes and apply a shared scoring framework to negotiation exercises.",
+    "fit": "One to three years of transactional work in a firm or legal department, with exposure to service agreements and confidentiality terms.",
+    "tip": "Practise explaining one change to an NDA in everyday English. Separate the wording you would change from the reason for changing it.",
+    "setting": "Remote · Part-time contractor · 1–3 years in transactions",
+    "note": "The headline quotes $70–$110/hour, but the body gives $70–$90/hour. Confirm which range applies."
+  },
+  "264af779-6d86-4f48-9674-676a922a309b": {
+    "slug": "m-and-a-attorney-264af779",
+    "summary": "Evaluate AI suggestions on acquisition documents. You would compare competing revisions, mark omissions in the legal analysis and design scoring criteria for repeatable contract reviews.",
+    "fit": "An ABA-accredited JD, active US bar membership and at least two years in a corporate firm’s M&A practice. Experience with asset and share purchases is particularly relevant.",
+    "tip": "Use a hypothetical deal to illustrate how you distinguish a drafting preference from a material change in risk.",
+    "setting": "Remote · Part-time contractor · U.S. bar admission · 2+ years in M&A"
+  },
+  "7d28a472-ad90-4ab3-aa2d-d881a35ffcbe": {
+    "slug": "legal-counsel-7d28a472",
+    "summary": "Bring the perspective of a company’s legal team to reviews of AI-assisted technology deals. Check proposed edits against the business context and explain where the system misreads a contractual obligation.",
+    "fit": "An ABA-accredited JD, active US bar admission and three or more years of in-house work on technology agreements, including MSAs, NDAs and data processing terms.",
+    "tip": "Recall a negotiation in which legal and product teams had different objectives. Describe your contribution without identifying the parties.",
+    "setting": "Remote · Part-time contractor · U.S. bar admission · 3+ years in-house"
+  },
+  "ef6c91e6-7481-43ea-b7bf-aecf4c6a7b83": {
+    "slug": "generalist-ai-trainer-visual-evaluator-ef6c91e6",
+    "summary": "Compare an original photo with a generated version and locate visual errors. Written feedback should tell the next reviewer exactly where to look for a change in lighting, anatomy or texture.",
+    "fit": "US residence, clear written English and a careful eye for visual detail. The part-time project does not ask for previous AI work. Contributors supply original images they own.",
+    "tip": "Try describing a small difference between two of your own photos without using words like “odd” or “better”.",
+    "setting": "Remote · U.S. only · Part-time contractor",
+    "note": "The project description quotes $45/hour, whereas the headline gives a range. Confirm the rate for your particular assignment."
+  },
+  "5d87f34f-80f5-40c9-bceb-031d2c881d82": {
+    "slug": "photographer-5d87f34f",
+    "summary": "Use your own photographs as reference material. Compare their composition, lighting and perspective with generated alternatives and revise your feedback as the project guidelines change.",
+    "fit": "A US-based photographer or imaging specialist with strong written English. Experience with image quality control or editing is useful.",
+    "tip": "Choose two frames of the same subject and write a brief comparison of the light direction and the shadows it produces.",
+    "setting": "Remote · U.S. only · Contractor"
+  },
+  "98885f6c-0276-4d24-a965-76f7520a8975": {
+    "slug": "digital-designer-98885f6c",
+    "summary": "Submit original digital images or photographs, then explain where a generated variation departs from your composition. The brief calls for precise notes about colour, anatomy, reflections and small details.",
+    "fit": "US-based creatives authorised to contract there. The preferred profile includes two years of digital art or imaging experience and a portfolio of original work.",
+    "tip": "Select a piece that shows your process from rough composition to final retouching. Note which elements should survive a new rendering.",
+    "setting": "Remote · U.S. only · Contractor"
+  },
+  "c619b632-b151-492c-8bf5-02a7728f13d6": {
+    "slug": "visual-content-evaluator-c619b632",
+    "summary": "Check paired images against project specifications and write corrections that a model team can act on. You might flag a broken pattern, an inconsistent shadow or a fragment of illegible lettering.",
+    "fit": "The brief lists US residence as a firm requirement. It favours experience with digital images, photography or visual quality review and precise English writing.",
+    "tip": "Describe a defect by location, visible evidence and impact. Keep assumptions about the cause separate from what you can actually see.",
+    "setting": "Remote · U.S. only · Contractor"
+  },
+  "2208e450-8d5c-4f72-9b6e-a70e71c9e049": {
+    "slug": "image-evaluation-expert-visual-arts-photography-2208e450",
+    "summary": "Rate the accuracy of generated versions of original photos. Look at how lighting, perspective and textures compare, then write a short account of each discrepancy while protecting project materials.",
+    "fit": "US-based contractors with strong visual judgement and written English. A background in photography or image editing helps; previous AI work is not essential.",
+    "tip": "Prepare a short comparison of two images in which the more attractive version is less faithful to the original.",
+    "setting": "Remote · U.S. only · Contractor"
+  },
+  "ab1ebb4a-5a7a-44c3-81e2-226bbcf2ff74": {
+    "slug": "graphic-designer-ab1ebb4a",
+    "summary": "Apply graphic design judgement to image review. Upload original visual material, check generated variations for inconsistencies and explain how composition and image quality have changed across iterations.",
+    "fit": "US-based designers with a background in graphics, photography or photo editing and confidence giving detailed feedback in written English.",
+    "tip": "Use one layout from your portfolio to explain how a change in spacing or alignment affects the reading order.",
+    "setting": "Remote · U.S. only · Contractor"
+  },
+  "9b685494-3b59-493b-9182-0a11777f1233": {
+    "slug": "senior-fraud-prevention-engineer-9b685494",
+    "summary": "Own backend services that help distinguish genuine users from fraudulent activity. The team works across verification, account reviews and appeals, measuring both abuse and the number of people incorrectly blocked.",
+    "fit": "Six years or more building production backend systems, including at least two in risk, identity, fraud or trust and safety. Experience with verification providers is important.",
+    "tip": "Prepare a case where you reduced incorrect account restrictions. Explain what you measured and how you knew the change helped legitimate users.",
+    "setting": "Remote · Full-time",
+    "note": "The listed salary is annual. Performance bonuses are conditional, not a guaranteed addition to base pay."
+  },
+  "cb1cf4fb-caee-4367-973d-863823c3415c": {
+    "slug": "u-s-lawyer-cb1cf4fb",
+    "summary": "Build realistic legal assignments and write reference answers for an AI evaluation project. Tasks can draw on your practice area, from research memoranda and contract review to due diligence.",
+    "fit": "A US bar membership in good standing, active or inactive, and at least three years of practice. The brief asks for C1 English or above and availability for 30 or more hours per week.",
+    "tip": "Prepare a public writing sample and describe the criteria you would use to grade a junior colleague’s answer. Never submit client work.",
+    "setting": "Remote · U.S. bar admission required · 3+ years in legal practice · 30+ hrs/week"
+  },
+  "9ca50ecf-c07e-4634-bc24-871df24907c3": {
+    "slug": "senior-u-s-lawyer-9ca50ecf",
+    "summary": "Recreate the flow of a complex matter in a simulated law office. You would design connected documents and assignments, then check whether the model answers fit both the file and professional standards.",
+    "fit": "At least five years in a law firm, US bar membership in good standing and familiarity with matter intake, engagement and document workflows. The commitment is at least 30 hours a week.",
+    "tip": "Sketch the stages of a fictional matter and identify a handoff where an incomplete record could change the next person’s work.",
+    "setting": "Remote · U.S. bar admission required · 5+ years at a law firm · 30+ hrs/week"
+  },
+  "226c173d-5c47-48ae-9fe2-5c5d65261f95": {
+    "slug": "dermatologist-226c173d",
+    "summary": "Assess the accuracy of AI-generated dermatology cases and explain where a response misses a relevant detail. The project spans medical, procedural and pathology topics and calls for structured written feedback.",
+    "fit": "Board certification or international equivalent, recent clinical practice and three or more years after residency are preferred. The listing mentions a short AI interview.",
+    "tip": "Think of a teaching example that shows how you explain a subtle visual distinction to a non-clinical audience.",
+    "setting": "Remote · Flexible hours · Contractor",
+    "note": "The posted range is an hourly reference. Payment depends on completed tasks meeting the project criteria."
+  },
+  "b50510f6-633a-445a-aa53-e52080793f6c": {
+    "slug": "enterprise-client-partner-enterprise-ai-b50510f6",
+    "summary": "Win and grow enterprise accounts for AI deployments. The role connects early conversations with executives to proposals, implementation and account expansion, with responsibility for the commercial relationship throughout.",
+    "fit": "US-based candidates who have managed complex strategic partnerships and can discuss technical projects with executives and engineering teams.",
+    "tip": "Choose a deal you personally advanced. Explain the original business problem, who had to agree and how you measured adoption after signing.",
+    "setting": "Remote, United States · Full-time",
+    "note": "The headline figure includes more than base salary. Ask for the split between fixed salary, variable pay and equity."
+  },
+  "e907f607-30db-415a-9d0a-7cb7eac15cdd": {
+    "slug": "distinguished-researcher-research-program-e907f607",
+    "summary": "Propose a significant open research question and pursue it with AI assistance. The programme provides engineering support and expects reproducible records of progress, independent verification and candid feedback on the research tools.",
+    "fit": "A strong recent publication record and evidence of exceptional early-career recognition are preferred. The flexible schedule can fit around teaching or lab work.",
+    "tip": "Prepare a short problem statement explaining why the question matters, what partial progress would look like and how a peer could check it.",
+    "setting": "Remote · Contract · Flexible schedule"
+  },
+  "bdeb1240-b3ea-46b8-b190-423e1390333e": {
+    "slug": "psychiatrist-bdeb1240",
+    "summary": "Review generated mental health documentation against the underlying transcript. Identify omissions and unsupported statements, and comment on how faithfully the note records the clinician’s reasoning.",
+    "fit": "US residence, an active US medical licence, completed psychiatry residency and subsequent patient care experience. The work is asynchronous and the listing describes a short AI interview.",
+    "tip": "Use a fictional note to demonstrate how you separate a documented observation from an inference.",
+    "setting": "Remote, United States only · Part-time, asynchronous",
+    "note": "The rate is shown as an hourly estimate; qualifying tasks are the unit of payment."
+  },
+  "dd0fdcbd-a2f8-4f74-8a93-8e7cf04f2dbe": {
+    "slug": "family-medicine-physician-md-dd0fdcbd",
+    "summary": "Read clinical material through the lens of a family medicine doctor. Compare the record with generated documentation and explain when a summary leaves out context that matters to a primary care team.",
+    "fit": "A US-based MD with training and hands-on experience in family medicine. Check the licence and recent practice criteria in the original posting.",
+    "tip": "Prepare a fictional chart review that distinguishes what the patient reported from what the clinician documented.",
+    "setting": "Remote, United States only"
+  },
+  "d08ea0b4-d88b-4655-b041-5a41f8211a05": {
+    "slug": "computational-mathematician-lean-4-d08ea0b4",
+    "summary": "Translate mathematical arguments into formal proofs and check whether each step can be verified. Your feedback helps distinguish a convincing explanation from a complete, machine-checked proof.",
+    "fit": "Practical Lean 4 experience and a strong foundation in mathematical reasoning. The global project asks for at least 15 hours a week.",
+    "tip": "Link to a public proof you wrote and explain a point where an implicit assumption had to be made explicit.",
+    "setting": "Worldwide · Remote · Contract · 15+ hrs/week",
+    "note": "The platform pays for accepted work. The hourly equivalent can change with the time spent on a task and the number of revisions. Ask about the weekly minimum."
+  },
+  "84c0959f-ea1b-4bf3-8783-4d74373bb4b7": {
+    "slug": "software-engineer-platform-engineering-84c0959f",
+    "summary": "Build internal software that connects platform services, product features and AI workflows. You would take a problem from the first discussion with users to a maintained release and own the outcome.",
+    "fit": "Full-time engineers comfortable moving across the stack, making design decisions and supporting software in production.",
+    "tip": "Describe an internal tool you delivered. What did colleagues do before it existed, and how did you measure the difference?",
+    "setting": "Remote · Full-time"
+  },
+  "1321c0ca-8187-4ac0-9393-66582395a6aa": {
+    "slug": "forward-deployed-engineer-1321c0ca",
+    "summary": "Work alongside a US government customer to bring AI research into practical use. The role combines software delivery, on-site collaboration and communication about project constraints.",
+    "fit": "A hybrid position in Washington, DC. Check in-person attendance and the employer’s eligibility requirements before considering a move.",
+    "tip": "Prepare a non-confidential example of turning an ambiguous request into a small pilot with a clear acceptance test.",
+    "setting": "Hybrid · Washington, DC · Full-time"
+  },
+  "ffd98004-ff80-4c36-9cf5-0b225fb46f2b": {
+    "slug": "general-counsel-ffd98004",
+    "summary": "Evaluate technology agreements from an in-house lawyer’s perspective. Assess proposed contract changes and give feedback on whether AI reviews identify the issues a business would need to resolve.",
+    "fit": "This US-only listing targets experienced in-house counsel with a background in technology transactions and at least three years of relevant experience.",
+    "tip": "Use a fictional service agreement to show how you would prioritise issues for a business owner with limited time.",
+    "setting": "Remote, United States only"
+  },
+  "daac54d5-b42f-4cc5-ae82-5a0da117e3e4": {
+    "slug": "5-axis-and-mill-turn-cam-expert-daac54d5",
+    "summary": "Review workholding choices for complex machining assignments. The project calls for judgement about setup plans, fixtures and access on multi-axis equipment rather than basic indexing alone.",
+    "fit": "At least ten hours a week in an eligible location. Experience with simultaneous five-axis or mill-turn work is an important distinction from 3+2 programming.",
+    "tip": "Describe a part where the setup affected access to several faces. Explain your review criteria using material you can share.",
+    "setting": "Remote · Eligible locations · Contractor · 10+ hrs/week",
+    "note": "The hourly figure is an equivalent rate. The project pays per accepted task."
+  },
+  "a8a0b814-85d6-413e-9da9-1efc8a4f9576": {
+    "slug": "transactional-attorney-a8a0b814",
+    "summary": "Turn your transactional experience into contract exercises for a legal AI team. Compare suggested changes with a reference position and explain why a particular edit is reasonable or incomplete.",
+    "fit": "A recognised legal degree and at least three years of transactional experience. This part-time contract focuses on hands-on drafting and negotiation in technology deals.",
+    "tip": "Prepare two plausible versions of a service term and explain how you would assess the differences consistently.",
+    "setting": "Remote · Part-time contractor"
+  },
+  "522b2d9c-c511-4e01-a15a-862a055620f8": {
+    "slug": "senior-mechanical-design-engineer-humanoid-industrial-and-home-robot-522b2d9c",
+    "summary": "Design and document machined parts for robotics projects. Explain the trade-offs between fit, manufacturing constraints and the behaviour of the finished assembly so a reviewer can follow your decisions.",
+    "fit": "Applicants must be outside the EU. The brief seeks eight years or more designing production parts for robots, with access to suitable CAD software.",
+    "tip": "Select one component you owned. Explain a tolerance you changed after feedback from manufacturing, using a shareable drawing.",
+    "setting": "Fully remote · Outside the European Union"
+  },
+  "412f709b-b2aa-40e3-9bdc-d026657c0e83": {
+    "slug": "video-data-collector-france-based-412f709b",
+    "summary": "Collect original 360° footage in France with an Insta360 X5 or X6 series. Follow the recording brief, capture 4K footage at 30 frames per second with sound, and check quality before uploading.",
+    "fit": "France-based contributors need access to one of the specified 360° cameras and experience capturing stable high-resolution footage. A phone alone will not suit this brief.",
+    "tip": "Check the exact model and available storage before applying. Ask how to handle incidental bystanders and recordings that need a retake.",
+    "setting": "Remote, France only"
+  },
+  "396c070a-ef59-40a1-a540-267475b605f3": {
+    "slug": "general-counsel-396c070a",
+    "summary": "Use experience as senior in-house counsel to assess contract reviews produced by AI. Evaluate redlines, simulate a negotiation and explain whether a response reflects the realities of a technology business.",
+    "fit": "A recognised law degree and at least three years of relevant in-house work. This is a separate posting from the US-specific opening with the same title.",
+    "tip": "Confirm that your jurisdiction is eligible. Highlight a deal where you coordinated the views of sales, privacy and procurement.",
+    "setting": "Remote · Part-time contractor"
+  },
+  "02dcb4aa-20c7-42c1-9f15-275f34d97520": {
+    "slug": "engineering-phd-02dcb4aa",
+    "summary": "Build challenging engineering problems rooted in genuine research and write solutions that another expert can verify. The initial pilot is short, so availability during the project window matters.",
+    "fit": "PhD candidates and graduates in the engineering disciplines listed by the employer. The project is organised as a short pilot rather than a continuing research post.",
+    "tip": "Choose one problem from your research that can stand alone without an unpublished dataset. State what a complete solution should contain.",
+    "setting": "Fully remote · 2–3 week pilot"
+  },
+  "cf351411-3ea6-400b-ae57-369d9b2884c5": {
+    "slug": "ml-engineer-cf351411",
+    "summary": "Develop and assess machine learning pipelines from training through inference. The brief spans model implementation, system reliability and the quality of the evaluations used to compare results.",
+    "fit": "Experienced ML practitioners who can explain both modelling decisions and production behaviour. The flexible contract requires at least 15 hours each week.",
+    "tip": "Prepare a story about a model that looked good offline but behaved differently after release. Explain how you tracked down the discrepancy.",
+    "setting": "Worldwide · Remote · Contract · 15+ hrs/week",
+    "note": "This project pays for submitted tasks rather than time on the clock. Ask which submissions qualify and what the fee covers."
+  },
+  "b19269e4-c4b6-4bf2-9c66-6176053020e0": {
+    "slug": "clinical-psychologist-us-only-b19269e4",
+    "summary": "Assess AI-generated psychology notes against session material. Mark missing details, distinguish observations from unsupported conclusions and give concise feedback to improve documentation quality.",
+    "fit": "A PsyD or PhD in psychology, active US psychology licence and experience providing patient care after training. The project is short term, part time and asynchronous.",
+    "tip": "Consider how you would explain a disagreement between two summaries using only a fictional transcript as evidence.",
+    "setting": "Remote, United States only"
+  },
+  "9461932b-7cfe-41c8-b7db-4d0b0d599187": {
+    "slug": "medical-coder-ccs-cic-us-only-9461932b",
+    "summary": "Check hospital coding assignments against the clinical record. Flag cases where the documentation does not support a selection and explain the reason so another coder can reproduce your review.",
+    "fit": "US-based professionals holding a current CCS or CIC credential. This listing specifically names those credentials rather than general billing experience.",
+    "tip": "Put the credential, issuing body and type of facility near the top of your résumé. Prepare an anonymised example of an ambiguous chart.",
+    "setting": "Remote · United States · Contractor"
+  },
+  "823d82cc-fdf0-4c6d-9c21-d14241c38f2e": {
+    "slug": "materials-science-expert-823d82cc",
+    "summary": "Develop materials science problems for evaluating AI responses. Draw on computational modelling to test whether a proposed result fits the assumptions, units and physical properties in the problem.",
+    "fit": "Researchers or engineers with practical simulation experience who can explain numerical results in writing. The expected commitment is around 15 hours a week.",
+    "tip": "Choose a public example where the chosen model changes the conclusion. Explain which assumption a reviewer should check first.",
+    "setting": "Worldwide · Remote · Contract",
+    "note": "This project pays for submitted tasks rather than time on the clock. Ask which submissions qualify and what the fee covers."
+  },
+  "7bb29087-0c94-4f52-a89f-a8932e4894eb": {
+    "slug": "math-programmer-lean-4-7bb29087",
+    "summary": "Convert informal mathematical solutions into Lean code and inspect generated proofs for missing hypotheses. The challenge is to make the reasoning both verifiable and easy for others to read.",
+    "fit": "A mathematics or computer science background with hands-on theorem proving experience and time for a regular weekly assignment.",
+    "tip": "Select a theorem with a short proof and prepare a readable explanation of how you organised its supporting lemmas.",
+    "setting": "Worldwide · Remote · Contract · 15+ hrs/week",
+    "note": "The platform pays for accepted work. The hourly equivalent can change with the time spent on a task and the number of revisions. Ask about the weekly minimum."
+  },
+  "7a5153bb-963c-4da6-82a8-a5f20253bf14": {
+    "slug": "funds-attorney-7a5153bb",
+    "summary": "Assess legal AI work involving fund agreements, investor documentation and negotiation scenarios. You would compare edits with the brief and explain which contractual details affect the assessment.",
+    "fit": "An ABA-accredited JD, active US bar admission and two or more years of funds experience in a law firm.",
+    "tip": "Identify a type of fund document you routinely reviewed. Compare the rate and experience criteria with the separate Investment Funds Attorney posting.",
+    "setting": "Remote · Part-time contractor"
+  },
+  "36e76ca9-8c78-4508-ad3a-817e9a12dfea": {
+    "slug": "ai-trainer-mathematics-and-statistics-36e76ca9",
+    "summary": "Write challenging technical assignments and assess solutions in your area of mathematical specialisation. Check the assumptions behind the computations and document any gaps in the reasoning that affect the outcome.",
+    "fit": "The listing specifies previous paid experience evaluating or training AI using mathematical, statistical or optimisation material. At least 15 hours each week are expected.",
+    "tip": "Bring a problem with more than one defensible method. Show how you would give credit to a valid alternative solution.",
+    "setting": "Worldwide · Remote · Contract · 15+ hrs/week",
+    "note": "The platform pays for accepted work. The hourly equivalent can change with the time spent on a task and the number of revisions. Ask about the weekly minimum."
+  },
+  "363c7c09-6789-45a5-b902-fa20fdad54ad": {
+    "slug": "software-engineer-mobile-app-363c7c09",
+    "summary": "Build mobile experiences across iOS and Android and take responsibility for the services that support them. The work connects interface decisions, backend integrations and release quality.",
+    "fit": "Full-time engineers who have shipped mobile applications and can follow a feature across the client and backend boundary.",
+    "tip": "Pick a feature you launched on both platforms. Explain one difference between the releases and what you learned from real users.",
+    "setting": "Remote · Full-time"
+  },
+  "32f53086-51ef-4e17-8865-0b8f0bf8a6fa": {
+    "slug": "gpu-programming-software-engineer-32f53086",
+    "summary": "Author technical evaluation tasks based on GPU programming. Review whether proposed solutions produce the expected result and support performance claims with measurements.",
+    "fit": "Experienced developers working with NVIDIA-compatible tools. A background in graphics, machine learning acceleration or numerical computing is useful.",
+    "tip": "Describe a benchmark where the fastest result was misleading. Explain what you changed to make the comparison fair.",
+    "setting": "Remote · Contractor",
+    "note": "This project pays for submitted tasks rather than time on the clock. Ask which submissions qualify and what the fee covers."
+  },
+  "e4103061-f0e7-49a2-8fb2-e1a81e762cd0": {
+    "slug": "generalist-ai-trainer-e4103061",
+    "summary": "Work through pairs of original and generated images on a flexible schedule. Spot changes in surfaces, anatomy and shadows, then record each finding in language another evaluator can check.",
+    "fit": "US residence, careful written English and the ability to follow a consistent image review rubric. This is a separate posting from the more recent Visual Evaluator card.",
+    "tip": "Try writing one accurate sentence about a small reflection and another about a larger perspective error. Give each a precise location.",
+    "setting": "Remote · U.S. only · Part-time contractor",
+    "note": "The project description quotes $45/hour, whereas the headline gives a range. Confirm the rate for your particular assignment."
+  },
+  "2fb3f266-b5b2-4faa-aafa-c8adca096373": {
+    "slug": "media-programmer-audio-video-graphics-and-3d-2fb3f266",
+    "summary": "Create programming exercises based on how software handles media. Evaluate the behaviour of generated solutions against the intended audio, video, graphics or 3D result, then explain discrepancies.",
+    "fit": "Engineers with practical experience in at least one of the listed media disciplines who can describe the difference between a numerical measure and perceived quality.",
+    "tip": "Choose an example from your own work where a change improved a metric but made the output look or sound worse.",
+    "setting": "Worldwide · Remote · Contract · 15+ hrs/week",
+    "note": "The platform pays for accepted work. The hourly equivalent can change with the time spent on a task and the number of revisions. Ask about the weekly minimum."
+  },
+  "210d9d7c-bf43-466a-a401-56a4675bb2b2": {
+    "slug": "lean-4-developer-210d9d7c",
+    "summary": "Work on formal mathematical arguments in Lean 4. Review proof submissions, isolate gaps in their logic and provide corrections that leave a maintainable final result.",
+    "fit": "Developers already comfortable writing and checking Lean proofs. Familiarity with existing libraries helps avoid reimplementing standard results.",
+    "tip": "Point to one proof where you improved readability or reuse. Explain why the simpler version is easier for a collaborator to audit.",
+    "setting": "Worldwide · Remote · Contract · 15+ hrs/week",
+    "note": "The platform pays for accepted work. The hourly equivalent can change with the time spent on a task and the number of revisions. Ask about the weekly minimum."
+  },
+  "1f738cfe-c245-4f5c-991e-eb3bedc55705": {
+    "slug": "ai-trainer-ml-engineering-1f738cfe",
+    "summary": "Turn practical machine learning work into test assignments. Write clear success criteria, check suggested implementations and explain whether a result reflects a sound evaluation of the model.",
+    "fit": "Applicants with machine learning engineering experience who can review code as well as written reasoning. Plan for a minimum weekly commitment of 15 hours.",
+    "tip": "Describe a validation mistake you noticed and the evidence you used to demonstrate its effect on a reported score.",
+    "setting": "Worldwide · Remote · Contract · 15+ hrs/week",
+    "note": "The platform pays for accepted work. The hourly equivalent can change with the time spent on a task and the number of revisions. Ask about the weekly minimum."
+  },
+  "16a30c0f-7cb0-4587-82e1-0de5c2762cd7": {
+    "slug": "mathlib-contributor-16a30c0f",
+    "summary": "Contribute to AI evaluations involving formal mathematics and the shared Lean library. Review proofs for accuracy, library conventions and opportunities to use an existing result in place of unnecessary code.",
+    "fit": "The project looks for demonstrable contributions to the Lean mathematical library. A public contribution history is more relevant here than a general interest in mathematical software.",
+    "tip": "Choose a merged pull request and explain how reviewer comments changed your final contribution.",
+    "setting": "Worldwide · Remote · Contract · 15+ hrs/week",
+    "note": "The platform pays for accepted work. The hourly equivalent can change with the time spent on a task and the number of revisions. Ask about the weekly minimum."
+  },
+  "face58f1-9b2b-423c-a14b-56dd6ad4d470": {
+    "slug": "human-data-manager-u-s-based-face58f1",
+    "summary": "Run the processes behind human-labelled datasets. Define instructions, track output and investigate disagreement between contributors so the team can improve quality as volume grows.",
+    "fit": "US-based full-time applicants with experience managing operational work and analysing quality metrics. Spreadsheet and reporting skills matter; familiarity with SQL or Python helps.",
+    "tip": "Describe a time you found that a confusing instruction, rather than a contributor, was responsible for repeated errors.",
+    "setting": "Remote · United States · Full-time"
+  },
+  "ef0ad974-0587-4f7e-95b4-c3665c59fb02": {
+    "slug": "venture-capital-attorney-ef0ad974",
+    "summary": "Review simulated venture financing agreements and assess whether proposed revisions reflect the commercial terms in the brief. Draft criteria that let other reviewers score the quality of a negotiation response.",
+    "fit": "The brief specifies an ABA-accredited JD, active US bar admission and two or more years in a law firm’s funds department. Check whether your financing practice meets that specific requirement.",
+    "tip": "Build an example around an imaginary funding round. Explain how you would compare an investment summary with the accompanying documents.",
+    "setting": "Remote · Part-time contractor"
+  },
+  "d729cf11-665a-4baf-b905-a88b723c2e20": {
+    "slug": "outpatient-coder-d729cf11",
+    "summary": "Review outpatient encounter records and check the connection between documentation, procedures and modifiers. You would flag unsupported selections and explain the basis of corrections.",
+    "fit": "A current coding credential such as CPC, COC, CCS-P or CIC plus outpatient experience with ICD-10-CM, CPT and HCPCS. The project is US-based.",
+    "tip": "Identify the outpatient specialties you know best and bring a fictional example where a missing detail prompted a clarification.",
+    "setting": "Remote · US-based · 10+ hrs/week"
+  },
+  "c2f141bf-7cc4-4b87-ad75-45e19698c795": {
+    "slug": "inpatient-coder-c2f141bf",
+    "summary": "Assess coding across an entire hospital admission. Review the record for evidence supporting assigned diagnoses, timing and grouping decisions and explain differences to the review team.",
+    "fit": "An active credential such as CIC, CCS or CPC, US residence and inpatient coding experience with DRGs and present-on-admission indicators.",
+    "tip": "Describe how you document a coding disagreement so that a second reviewer can follow it without access to your private notes.",
+    "setting": "Remote · US-based · 10+ hrs/week"
+  },
+  "7c7f7361-b824-4201-82b6-db147f9d140e": {
+    "slug": "senior-accounting-expert-cpa-ea-7c7f7361",
+    "summary": "Review US tax and accounting assignments and turn technical conclusions into clear client correspondence. The brief includes complex notices and written work for both specialists and non-specialists.",
+    "fit": "A current US CPA or enrolled agent credential and at least five years of hands-on US tax experience. Confidence working through federal and state correspondence matters.",
+    "tip": "Prepare two explanations of the same hypothetical discrepancy, one for a colleague and one for a client.",
+    "setting": "Remote · Contractor"
+  },
+  "56f60576-cc05-4348-8a6c-58b7f2b3f995": {
+    "slug": "pediatric-clinician-56f60576",
+    "summary": "Review de-identified paediatric records to see whether important visits or screenings are documented. Explain what is still outstanding and where the record leaves room for uncertainty.",
+    "fit": "The preferred profile is a US-licensed paediatrician with active ABP or AOBP certification and current or recent outpatient practice.",
+    "tip": "Describe your experience reviewing longitudinal child health records. Use a made-up example to show how you handle an incomplete timeline.",
+    "setting": "Remote · United States · Flexible contractor"
+  },
+  "ef804d87-812e-4f58-ab40-768af005ae11": {
+    "slug": "competitive-data-scientist-kaggle-ef804d87",
+    "summary": "Develop data science tasks that reflect real competition problems. Assess submissions for sound validation, reproducible results and clear explanations of what influenced a score.",
+    "fit": "Competitive practitioners with a public Kaggle track record and time for regular, independent work. The project is open to remote contributors internationally.",
+    "tip": "Link a notebook that shows your own reasoning. Explain what your local validation told you that the public leaderboard could not.",
+    "setting": "Worldwide · Remote · Contract · 15+ hrs/week"
+  },
+  "bf94217f-7da3-4c51-bce9-1c6609c96f2c": {
+    "slug": "professional-photographer-sony-a1-ii-or-a7r-vi-remote-project-based-bf94217f",
+    "summary": "Deliver sets of original photographs to a capture specification. Each set is reviewed individually, so the number of accepted sets determines whether you qualify for payment and how much you receive.",
+    "fit": "Worldwide freelance assignment. Access to one of the exact Sony bodies in the title and an approved lens is important. Verify the lens list before booking a shoot.",
+    "tip": "Estimate the cost of travel, retakes and uploads for 15 sets. Compare it with the fixed-package posting for the same equipment.",
+    "setting": "Worldwide · Remote · Freelance",
+    "note": "Payment requires 15 accepted sets, not just 15 uploads. At $37.50 per accepted set, 15 approvals earn $562.50 and 25 earn $937.50."
+  },
+  "922fc5ce-a7d1-4cca-ba9e-aa1bcd5f4286": {
+    "slug": "member-of-technical-staff-realm-lab-frontier-ai-research-922fc5ce",
+    "summary": "Work on research problems at the frontier of AI in a full-time technical lab. The remit brings together experimental design, code, evaluation and interpreting what a result says about model capability.",
+    "fit": "Researchers who can implement their own experiments and communicate what the evidence does and does not support. Look closely at the lab’s current research focus before applying.",
+    "tip": "Choose a research result that surprised you. Describe the follow-up experiment you used to rule out an alternative explanation.",
+    "setting": "Remote · Full-time"
+  },
+  "5c4d1820-c59b-43c1-aad3-c069fd4c1c4d": {
+    "slug": "software-engineer-product-engineering-5c4d1820",
+    "summary": "Build software used directly by customers. Work with design and product colleagues to define a feature, connect the interface to the necessary services and follow its performance after release.",
+    "fit": "Full-stack developers seeking full-time product ownership. Experience balancing user needs and maintainable engineering is especially relevant.",
+    "tip": "Pick a feature where user feedback changed your first design and give a concrete reason for the second version.",
+    "setting": "Remote · Full-time"
+  },
+  "24119d95-0db7-463e-9137-ee958c847c6e": {
+    "slug": "professional-photographer-sony-a1-ii-or-a7r-vi-remote-project-based-24119d95",
+    "summary": "Organise shoots in a variety of indoor and outdoor locations and deliver a complete package of 20 unedited RAW photographs, including the requested exposure variations. Confirm which settings and lenses qualify before travelling.",
+    "fit": "Worldwide freelance photographers need access to the precise camera model and an approved lens. The equipment summary and project requirements differ on whether both camera bodies are needed. Confirm before renting.",
+    "tip": "Check how many files make up the complete package, who bears the cost of retakes and when approval occurs. Compare with the separate per-set contract.",
+    "setting": "Worldwide · Remote · Project contract",
+    "note": "The description quotes $750 for successful submission of a complete package. Do not apply the other photography project’s per-set formula here."
+  },
+  "094f341c-e550-41cf-b489-e75d35e7d90e": {
+    "slug": "ui-ux-designer-094f341c",
+    "summary": "Design digital products from initial user flows to finished screens. Work with engineering to turn prototypes into accessible, consistent interfaces and refine interactions after feedback.",
+    "fit": "At least three years in interface, product or user experience design. A portfolio showing how you make decisions is important for this full-time opening.",
+    "tip": "Show a mobile flow before and after revision. Include an error state and explain why it changed, rather than sharing only polished screens.",
+    "setting": "Remote · Full-time"
+  },
+  "fa161b1d-6445-4a93-8f54-4b0cdd2771ca": {
+    "slug": "mechanical-design-engineer-aerospace-cnc-parts-fa161b1d",
+    "summary": "Create parametric models for precision-machined aerospace parts and explain how manufacturing constraints shaped the drawings. Record decisions about dimensions and features for expert review.",
+    "fit": "At least five years designing production CNC parts, responsibility for technical decisions and access to a parametric CAD tool.",
+    "tip": "Choose a component you were authorised to discuss. Explain why one dimension needed tighter control than its neighbours.",
+    "setting": "Worldwide · Remote · Contractor"
+  },
+  "e511d686-859b-422d-8562-70f7c8257035": {
+    "slug": "manufacturing-specialist-fusion360-cam-e511d686",
+    "summary": "Use Fusion’s manufacturing workspace to review digital fabrication exercises. Evaluate whether the proposed CAM workflow fits a part drawing and communicate errors in the setup to the project team.",
+    "fit": "Experienced CAM and CNC specialists with practical knowledge of Fusion 360 and a background in bringing digital designs into production.",
+    "tip": "Describe a simulation issue you caught during review and how you documented the discrepancy for another programmer.",
+    "setting": "Remote · Contractor"
+  },
+  "b9ad4c82-e190-4c56-bc9b-d4d978b455e1": {
+    "slug": "internal-medicine-physician-b9ad4c82",
+    "summary": "Review de-identified internal medicine charts for evidence that outpatient follow-up needs were recorded. Explain which gaps remain unresolved in the available material.",
+    "fit": "US-licensed internists with current board certification and recent outpatient or primary care experience are preferred. Hours are flexible.",
+    "tip": "Outline your experience reviewing records from several visits, especially how you avoid treating duplicate documentation as new evidence.",
+    "setting": "Remote · United States · Flexible contractor"
+  },
+  "9f1e63d5-0494-4124-9a1f-94be2378c42b": {
+    "slug": "autodesk-fusion-cam-expert-9f1e63d5",
+    "summary": "Assess manufacturing plans made in Autodesk Fusion. Compare the intended result with the CAM setup and give the project team clear written feedback on the differences you find.",
+    "fit": "A worldwide contract for experienced Fusion users familiar with machining and reviewing toolpaths. General modelling experience alone may not demonstrate the right skills.",
+    "tip": "Pick an original Fusion project that shows both the part and its manufacturing workspace. Explain the checks you personally completed.",
+    "setting": "Worldwide · Remote · Contractor"
+  },
+  "9e71c046-bf91-4a80-a3a5-084703ed068b": {
+    "slug": "cam-programmer-autodesk-fusion-9e71c046",
+    "summary": "Create and evaluate CAM programming work in Autodesk Fusion. The project draws on shop-floor experience to assess how accurately a proposed machining plan represents the design brief.",
+    "fit": "Practising CAM programmers with at least five years of relevant experience. Prepare evidence of your own programming work rather than a list of machines you have seen.",
+    "tip": "Describe an occasion when feedback from a machinist led you to revise a programme. Explain what changed in the final deliverable.",
+    "setting": "Remote · Contractor"
+  },
+  "90902472-c9d4-4726-bb0b-a82135b1e5ba": {
+    "slug": "executive-presentation-strategy-expert-business-and-technical-90902472",
+    "summary": "Review presentations written for senior decision makers. Assess how a slide deck connects evidence to a recommendation and revise the order, emphasis and visuals for a business or technical audience.",
+    "fit": "Applicants in the US or Canada with five or more years in a relevant professional discipline and experience producing presentations for leadership.",
+    "tip": "Prepare a sanitised before-and-after slide. Say which decision the audience needed to make and why you moved a particular number to the headline.",
+    "setting": "United States or Canada · Contract",
+    "note": "Allow time for reading the brief, editing the slides and documenting your rationale. The project estimates about two hours per assignment."
+  },
+  "76b0e621-b4f4-4fa4-bd7b-c4fe96f96610": {
+    "slug": "cuda-engineering-expert-76b0e621",
+    "summary": "Evaluate CUDA programming answers and write tasks that distinguish correct computation from convincing performance claims. The work draws on experience interpreting results across GPU workloads.",
+    "fit": "Contract engineers with a record of CUDA performance work and the ability to reason about results and implementation quality in writing.",
+    "tip": "Prepare a public benchmark summary showing the original baseline, the final measurement and how you confirmed the results still matched.",
+    "setting": "Remote · Contractor"
+  },
+  "644f3f12-c2a2-4fb9-8652-57263a807c5e": {
+    "slug": "corporate-finance-and-financial-modeling-expert-644f3f12",
+    "summary": "Produce and evaluate financial models grounded in actual business decisions. The brief includes forecasts, valuation work and assessing whether a set of assumptions supports a proposed conclusion.",
+    "fit": "Five or more years in corporate finance, FP&A or modelling with direct ownership of models. The US and Canada are preferred; candidates in the UK and Latin America may also be considered.",
+    "tip": "Choose a fictional forecast and label the assumptions that drive most of the variance. Show why the result moves when one changes.",
+    "setting": "Remote · Contractor · 10+ hrs/week",
+    "note": "The project pays per task. The brief estimates about three hours per assignment and prefers 20 or more hours of weekly availability."
+  },
+  "2859665c-c149-4ef1-bfad-96b38c1be6c6": {
+    "slug": "family-physician-2859665c",
+    "summary": "Evaluate generated family medicine material using experience with outpatient care. Assess the consistency of the reasoning and document where the supplied facts fail to support the conclusion.",
+    "fit": "US-licensed family physicians with recent practice and at least three years of direct patient care are preferred. This brief focuses on reviewing AI output.",
+    "tip": "Prepare a short teaching example about what a case summary leaves uncertain. Use fictional information throughout.",
+    "setting": "Remote · United States · Flexible contractor"
+  },
+  "e376dad8-dfdd-4bea-8c32-f51d1c3219cd": {
+    "slug": "fp-and-a-analyst-us-based-e376dad8",
+    "summary": "Work on the company’s financial plan, including budgets, rolling forecasts and reporting for management. Investigate why actual results differ from the plan and explain the impact on future periods.",
+    "fit": "US-based candidates seeking full-time work in financial planning and analysis. Strong modelling skills and the ability to communicate with operating teams are key.",
+    "tip": "Prepare an example of a forecast you revised after consulting a department lead. Separate the impact of volume from the change in unit cost.",
+    "setting": "Remote · United States · Full-time"
+  },
+  "bb55ec4e-3cb8-4bbc-87fb-63cb8740d17a": {
+    "slug": "deployment-strategist-enterprise-ai-bb55ec4e",
+    "summary": "Work with enterprise teams to identify where AI could help in their daily processes. Translate customer workflows into practical tests, agree on success measures and coordinate delivery with technical colleagues.",
+    "fit": "Full-time candidates who can run discovery sessions with customers and turn broad business goals into specific evaluation questions.",
+    "tip": "Choose an example where a customer’s original request changed after you observed the people who would actually use the product.",
+    "setting": "Remote · Full-time"
+  },
+  "734e6aff-6a2a-488c-aa69-fabc32dc91ab": {
+    "slug": "engineering-manager-ai-platforms-734e6aff",
+    "summary": "Lead the engineering team responsible for platforms that support AI work. Set priorities for reliability and delivery, develop engineers and help teams resolve dependencies across shared services.",
+    "fit": "Engineering managers with experience overseeing distributed technical teams and making architectural trade-offs while maintaining a workable delivery schedule.",
+    "tip": "Describe a decision you delegated to an engineer. Explain which expectations you set and how you followed the result without taking ownership away.",
+    "setting": "Remote · Full-time"
+  },
+  "9b51cdb7-c74a-4d95-90f5-c299a2ac080b": {
+    "slug": "medical-writer-pharmaceutical-9b51cdb7",
+    "summary": "Evaluate pharmaceutical documents produced with AI assistance. Compare a draft with the supplied clinical material, identify claims without clear support and write precise editorial feedback.",
+    "fit": "At least five years of regulatory writing for a sponsor, contract research organisation or independent practice is preferred. The emphasis is on regulated documentation rather than promotional copy.",
+    "tip": "Explain how you track a factual correction across a long manuscript. Use only a public or invented example.",
+    "setting": "Remote · Contractor"
+  },
+  "f4f3539d-94f1-4610-bcde-49569eeabe06": {
+    "slug": "cybersecurity-challenge-expert-tryhackme-f4f3539d",
+    "summary": "Review educational exercises in an authorised cybersecurity training setting. The project values clear instructions, fair assessment and feedback that helps learners understand how their work will be judged.",
+    "fit": "Contractors with a documented record on the platform named in the listing and the ability to explain assessment choices in English.",
+    "tip": "Share a public learner profile if requested. Explain how you would make an ambiguous grading criterion easier for two instructors to interpret.",
+    "setting": "Worldwide · Remote · Contractor · 15+ hrs/week",
+    "note": "The displayed rate is an hourly equivalent. Compensation is tied to tasks the project accepts."
+  },
+  "db7d43a7-65e5-495c-91d7-fef54e971932": {
+    "slug": "mechanical-cad-design-expert-db7d43a7",
+    "summary": "Build parametric mechanical designs and review their geometry against a brief. Explain the design choices an evaluator should inspect when comparing a finished part with its intended function.",
+    "fit": "Mechanical or product designers comfortable with CAD and documenting model decisions. The brief prefers at least ten hours a week, including a seasonal window.",
+    "tip": "Check whether the requested holiday dates still apply. Select a model whose dimensions can change cleanly without breaking the assembly.",
+    "setting": "Remote · Contractor · 10+ hrs/week preferred"
+  },
+  "d2e8dad0-8338-4b10-9d7b-4edf2bdbada3": {
+    "slug": "family-medicine-physician-d2e8dad0",
+    "summary": "Look across de-identified family medicine records to identify outstanding care items and check what the documentation already confirms. Record a clear reason for each judgement.",
+    "fit": "A current US licence, active family medicine board certification and recent primary care practice are preferred for this flexible project.",
+    "tip": "Prepare an example of reconciling records from different encounters. Focus on the method you used to confirm dates, without sharing patient information.",
+    "setting": "Remote · United States · Flexible contractor"
+  },
+  "96aef7a9-da0f-43c9-957a-a6e12904bd22": {
+    "slug": "audit-and-controls-reviewer-96aef7a9",
+    "summary": "Review audit workpapers and decide whether the evidence supports the conclusion about a control. Explain missing support and inconsistencies so another reviewer can follow the judgement.",
+    "fit": "An internal or external audit background and the ability to commit at least 20 hours a week. The contract is open to international applicants.",
+    "tip": "Prepare a simulated control review that distinguishes the existence of a written policy from evidence that the control was actually performed.",
+    "setting": "Worldwide · Remote · Contractor · 20+ hrs/week"
+  },
+  "7858b94a-d368-4502-8cc6-9a203c02002d": {
+    "slug": "senior-physician-adjudicator-internal-family-medicine-7858b94a",
+    "summary": "Make the final call when two clinicians reach different conclusions about a potential gap in a record. Document the evidence for your decision and explain why it resolves the disagreement.",
+    "fit": "US-licensed, board-certified internists or family physicians with seven or more years of outpatient practice and experience reviewing colleagues’ work are the preferred audience.",
+    "tip": "Describe how you handled a professional disagreement in a quality review. Focus on the evidence that resolved it and how you communicated the outcome.",
+    "setting": "Remote · United States · Flexible contractor"
+  },
+  "3da41454-921e-482b-81ee-ddefdbbcfe88": {
+    "slug": "nurse-practitioner-physician-assistant-3da41454",
+    "summary": "Read visit transcripts and check whether the information discussed is reflected in the project’s record review. The deliverable is an evidence-based assessment of the encounter, rather than a new patient consultation.",
+    "fit": "US-licensed NPs or PAs with the applicable national certification and recent outpatient experience in internal or family medicine are preferred.",
+    "tip": "Specify your certification, clinical setting and patient population. Practise writing a concise review using an entirely fictional encounter.",
+    "setting": "Remote · United States · Flexible contractor"
+  },
+  "39819799-58d7-4fa3-a791-a44bfb2072f1": {
+    "slug": "internal-medicine-physician-39819799",
+    "summary": "Examine a sequence of de-identified primary care records and compare each proposed care gap with the available documentation. This project needs consistent judgements across multiple cases.",
+    "fit": "The preferred background is active US licensure, internal medicine board certification and current or recent outpatient practice. This is a separate contract from the other internist listing.",
+    "tip": "Ask whether the review queue, weekly hours and acceptance rules differ between the two postings before setting aside time.",
+    "setting": "Remote · United States · Flexible contractor"
+  },
+  "332445d1-8422-415d-b9f2-8fa264a59838": {
+    "slug": "freecad-design-expert-332445d1",
+    "summary": "Create and assess mechanical parts in FreeCAD. Review whether a parametric model reflects the dimensions and relationships in the assignment and explain the reasons behind your assessment.",
+    "fit": "Contractors with substantial FreeCAD experience, especially making editable parts and assemblies. The stated preference is ten or more hours a week including a holiday period.",
+    "tip": "Confirm the project dates are still relevant. Show how a change to one dimension carries through a model you designed yourself.",
+    "setting": "Remote · Contractor · 10+ hrs/week preferred"
+  },
+  "f470446c-621b-47c0-a946-6683111ea054": {
+    "slug": "outpatient-primary-care-physician-f470446c",
+    "summary": "Read generated outpatient cases and assess whether their explanations reflect the information in the prompt. Write feedback that makes the difference between a factual issue and unclear wording easy to understand.",
+    "fit": "The project favours US-licensed primary care physicians with three or more years of hands-on experience seeing patients in an outpatient practice.",
+    "tip": "Describe your outpatient setting and the range of cases you review. Prepare a fictional example where the evidence is insufficient to draw a firm conclusion.",
+    "setting": "Remote · United States · Flexible contractor"
+  },
+  "5d15ac27-eac0-4c8b-8d46-846074a90e99": {
+    "slug": "primary-care-physician-5d15ac27",
+    "summary": "Assess AI-generated primary care material with attention to the consistency of the reasoning across a case. Highlight omitted context and explain how it affected your evaluation.",
+    "fit": "The brief favours US-licensed physicians with at least three years of patient-facing primary care work. It is a flexible contract rather than a salaried practice position.",
+    "tip": "Describe a teaching or peer-review assignment in which you gave written feedback. Indicate the time you can set aside for independent reviews.",
+    "setting": "Remote · United States · Flexible contractor"
+  },
+  "1acf4c88-0465-478a-9f26-5a1c6be1a6af": {
+    "slug": "remote-business-analyst-excel-and-forecasting-us-1acf4c88",
+    "summary": "Run business assignments in multiple AI tools and check their spreadsheets and forecasts against the original question. Save the evidence behind each score so a second reviewer can understand the comparison.",
+    "fit": "US-based professionals with five or more years in a business function, advanced English and daily experience using AI at work. Check access to the named tools in the brief.",
+    "tip": "Choose an invented sales forecast and note where a missing assumption changes the conclusion. Budget for collecting evidence and scoring as well as running the task.",
+    "setting": "Remote · United States · Contractor",
+    "note": "The listing estimates about 90 minutes per run including evidence and scoring. Ask how time is recorded."
+  },
+  "ecb24cac-ebb3-43e1-ac83-dbe8679725de": {
+    "slug": "astronomy-astrophysics-expert-ecb24cac",
+    "summary": "Write astronomy and astrophysics challenges that test an AI model’s ability to reason from observations and physical principles. Check the calculations against the assumptions in the prompt and describe where uncertainty affects the conclusion.",
+    "fit": "The project seeks advanced study in astronomy or astrophysics or a related field and experience solving quantitative research problems. The schedule is flexible at roughly 15 hours per week.",
+    "tip": "Choose a public set of observations and explain how you distinguished measured values from quantities inferred through a model.",
+    "setting": "Worldwide · Remote · Contract · Approx. 15 hrs/week",
+    "note": "Payment is task-based. Ask how the platform evaluates submissions and converts a task fee to the hourly figure shown above."
+  },
+  "c8d7cd3e-29fd-4f75-882f-92274b9012f2": {
+    "slug": "general-physician-c8d7cd3e",
+    "summary": "Compare medical forms with the source record and mark information that was omitted, altered or added without support. The project uses that review to create a dependable reference for assessing generated forms.",
+    "fit": "US physicians with at least three years of direct patient care are preferred. The posting values clinical judgement and does not require earlier AI experience.",
+    "tip": "Think of a documentation quality project you worked on. Explain how you tracked discrepancies without disclosing any patient details.",
+    "setting": "Remote · United States · Flexible contractor"
+  },
+  "b5c8db0a-2baa-44f0-b00b-19d768c5496f": {
+    "slug": "senior-mechanical-design-engineer-automotive-machined-parts-and-gd-a-b5c8db0a",
+    "summary": "Design machined automotive components and justify dimensional tolerances in the context of a production assembly. The project asks you to document choices you personally made on parts that went into manufacture.",
+    "fit": "Restricted to candidates outside the European Union. The brief seeks eight years or more designing production CNC parts in the automotive industry, with technical decision authority.",
+    "tip": "Select a part family you know well. Explain how an assembly requirement affected the way you specified and checked the drawing.",
+    "setting": "Fully remote · Outside the European Union"
+  },
+  "82a6e637-08cb-400e-ae95-f1b9f17c5d4b": {
+    "slug": "sr-gpu-programmer-82a6e637",
+    "summary": "Develop AI evaluation tasks that draw on senior experience in parallel programming. Review results on GPU workloads and write feedback that makes a performance assessment reproducible.",
+    "fit": "Experienced GPU programmers in graphics, machine learning acceleration or numerical computing. Ask about the minimum number of weekly submissions before reserving time.",
+    "tip": "Choose a project where both accuracy and speed mattered. Show how you set a fair baseline and communicated the limits of the result.",
+    "setting": "Remote · Contractor",
+    "note": "This project pays by task. Check the fee per submission, review time and expected weekly volume."
+  },
+  "3879b4ed-ac91-4328-8065-3f1cf47c0ab7": {
+    "slug": "munitions-and-ordnance-sme-3879b4ed",
+    "summary": "Provide specialist editorial review for a technical AI project. The deliverable is written feedback on terminology, consistency and the quality of supporting documentation in the subject area named above.",
+    "fit": "A remote contract for an experienced subject specialist. Confirm any restrictions on participation and what material the organisation authorises you to use.",
+    "tip": "Describe civilian documentation or quality-assurance responsibilities at a high level. Do not send sensitive records or restricted technical information.",
+    "setting": "Remote · Contractor"
+  },
+  "1bb4feaf-73ac-488a-b0ce-df0886a3eb8a": {
+    "slug": "afsim-engineer-1bb4feaf",
+    "summary": "Review the quality of AI-assisted engineering work in a modelling environment. Assess whether the written conclusions are supported by the project record and communicate issues to the team.",
+    "fit": "This is a hybrid contract in Washington, DC. The named simulation environment is relevant, and remote availability on its own does not meet the location requirement.",
+    "tip": "Confirm on-site days, eligibility and project length. Describe your experience coordinating reviews without disclosing restricted material.",
+    "setting": "Hybrid · Washington, DC · Contractor"
+  },
+  "1aba2345-cb93-4dc8-be45-c461a9c9c15b": {
+    "slug": "cdi-specialist-1aba2345",
+    "summary": "Assess inpatient documentation for conflicting or incomplete information. Review the quality of follow-up questions and explain whether they are neutral and supported by the chart.",
+    "fit": "US-based specialists with at least three years in inpatient clinical documentation improvement. The brief calls for familiarity with professional query standards.",
+    "tip": "Prepare a fictional example showing how you can record ambiguity without steering the author towards a particular response.",
+    "setting": "Remote · United States · Flexible contractor"
+  },
+  "d1dac21b-632e-4403-9383-bee5830ecdac": {
+    "slug": "foreign-language-education-specialist-d1dac21b",
+    "summary": "Review vocabulary exercises, grammar explanations and tutoring exchanges for learners studying another language through English. Judge whether the feedback is accurate for the learner’s level and reflects natural usage.",
+    "fit": "The brief asks for native or C2 proficiency in the language you teach, professional English and teaching experience. Check the degree requirements for your specialisation.",
+    "tip": "Compare two ways of explaining the same grammar point to a beginning student. Show when an example communicates more clearly than a rule.",
+    "setting": "Remote · US preferred · Contractor",
+    "note": "This project lists a preference for US applicants. Confirm your country and the weekly workload before completing a sample."
+  },
+  "c4f3a7d0-2f70-489a-b7d8-e4a4bb7afc14": {
+    "slug": "natural-sciences-education-specialist-c4f3a7d0",
+    "summary": "Evaluate science lessons and generated quizzes for factual accuracy and teaching quality. Explain when a question measures reading ability rather than understanding of the scientific idea it aims to assess.",
+    "fit": "A master’s degree in a natural science is preferred. The listing allows consideration of a bachelor’s degree paired with substantial teaching experience.",
+    "tip": "Prepare a classroom example where a wrong option reveals a particular misconception. Explain what you would change in the follow-up feedback.",
+    "setting": "Remote · US preferred · Contractor",
+    "note": "This project lists a preference for US applicants. Confirm your country and the weekly workload before completing a sample."
+  },
+  "9f808efd-d40b-40ba-a93c-dc84316fdfe4": {
+    "slug": "arts-and-humanities-education-specialist-9f808efd",
+    "summary": "Review discussion questions and course materials in the arts and humanities. Assess whether a generated interpretation is supported by its sources and whether the rubric leaves room for more than one defensible answer.",
+    "fit": "Experienced teachers in fields such as philosophy, art history or classics. A graduate degree is preferred; extensive teaching may support consideration with a bachelor’s degree.",
+    "tip": "Bring one public-domain work and two different interpretations. Explain what a student would need to cite to support either reading.",
+    "setting": "Remote · US preferred · Contractor",
+    "note": "This project lists a preference for US applicants. Confirm your country and the weekly workload before completing a sample."
+  },
+  "553862b4-a7dd-4085-9ac6-4f670a16d6ec": {
+    "slug": "advanced-defense-sme-553862b4",
+    "summary": "Contribute professional subject review to a contract AI project. The assignment calls for communicating expert judgements clearly to an interdisciplinary review team and identifying statements that lack support.",
+    "fit": "Experienced professionals in the listed field who can work independently. Verify employer permissions, eligibility and confidentiality terms before considering outside work.",
+    "tip": "Prepare a brief outline of your experience in technical writing or peer review. Keep confidential programmes and non-public project details out of the application.",
+    "setting": "Remote · Contractor"
+  },
+  "2b318f58-1f19-413f-b0b4-a2c340644c5e": {
+    "slug": "sensors-electronics-and-communications-sme-2b318f58",
+    "summary": "Evaluate technical writing in electronics and communications. Apply subject knowledge to assess whether the wording is consistent and whether a general reader can follow the explanation.",
+    "fit": "This contract suits applicants with a professional engineering background and experience explaining specialist terminology to colleagues outside their discipline.",
+    "tip": "Select a public, non-sensitive example of documentation you improved. Describe how you identified the intended audience and clarified an ambiguous term.",
+    "setting": "Remote · Contractor"
+  },
+  "0e31c42e-5173-40d6-8953-5d53ca13bf82": {
+    "slug": "cryptanalysis-expert-0e31c42e",
+    "summary": "This international contract is advertised as a specialist research assessment role. Check the full scope and the review arrangements with the hiring platform before reserving weekly time.",
+    "fit": "The listing specifies a flexible schedule of at least 15 hours a week. Applicants should confirm eligibility, confidentiality obligations and any institutional restrictions on outside work.",
+    "tip": "Ask whether time spent on revisions counts towards the weekly expectation and how long payment approval typically takes.",
+    "setting": "Worldwide · Remote · Contractor · 15+ hrs/week",
+    "note": "The advertised hourly equivalent is based on accepted submissions. Confirm the actual amount payable per assignment."
+  },
+  "0694bce2-f061-46f5-926c-71cd98618224": {
+    "slug": "english-and-literature-education-specialist-0694bce2",
+    "summary": "Evaluate feedback on student writing, grammar explanations and literary analysis. Decide whether an AI tutor supports its reading with textual evidence and gives the learner a clear next step.",
+    "fit": "Experienced English or literature educators, preferably with a relevant master’s or higher degree. Substantial teaching experience may be considered alongside a bachelor’s degree.",
+    "tip": "Prepare a fictional student paragraph and a comment that helps the student revise while preserving their own voice. Explain the teaching choice behind it.",
+    "setting": "Remote · US preferred · Contractor",
+    "note": "This project lists a preference for US applicants. Confirm your country and the weekly workload before completing a sample."
+  },
+  "237e0716-42fe-4e88-b998-f29ff8a6e768": {
+    "slug": "cybersecurity-expert-237e0716",
+    "summary": "Evaluate the accuracy and clarity of cybersecurity learning material in a contract review programme. The project needs written judgements that consistently distinguish well-supported statements from unsupported claims.",
+    "fit": "A specialist background in information security and the ability to commit at least 15 hours per week. The remote brief allows flexible scheduling across countries.",
+    "tip": "Describe how you would give constructive feedback on a fictional training document. Ask about the expected turnaround for quality reviews.",
+    "setting": "Worldwide · Remote · Contractor · 15+ hrs/week",
+    "note": "Payment depends on accepted tasks. Check what happens if a reviewer requests further work."
+  }
+}

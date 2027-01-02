@@ -44,10 +44,14 @@
     if (job.posted_at) info.append(text('div', 'Listed ' + displayDate(job.posted_at), 'job-date'));
     if (job.location) info.append(text('div', job.location, 'job-date'));
     footer.append(info);
-    const direct = catalog?.directApplyUrl?.(job);
-    const a = document.createElement('a'); a.href=direct; a.target='_blank'; a.rel='noopener noreferrer sponsored';
-    a.className='button small-button'; a.textContent='Apply Now ↗';
-    a.setAttribute('aria-label', 'Apply for ' + job.title + ' on the external platform');
+    const a=document.createElement('a');
+    if(/^\/jobs\/[a-z0-9-]+\/$/.test(job.detail_path||'')){
+      a.href=job.detail_path; a.textContent='View Job Details';
+      a.setAttribute('aria-label','View job details for '+job.title);
+    }else{
+      a.href=catalog.directApplyUrl(job);a.rel='noopener noreferrer sponsored';a.target='_blank';a.textContent='Apply Now ↗';
+    }
+    a.className='button small-button';
     const action = document.createElement('div'); action.className='job-action';
     action.append(a);
     footer.append(action); article.append(footer); return article;
@@ -60,7 +64,7 @@
     if (!subset.length) {
       const message = document.createElement('div'); message.className='message';
       message.append(text('h3', 'No matching opportunities at the moment'));
-      message.append(text('p', 'Try a different search, or browse all current roles directly using the referral link above.'));
+      message.append(text('p', 'Try a shorter job title or select another category.'));
       list.append(message);
     } else subset.forEach(job => list.append(card(job)));
     count.textContent = selected.length + (selected.length === 1 ? ' opportunity' : ' opportunities') + ' in this view';
@@ -101,6 +105,6 @@
     search.disabled=true;field.disabled=true;more.hidden=true;
     if(list.querySelector('.job')) {count.textContent='Live refresh unavailable; showing the last published list. Confirm availability on the external platform.';return;}
     if(list.querySelector('.message')) return;
-    list.append(text('p','Live listings are temporarily unavailable. Browse the external directory for current opportunities.','message'));
+    list.append(text('p','Live listings are temporarily unavailable. Please try again later.','message'));
   });
 })();

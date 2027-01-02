@@ -15,7 +15,7 @@ assert.equal(c('Unknown Specialist','Other'),'other-specialist-jobs');
 assert(highPay({pay:'$50–$123/hr'}));assert(!highPay({pay:'Up to $150/hr'}));assert(!highPay({pay:'$25–$123/hr'}));assert(!highPay({pay:'$500/task'}));
 for(const j of data.jobs)assert(bySlug[classify(j)]);
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
-assert.equal((sitemap.match(/<loc>/g)||[]).length,categories.length+1);
+assert.equal((sitemap.match(/<loc>/g)||[]).length,categories.length+1+data.jobs.length+fs.readdirSync(path.join(root,'blog'),{withFileTypes:true}).filter(x=>x.isDirectory()).length+1);
 const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const siteSchema=JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
 assert.equal(siteSchema['@type'],'WebSite');
@@ -38,7 +38,7 @@ for(const cat of categories){
   assert(html.includes('property="og:url" content="'+schema.url+'"'));
   assert(!html.includes('"@type":"JobPosting"'));
   assert(html.includes('YourNextRole'));
-  assert.equal((html.match(/<article class="job">/g)||[]).length,Math.min(18,data.jobs.filter(j=>matches(j,cat.slug)).length));
+  assert.equal((html.match(/<article class="job">/g)||[]).length,data.jobs.filter(j=>matches(j,cat.slug)).length);
 }
 const overrides=JSON.parse(fs.readFileSync(path.join(root,'data/referral-overrides.json'),'utf8'));
 const featured=data.jobs.find(j=>j.id===overrides.featured_job?.id);
@@ -46,9 +46,9 @@ if(featured&&directApplyUrl(featured)){
   assert(fs.existsSync(path.join(root,overrides.featured_job.image.slice(1))),'Configured featured job image must exist');
   const card=home.match(/<a class="featured-job"[\s\S]*?<\/a>/)?.[0];
   assert(card,'Home displays the selected feature');
-  assert(card.includes('href="'+directApplyUrl(featured).replace(/&/g,'&amp;')+'"'));
+  assert(card.includes('href="'+featured.detail_path+'"'));
   assert(card.includes('src="'+overrides.featured_job.image+'"'));
-  assert(card.includes('Featured job')&&card.includes('Apply Now'));
+  assert(card.includes('Featured job')&&card.includes('View Job Details'));
   for(const cat of categories){
     const html=fs.readFileSync(path.join(root,'categories',cat.slug,'index.html'),'utf8');
     assert(!html.includes('<a class="featured-job"'),'Feature belongs on home page only');
@@ -62,21 +62,22 @@ const rendered=[home,...categories.map(c=>fs.readFileSync(path.join(root,'catego
 for (const html of rendered) {
   for (const card of html.matchAll(/<article class="job">[\s\S]*?<\/article>/g)) {
     const markup=card[0];
-    const direct=markup.includes('Apply Now ↗');
-    if(direct) {
-      assert(markup.includes('href="https://jobs.micro1.ai/post/'));
-      assert(!markup.includes('job-search-tip'));
-    } else {
-      assert(markup.includes('href="https://refer.micro1.ai/referral/jobs?'));
-      assert(markup.includes('job-search-tip'));
-    }
+    assert(markup.includes('View Job Details'));
+    assert(markup.includes('href="/jobs/'));
+    assert(!markup.includes('target="_blank"'));
   }
 }
-for(const j of data.jobs.filter(j=>directApplyUrl(j))) {
-  assert(rendered.some(html=>html.includes(directApplyUrl(j).replace(/&/g,'&amp;'))));
+const seen=new Set(), reader=p=>fs.readFileSync(path.join(root,p.slice(1),'index.html'),'utf8');
+for(const j of data.jobs){
+ assert(!seen.has(j.detail_path));seen.add(j.detail_path);
+ assert(home.includes('href="'+j.detail_path+'"'));
+ const html=reader(j.detail_path);
+ const out=[...html.matchAll(/<a [^>]+>Apply Now ↗<\/a>/g)];
+ assert.equal(out.length,1);assert(out[0][0].includes('sponsored'));
+ assert(out[0][0].includes('href="'+directApplyUrl(j).replace(/&/g,'&amp;')+'"'));
+ assert(html.includes('Before you apply')&&html.includes('What you’ll do'));
+ assert(sitemap.includes(j.detail_path+'</loc>'));
 }
-for(const job of data.jobs.filter(j=>j.location&&j.application_checked_at)) {
-  assert(rendered.some(html=>html.includes(job.location+' · Application page checked '+job.application_checked_at)));
-}
+assert(!/jobs\.micro1|refer\.micro1/.test(reader('/blog/')));
 assert.equal(new Set(rendered.map(h=>h.match(/<title>([^<]+)<\/title>/)[1])).size,rendered.length);
 console.log('Category, compensation, search metadata, HTML, sitemap and referral checks passed.');

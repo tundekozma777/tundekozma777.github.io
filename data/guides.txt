@@ -1,0 +1,81 @@
+pay|hourly-equivalent-vs-task-pay|Freelance pay|What does “$150 an hour” mean if you’re paid by the task?|Use two sample projects to compare hourly equivalents, accepted sets and a fixed project fee before you commit your time.|ca43d8de-7ded-4a6d-a8e1-bfc294d42914,bf94217f-7da3-4c51-bce9-1c6609c96f2c,24119d95-0db7-463e-9137-ee958c847c6e
+A listing promises the equivalent of $150 an hour. A second one offers $750 for a finished project. Which pays better? Start by asking what the client has agreed to buy. You can compare the two only after you know what counts as finished work.
+## Price one assignment from start to finish
+Take a hypothetical review with a $525 fee and a time estimate of three and a half hours. That gives the advertised $150 hourly equivalent. Now put the whole assignment on your calendar. You spend 30 minutes reading the instructions, three hours reviewing, 30 minutes writing up your findings and another hour on a requested revision.
+The same $525 now covers five hours. That works out at $105 per hour before expenses. The fee has stayed exactly the same. The difference comes from the time you had to set aside to get the work approved.
+## Look for a minimum before counting the money
+Consider two photography briefs with the same camera requirements. One quotes $37.50 per accepted set and requires at least 15 approved sets for payment. The other quotes $750 for a successful, complete submission.
+At 20 accepted sets the first brief also pays $750. That doesn’t mean the assignments require the same effort. A set of bracketed exposures and a finished package have different deliverables. Check how many locations you need, which files must be uploaded, and whether reviewers accept individual sets or assess the package together.
+## Ask one question about a missed target
+“If I submit 16 sets and 14 pass review, can I replace the other two, and how long do I have?” The answer matters more than the highest number in the headline. Ask for the acceptance criteria and revision deadline in writing before arranging equipment or travel.
+## Keep a record during the first week
+Track your start and finish times, unpaid administration, accepted work and pending reviews separately. At the end of the week, divide confirmed fees by the hours spent on the corresponding assignments. Keep pending amounts in their own column. You’ll have a much better basis for deciding whether to take the next batch.
+%%
+image-review|visual-ai-evaluator-portfolio|AI training|How to show your eye for detail in an AI image review|Use a simple photograph to practise describing visual errors, choosing the most important difference and writing useful feedback.|ef6c91e6-7481-43ea-b7bf-aecf4c6a7b83,c619b632-b151-492c-8bf5-02a7728f13d6,2208e450-8d5c-4f72-9b6e-a70e71c9e049
+If you can see that a picture looks wrong but struggle to explain why, try a still life. Put a mug on a striped cloth next to a window. Photograph it, move the handle a little and take a second shot. You now have a pair of pictures that you own, with a known difference and a few changes you may not have intended.
+## Decide what should have stayed the same
+Imagine the instruction was to turn the mug and leave everything else in place. A different handle angle is expected. A displaced spoon is worth investigating. The point of the exercise is to compare the result with a brief, rather than choosing the photograph you like more.
+First look at the whole frame. Where is the brightest area? Which objects overlap? Then inspect smaller regions: the join between handle and cup, the rim and the lines in the fabric. A quick second pass at ordinary viewing size helps you judge which details are most distracting.
+## Give the next reviewer a place to look
+“The shadow is weird” doesn’t tell a colleague where you saw the problem. A stronger observation might read:
+> At the lower right of the mug, the blue stripe stops at the edge of the shadow. The other stripes remain visible across the same shaded area.
+That sentence describes one visible difference. You haven’t guessed how an image model works, or made the reader hunt through the entire frame.
+## Choose the finding that matters most
+Suppose there is also a tiny colour shift at the edge of the frame. If the task is to preserve the fabric pattern, lead with the interrupted stripe. For a product colour assessment, the shift might deserve a closer look. Explain your choice in a sentence and mention what you cannot verify from the pair.
+## Put it on a single page
+Place the two photos side by side, add the brief above them and put two observations below. Label this as a practice exercise with two real photographs. If you later add a generated example, identify it separately and check your rights to share both versions. Never include a prospective client’s assessment material in a public portfolio.
+%%
+law|remote-legal-ai-work-for-lawyers|Legal careers|Which remote legal AI role fits your practice?|Compare contract review, simulated transactions and senior legal evaluation by the experience each project actually asks for.|ca43d8de-7ded-4a6d-a8e1-bfc294d42914,f350c584-3826-4835-986f-9bca48ed208a,9ca50ecf-c07e-4634-bc24-871df24907c3
+Two listings say “remote lawyer”. One asks for three years negotiating derivatives documentation. The other asks for experience managing the life of a matter inside a law firm. A lawyer can be well qualified for one and have very little evidence for the other. The quickest way to decide is to look at the work product each team wants.
+## Start with the document you know best
+A derivatives specialist might be asked to assess changes to an ISDA Master Agreement. A funds lawyer might instead be comparing a subscription document with a partnership agreement. In both assignments, the reviewer has to explain why one proposed edit matters more than another.
+Imagine your CV says “Reviewed commercial agreements”. A more useful line might be: “Compared supplier redlines against our standard service agreement and summarised unresolved issues for the procurement lead.” Use that structure only with work you actually did. It tells a reader what came across your desk, which decision you owned and who used the result.
+## Decide whether the project needs a reviewer or a designer
+A junior transactional assignment may give you a scenario and a grading guide. A senior simulation role can ask you to design the scenario itself, create the correspondence leading up to it and decide how a reviewer should grade more than one defensible answer.
+For the second kind of work, experience supervising others can be valuable. Think about a time when two associates took different routes to a sound conclusion. What did their work have in common? Your answer might form the start of a useful evaluation rubric.
+## Check the restrictions separately
+Look for the jurisdiction, bar status, years in a particular department and minimum weekly hours. A posting that accepts inactive members in good standing is different from one requiring active admission. A part-time project asking for 30 hours a week may leave little room for an existing practice.
+## Prepare a sample you can share
+Invent a small transaction between fictional companies. Write the brief, one proposed revision and three questions you would ask an evaluator to answer. Use public or original material and leave client documents out entirely. Confirm that outside work is permitted and that the compensation terms cover the review time you expect.
+%%
+interview|prepare-for-an-ai-interview|Interviews|Preparing for an AI interview when there’s no one to prompt you|Practise one concise example, handle a timed follow-up and check your microphone before a recorded screening.|ef6c91e6-7481-43ea-b7bf-aecf4c6a7b83,bdeb1240-b3ea-46b8-b190-423e1390333e,1acf4c88-0465-478a-9f26-5a1c6be1a6af
+A live interviewer can interrupt and ask, “Which part did you do yourself?” A recorded interview may move to the next question before you realise that you have spent most of your answer describing the team. A useful rehearsal is to answer once, listen once and cut everything that hides your contribution.
+## Read the invitation before rehearsing
+Look for four details: whether you will speak or type, the time allowed for each response, whether you can retry and what materials are permitted. A voice conversation about your work calls for different preparation from a timed written exercise. If the invitation is unclear, ask the platform before starting the assessed portion.
+## Tell one small story
+Try the question “Tell me about a time you caught an error.” A business analyst could answer like this in a practice recording:
+> A monthly report showed sales up 18%. I compared the customer counts for the two months and found that one branch appeared twice in the export. I corrected the file, reran the report and added a duplicate check to the handover sheet.
+A listener can tell what the speaker saw, how they checked it and what changed. Replace the example with your own experience. If you cannot verify a number, describe the outcome without it.
+## Rehearse a follow-up, too
+Set a short timer and answer “What would you do differently?” Skip the introduction this time. Start with the change you would make. This second exercise helps when the interview shifts from a familiar project to a question you did not expect.
+Listen to the recording on the device you will use. Can you hear the first and last words? Are notifications covering the screen? Check microphone permissions, connect power and close apps that might take over the audio. If you need captions or an alternative assessment format, ask about it before the timed session.
+## Save the confirmation
+After the interview, check for a completed status or confirmation email. Keep the role title and posting link with it, especially if you applied for two projects with similar names. A submitted interview is one stage in the process. Wait for the platform’s decision before turning down other assignments.
+%%
+location|remote-jobs-country-restrictions|Remote work|Can you work from Greece if a job says “remote”?|Find the difference between worldwide hiring, a location preference and a firm country restriction in a remote job listing.|c619b632-b151-492c-8bf5-02a7728f13d6,522b2d9c-c511-4e01-a15a-862a055620f8,412f709b-b2aa-40e3-9bdc-d026657c0e83
+Imagine you live in Greece and find a remote project comparing photographs. The header mentions no country. Much further down, under preferred qualifications, the client says US residence is a non-negotiable requirement. You could save yourself an entire application by checking that one line before preparing a sample.
+## Read the location three times
+Look at the summary first, then scan the requirements and the application questions. Search the listing for “based in”, “eligible”, “reside”, “outside”, “only” and “preferred”. These phrases tell you more than the word “remote” beside the title.
+A video collection project might ask for footage captured in France. Even if you could edit the video from anywhere, the place of capture is part of the deliverable. A design project open only to contractors outside the European Union presents a different constraint: working from Greece does not fit its stated geography.
+## Separate preference from eligibility
+“US preferred” leaves a question worth asking. “United States only” gives you an answer. “Worldwide” makes a listing worth a closer look, but check whether the application platform accepts your country and whether a separate professional credential is required.
+A licensed role can have two independent conditions. A company might specify both the country in which you must be physically based and the jurisdiction of a professional licence. Meeting one does not automatically settle the other.
+## Send a question that can be answered in one line
+> I’m based in Greece and would do all the work from here. The listing mentions a US preference. Does this project currently accept contractors working from Greece?
+If the client says yes, ask about scheduled overlap in the team’s time zone. A flexible 15-hour project is very different from one requiring three live hours every weekday. Get the dates and named time zone before rearranging another commitment.
+## Keep a shortlist you can trust
+Record the role, posting ID, exact location wording and date of your check. Mark it “eligible”, “ask” or “skip”. When the same title returns with a new link, check the text again. A new customer project may have its own geographic limits, even when the work looks identical.
+%%
+portfolio|first-ai-evaluation-work-sample|Applications|Build your first AI evaluation sample with a simple floor plan|Create a one-page work sample with a fictional brief, two candidate answers, a scoring rule and a reasoned decision.|98885f6c-0276-4d24-a965-76f7520a8975,ab1ebb4a-5a7a-44c3-81e2-226bbcf2ff74,094f341c-e550-41cf-b489-e75d35e7d90e
+For a first AI evaluation sample, choose something you can verify without specialist tools. A small room works well. You can draw the plan yourself, write the instructions and make two deliberately different solutions. The finished page will show how you decide whether an answer fulfils a request.
+## Give the task one clear constraint
+Sketch a room with a south-facing entrance and a window on the opposite wall. Write a three-sentence brief: “Place a desk near the window. Keep the doorway clear. Make room for a bookcase.” Draw each piece of furniture to the same scale. Add the precise door swing to the plan so someone else can check your work.
+## Create two honest alternatives
+In plan A the desk faces the window and the bookcase is beside the entrance. The bookcase overlaps the door swing. In plan B the desk sits at an angle and the bookcase stands against the long wall. Both plans look attractive on paper.
+Label the plans as your own mock submissions. If you choose to use an AI tool instead, record what you actually supplied to it and identify which material it generated. The sample should allow a reviewer to see where your judgement begins.
+## Write the scoring rule before the verdict
+Treat a clear doorway as a requirement. Give each plan a separate note on desk position and storage. Resist the temptation to give the first plan a higher total just because the desk looks perfect. A mandatory condition is different from a preference.
+> I would choose plan B. Both plans put the desk beside the window, but only B allows the door to open fully. I cannot tell whether the chair has enough clearance because its dimensions are missing.
+That last sentence is useful. It tells the reader where the evidence runs out and what information would settle the remaining question.
+## Edit the page for a busy reviewer
+Put the brief at the top, both plans in the middle and your decision underneath. Check the file at phone size. If the labels disappear, enlarge the plans or move the explanation to a second page. Share it as a clearly labelled practice sample, never as paid client work or as a substitute for an employer’s assessment.
