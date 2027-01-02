@@ -71,5 +71,11 @@ module.exports=function build({domain,brand,base,data,jobs,read,write,esc:e,url,
    <p class="byline">${j.application_checked_at?'Application page last checked: '+e(date(j.application_checked_at))+'. ':''}Independent summary based on the micro1 posting available when listed. Application tips are editorial suggestions, not additional requirements. <a href="/#about">About this site</a></p>
   </article>${roleLinks(similar,'Similar opportunities')}<a class="text-link" href="/#latest">All job listings</a>`,'WebPage');
  }
- return {paths,latest};
+ const spotlight=guides.find(g=>g.slug==='remote-jobs-country-restrictions');
+ const blogCard=`<aside class="home-blog container" aria-label="Career Blog"><div class="blog-highlight">
+  <img src="${spotlight.img}" width="600" height="400" alt="">
+  <div><a class="topic" href="/blog/">Career Blog</a><h2><a href="${spotlight.path}">${e(spotlight.title)}</a></h2></div>
+  <a class="all-guides" href="/blog/">All articles <span aria-hidden="true">→</span></a>
+ </div></aside>`;
+ return {paths,latest,blogCard};
 };

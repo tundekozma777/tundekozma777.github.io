@@ -52,19 +52,19 @@ Listen to the recording on the device you will use. Can you hear the first and l
 ## Save the confirmation
 After the interview, check for a completed status or confirmation email. Keep the role title and posting link with it, especially if you applied for two projects with similar names. A submitted interview is one stage in the process. Wait for the platform’s decision before turning down other assignments.
 %%
-location|remote-jobs-country-restrictions|Remote work|Can you work from Greece if a job says “remote”?|Find the difference between worldwide hiring, a location preference and a firm country restriction in a remote job listing.|c619b632-b151-492c-8bf5-02a7728f13d6,522b2d9c-c511-4e01-a15a-862a055620f8,412f709b-b2aa-40e3-9bdc-d026657c0e83
-Imagine you live in Greece and find a remote project comparing photographs. The header mentions no country. Much further down, under preferred qualifications, the client says US residence is a non-negotiable requirement. You could save yourself an entire application by checking that one line before preparing a sample.
-## Read the location three times
-Look at the summary first, then scan the requirements and the application questions. Search the listing for “based in”, “eligible”, “reside”, “outside”, “only” and “preferred”. These phrases tell you more than the word “remote” beside the title.
-A video collection project might ask for footage captured in France. Even if you could edit the video from anywhere, the place of capture is part of the deliverable. A design project open only to contractors outside the European Union presents a different constraint: working from Greece does not fit its stated geography.
-## Separate preference from eligibility
-“US preferred” leaves a question worth asking. “United States only” gives you an answer. “Worldwide” makes a listing worth a closer look, but check whether the application platform accepts your country and whether a separate professional credential is required.
-A licensed role can have two independent conditions. A company might specify both the country in which you must be physically based and the jurisdiction of a professional licence. Meeting one does not automatically settle the other.
-## Send a question that can be answered in one line
-> I’m based in Greece and would do all the work from here. The listing mentions a US preference. Does this project currently accept contractors working from Greece?
-If the client says yes, ask about scheduled overlap in the team’s time zone. A flexible 15-hour project is very different from one requiring three live hours every weekday. Get the dates and named time zone before rearranging another commitment.
-## Keep a shortlist you can trust
-Record the role, posting ID, exact location wording and date of your check. Mark it “eligible”, “ask” or “skip”. When the same title returns with a new link, check the text again. A new customer project may have its own geographic limits, even when the work looks identical.
+location|remote-jobs-country-restrictions|Remote work|Remote Jobs: Can You Apply From Any Country?|Learn how to spot a strict location rule, when to ask about a country preference and how to check working hours before you apply.|c619b632-b151-492c-8bf5-02a7728f13d6,522b2d9c-c511-4e01-a15a-862a055620f8,412f709b-b2aa-40e3-9bdc-d026657c0e83
+You’re in Brazil. A listing says “remote” at the top and “US residents only” halfway down. Can you apply? If you live and work in Brazil, you don’t meet that posting’s residency requirement. “Remote” means you can work away from the office. It doesn’t tell you which countries the employer hires in.
+## How one word changes the answer
+Imagine two ads for the same photo review project. One says “UK applicants only”. The other says “UK applicants preferred”. If you live in Kenya, you can cross the first one off your list. The second is worth a question before you spend an afternoon putting a portfolio together.
+> I live in Kenya and would work from here. I saw that you prefer UK applicants. Are you also considering contractors based in Kenya for this project?
+Send the question with the job link. A recruiter may be handling several openings with the same title but different location requirements.
+## What if the listing says “worldwide”?
+Look at the application form before writing a long cover letter. Can you select the country where you’ll actually work? If the form doesn’t list it, ask whether the project accepts applications from there rather than choosing a different country.
+For specialist work, check the qualifications separately. An attorney living in Canada might hold a US law licence. An ad asking for a US licence and one asking for US residency are asking two different questions.
+## Check when you need to be online
+Suppose you’re based in India and a London team wants three hours of daily overlap. Would any three hours during their workday count, or do they need you at a particular meeting? Ask for the exact time, time zone and days. Compare that window with your own schedule for the dates you’d be working.
+## Keep the wording, not just the title
+Save the exact location line next to the job link. Mark it “eligible”, “ask” or “skip”. If the same role comes back with a different link, read that line again. The new project may accept applicants the earlier one didn’t.
 %%
 portfolio|first-ai-evaluation-work-sample|Applications|Build your first AI evaluation sample with a simple floor plan|Create a one-page work sample with a fictional brief, two candidate answers, a scoring rule and a reasoned decision.|98885f6c-0276-4d24-a965-76f7520a8975,ab1ebb4a-5a7a-44c3-81e2-226bbcf2ff74,094f341c-e550-41cf-b489-e75d35e7d90e
 For a first AI evaluation sample, choose something you can verify without specialist tools. A small room works well. You can draw the plan yourself, write the instructions and make two deliberately different solutions. The finished page will show how you decide whether an answer fulfils a request.

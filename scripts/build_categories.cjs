@@ -98,11 +98,11 @@ function listPage(html,c){
   return html;
 }
 const pages=require('./editorial.cjs')({domain,brand,base,data,jobs,read,write,esc,url,bySlug,classify,directApplyUrl,jobImage,root});
-const home=searchMetadata(listPage(region(region(base,'GUIDES',pages.latest),'FEATURED',featuredCard())));
+const home=searchMetadata(listPage(region(region(region(base,'BLOG_CARD',pages.blogCard),'GUIDES',pages.latest),'FEATURED',featuredCard())));
 write('data/jobs.json',JSON.stringify(data,null,2)+'\n');
 write('index.html',home);
 for(const c of categories){
-  let html=home.replace('<body>','<body data-category="'+c.slug+'">')
+  let html=home.replace(/  <!-- BLOG_CARD_START -->[\s\S]*?<!-- BLOG_CARD_END -->\n/,'').replace('<body>','<body data-category="'+c.slug+'">')
     .replace(/<section class="hero">[\s\S]*?<\/section>\s*<main id="latest"/,
       '<section class="hero category-hero"><div class="container hero-grid"><a href="/" class="breadcrumb">All opportunities</a><h1>'+esc(c.heading)+'</h1><p>'+esc(c.description)+'</p><p>'+esc(c.guide)+'</p><p class="hero-note">This directory lists recently published roles; confirm remote, hybrid or on-site status, location eligibility and current availability. We may receive a referral bonus.</p><div class="hero-actions"><a class="button" href="#latest">Browse listings</a><a class="button ghost" href="/#latest">All opportunities</a></div></div></section>\n  <main id="latest"')
     .replace('<h2>Recently listed opportunities</h2>','<h2>Recently listed '+esc(c.label.toLowerCase())+' opportunities</h2>');
